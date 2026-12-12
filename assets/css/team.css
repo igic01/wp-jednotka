@@ -14,10 +14,10 @@
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: clamp(24px, 4vw, 80px);
   align-items: center;
-  width: min(100%, 1440px);
+  /* Text lines up with the other sections; the track runs on to the right edge of the screen. */
+  width: 100%;
   min-height: 100vh;
-  margin-inline: auto;
-  padding: 96px var(--page-gutter, 40px);
+  padding: 96px 0 96px max(clamp(16px, 7vw, 110px), calc((100% - 1290px) / 2));
 }
 
 .jn-team .team__title {
@@ -104,10 +104,14 @@
 
 @media (max-width: 800px) {
   .jn-team .team__layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
-    padding: 72px 20px;
+    padding: 72px 0 72px clamp(16px, 7vw, 110px);
     min-height: 0;
+  }
+
+  .jn-team .team__intro {
+    padding-right: clamp(16px, 7vw, 110px);
   }
 
   .jn-team .team-card {
