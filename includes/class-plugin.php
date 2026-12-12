@@ -46,14 +46,14 @@ final class Plugin {
 			'jedna zodpovednost,'            => 'jedna zodpovednosť,',
 			"prehl'ad"                       => 'prehľad',
 			'prehl&#039;ad'                  => 'prehľad',
-			', co pre vás robíme'            => ', čo pre vás robíme',
 			'vašom obore'                    => 'vašom odbore',
 			'ustretovú'                      => 'ústretovú',
 			's jediným cieľom - posúvať'     => 's jediným cieľom – posúvať',
 			'Správa eshopov'                 => 'Správa e-shopov',
 			'PPC Reklamy'                    => 'PPC reklamy',
 		) );
-		// The services statement was saved without its closing period.
+		// The saved services statement breaks lines before "co" and has no closing period.
+		$text = preg_replace( '/(^|\s)co pre vás robíme/u', '$1čo pre vás robíme', $text );
 		return preg_replace( '/čo pre vás robíme\s*$/u', 'čo pre vás robíme.', $text );
 	}
 
