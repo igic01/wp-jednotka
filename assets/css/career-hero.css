@@ -5,4 +5,16 @@
 .jn-career-hero .jn-career-hero__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--career-image-x, 50%) var(--career-image-y, 35%); }
 .jn-career-hero .jn-career-hero__shade { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, #00000099 100%); pointer-events: none; }
 .jn-career-hero .jn-career-hero__heading { position: relative; min-width: 0; margin: 0; font-family: 'Urbanist', Arial, sans-serif; font-size: clamp(64px, 9vw, 140px); font-weight: 800; letter-spacing: var(--jn-heading-tracking); line-height: .9; color: #fff; overflow-wrap: anywhere; }
+/* Same gradient as the home hero. It fades to near-white at the bottom, so the title sits in the purple middle. */
+.jn-career-hero .jn-career-hero__card--gradient {
+  align-items: center;
+  justify-content: center;
+  padding-top: clamp(28px, 4vw, 48px);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 48% 48%, rgb(62 30 174 / 74%) 0%, transparent 46%),
+    radial-gradient(ellipse at 5% 86%, rgb(255 255 255 / 78%) 0%, transparent 38%),
+    radial-gradient(ellipse at 96% 82%, rgb(247 242 255 / 82%) 0%, transparent 36%),
+    linear-gradient(180deg, #09031a 0%, #170540 28%, #522fc7 56%, #f4efff 100%);
+}
 @media (max-width: 520px) { .jn-career-hero .jn-career-hero__card { min-height: 320px; border-radius: 22px; } }

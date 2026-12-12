@@ -86,7 +86,6 @@ class Posts_Widget extends Widget_Base {
 				</div>
 			</form>
 			<div class="blog-results" aria-live="polite" aria-atomic="false">
-				<p class="blog-count" role="status"><?php echo esc_html( sprintf( 'Články: %d', $query->found_posts ) ); ?></p>
 				<section class="blog-list" aria-label="Články">
 				<?php foreach ( $query->posts as $post ) :
 					if ( 'publish' !== $post->post_status || ! empty( $post->post_password ) ) { continue; }

@@ -78,7 +78,7 @@ namespace {
  function renderPosts($settings=[]){$w=new \Jednotka\Elementor\Widgets\Posts_Widget;$w->overrides=$settings;return $w->output();}
  $_GET=[];$html=renderPosts();
  check(substr_count($html,'<article class="blog-card">')===6,'six cards, not all 100');
- check(str_contains($html,'Články: 100'),'public post total');
+ check(!str_contains($html,'Články:'),'no article count is shown');
  check($GLOBALS['pagination']['total']===17,'100 articles use 17 pages');
  check(str_contains($html,'loading="lazy"'),'lazy images');
  check(str_contains($html,'assets/images/projects/placeholder.jpg'),'fallback image');

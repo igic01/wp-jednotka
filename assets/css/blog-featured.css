@@ -82,8 +82,8 @@
 }
 
 .jn-blog-featured .blog-featured-wrap {
-  width: calc(100% - 64px);
-  max-width: var(--blog-max-width, 1240px);
+  width: calc(100% - 2 * clamp(16px, 7vw, 110px));
+  max-width: var(--blog-max-width, 1290px);
   margin: 0 auto;
 }
 
@@ -213,8 +213,8 @@
   align-items: end;
   justify-content: space-between;
   gap: 32px;
-  width: calc(100% - 64px);
-  max-width: var(--blog-max-width, 1240px);
+  width: calc(100% - 2 * clamp(16px, 7vw, 110px));
+  max-width: var(--blog-max-width, 1290px);
   margin: 0 auto;
   padding: 96px 0 48px;
 }
