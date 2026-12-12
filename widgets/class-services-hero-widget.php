@@ -100,7 +100,7 @@ class Services_Hero_Widget extends Header_Widget {
 				</div>
 				<?php if ( $s['cards'] ) : ?><div class="services-cases" role="region" tabindex="0" aria-label="<?php echo esc_attr( $s['track_label'] ); ?>">
 				<?php foreach ( $s['cards'] as $index => $card ) :
-					$linked = ! empty( $card['link']['url'] ); $card_tag = $linked ? 'a' : 'div'; $key = 'card-link-' . $index;
+					$linked = ! in_array( trim( $card['link']['url'] ?? '' ), array( '', '#' ), true ); $card_tag = $linked ? 'a' : 'div'; $key = 'card-link-' . $index;
 					if ( $linked ) { $this->add_link_attributes( $key, $card['link'] ); }
 					?>
 					<article class="services-case-card elementor-repeater-item-<?php echo esc_attr( $card['_id'] ); ?>"><<?php echo $card_tag; ?> class="services-case-link" <?php if ( $linked ) { $this->print_render_attribute_string( $key ); } ?>>

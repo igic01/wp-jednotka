@@ -75,13 +75,18 @@ class Results_Widget extends Widget_Base {
 
 	private function render_project( $project, $index ) {
 		$link_key = 'project_link_' . $index;
+		$url = trim( $project['link']['url'] ?? '' );
+		$linked = '' !== $url && '#' !== $url;
+		$card_tag = $linked ? 'a' : 'div';
 		$this->add_render_attribute( $link_key, 'class', 'project-card-link' );
-		$this->add_link_attributes( $link_key, $project['link'] );
+		if ( $linked ) {
+			$this->add_link_attributes( $link_key, $project['link'] );
+		}
 		$has_video = 'video' === $project['media_type'] && ! empty( $project['video']['url'] );
 		$has_icon_video = 'yes' === $project['show_badge'] && 'video' === $project['icon_type'] && ! empty( $project['icon_video']['url'] );
 		?>
 		<article class="project-card elementor-repeater-item-<?php echo esc_attr( $project['_id'] ); ?>">
-			<a <?php $this->print_render_attribute_string( $link_key ); ?>>
+			<<?php echo $card_tag; ?> <?php $this->print_render_attribute_string( $link_key ); ?>>
 				<figure class="project-media">
 					<?php if ( $has_video ) : ?>
 						<video class="jn-project-video" src="<?php echo esc_url( $project['video']['url'] ); ?>" poster="<?php echo esc_url( $project['poster']['url'] ?? '' ); ?>" <?php echo empty( $project['alt'] ) ? 'aria-hidden="true"' : 'aria-label="' . esc_attr( $project['alt'] ) . '"'; ?> muted loop playsinline preload="metadata"></video>
@@ -103,7 +108,7 @@ class Results_Widget extends Widget_Base {
 				</figure>
 				<h3 <?php $this->inline_text( $this->get_repeater_setting_key( 'name', 'projects', $index ) ); ?>><?php echo esc_html( $project['name'] ); ?></h3>
 				<p <?php $this->inline_text( $this->get_repeater_setting_key( 'description', 'projects', $index ) ); ?>><?php echo esc_html( $project['description'] ); ?></p>
-			</a>
+			</<?php echo $card_tag; ?>>
 			<?php if ( $has_video || $has_icon_video ) : ?>
 				<button class="jn-results__video-toggle" type="button" aria-label="Play project video" aria-pressed="false" data-play-label="Play project video" data-pause-label="Pause project video">▶</button>
 			<?php endif; ?>
