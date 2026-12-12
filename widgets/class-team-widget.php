@@ -84,8 +84,27 @@ class Team_Widget extends Widget_Base {
 		}
 	}
 
+	/**
+	 * Adds team members whose photos ship with the plugin to pages saved before they joined.
+	 * Empty saved cards are dropped. A member already saved under the same first name stays as saved.
+	 */
+	private function current_members( $members ) {
+		$members = array_values( array_filter( is_array( $members ) ? $members : array(), function ( $member ) {
+			return '' !== trim( ( $member['name'] ?? '' ) . ( $member['role'] ?? '' ) );
+		} ) );
+		$names = implode( ' ', array_column( $members, 'name' ) );
+		foreach ( array( 'nikoletta' => array( 'Nikoletta', 'Project Manager' ), 'marianna' => array( 'Marianna', 'Sales Manager' ) ) as $file => $member ) {
+			if ( false !== stripos( $names, $member[0] ) ) {
+				continue;
+			}
+			$members[] = array( '_id' => 'jn-' . $file, 'name' => $member[0], 'role' => $member[1], 'alt' => '', 'photo' => array( 'url' => JEDNOTKA_ELEMENTOR_URL . 'assets/images/team/' . $file . '.jpg' ) );
+		}
+		return $members;
+	}
+
 	protected function render() {
 		$s = $this->get_settings_for_display();
+		$s['members'] = $this->current_members( $s['members'] );
 		?>
 		<section class="team jn-team" aria-labelledby="team-title-<?php echo esc_attr( $this->get_id() ); ?>" data-auto="<?php echo esc_attr( $s['auto_scroll'] ); ?>" data-speed="<?php echo esc_attr( max( 5, min( 200, (float) $s['speed'] ) ) ); ?>">
 			<div class="team__layout">
