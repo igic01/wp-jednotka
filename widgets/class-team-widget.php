@@ -87,11 +87,16 @@ class Team_Widget extends Widget_Base {
 	/**
 	 * Adds team members whose photos ship with the plugin to pages saved before they joined.
 	 * Empty saved cards are dropped. A member already saved under the same first name stays as saved.
+	 * Saved full names of Erik and Adriána are shortened to first names, like the rest of the team.
 	 */
 	private function current_members( $members ) {
 		$members = array_values( array_filter( is_array( $members ) ? $members : array(), function ( $member ) {
 			return '' !== trim( ( $member['name'] ?? '' ) . ( $member['role'] ?? '' ) );
 		} ) );
+		// The team is shown by first names only.
+		foreach ( $members as $index => $member ) {
+			$members[ $index ]['name'] = strtr( trim( $member['name'] ?? '' ), array( 'Erik Beňuš' => 'Erik', 'Adriána Igić' => 'Adriána' ) );
+		}
 		$names = implode( ' ', array_column( $members, 'name' ) );
 		foreach ( array( 'nikoletta' => array( 'Nikoletta', 'Project Manager' ), 'marianna' => array( 'Marianna', 'Sales Manager' ) ) as $file => $member ) {
 			if ( false !== stripos( $names, $member[0] ) ) {
