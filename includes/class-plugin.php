@@ -32,6 +32,31 @@ final class Plugin {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'register_assets' ) );
 	}
 
+	/**
+	 * Fixes known typos in copy, including copies already saved in Elementor pages.
+	 * Only these exact fragments change, so other edits stay as saved.
+	 */
+	public static function fix_copy( $text ) {
+		if ( ! is_string( $text ) || '' === $text ) {
+			return $text;
+		}
+		$text = strtr( $text, array(
+			'Web robi jeden'                 => 'Web robí jeden',
+			'Jednotka to rieši inak - jeden' => 'Jednotka to rieši inak – jeden',
+			'jedna zodpovednost,'            => 'jedna zodpovednosť,',
+			"prehl'ad"                       => 'prehľad',
+			'prehl&#039;ad'                  => 'prehľad',
+			', co pre vás robíme'            => ', čo pre vás robíme',
+			'vašom obore'                    => 'vašom odbore',
+			'ustretovú'                      => 'ústretovú',
+			's jediným cieľom - posúvať'     => 's jediným cieľom – posúvať',
+			'Správa eshopov'                 => 'Správa e-shopov',
+			'PPC Reklamy'                    => 'PPC reklamy',
+		) );
+		// The services statement was saved without its closing period.
+		return preg_replace( '/čo pre vás robíme\s*$/u', 'čo pre vás robíme.', $text );
+	}
+
 	public static function set_container_width_default( $container ) {
 		$container->update_control( 'content_width', array( 'default' => 'full' ) );
 	}

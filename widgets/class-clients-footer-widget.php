@@ -43,7 +43,7 @@ class Clients_Footer_Widget extends Widget_Base {
 	}
 	protected function register_controls() {
 		$this->start_controls_section( 'cta_section', array( 'label' => 'Call to action' ) );
-		$this->text_controls( $this, 'heading', 'Heading', '{{WRAPPER}} .clients-cta-content h2', "Spravme aj z vás jednotku\nvo vašom obore.", true );
+		$this->text_controls( $this, 'heading', 'Heading', '{{WRAPPER}} .clients-cta-content h2', "Spravme aj z vás jednotku\nvo vašom odbore.", true );
 		$this->text_controls( $this, 'description', 'Description', '{{WRAPPER}} .jn-cta-description', 'Web, značka alebo marketing. Začneme tým, čo vás dnes najviac brzdí.', true );
 		$this->text_controls( $this, 'button_text', 'Button label', '{{WRAPPER}} .clients-cta-content .button', 'Poďme sa porozprávať' );
 		$this->add_control( 'button_link', array( 'label' => 'Button link', 'type' => Controls_Manager::URL, 'default' => array( 'url' => home_url( '/kontakt/' ) ) ) );
@@ -230,8 +230,10 @@ class Clients_Footer_Widget extends Widget_Base {
 		$s = $this->get_settings_for_display();
 		$id = $this->get_id();
 		// Pages saved before the new call to action keep working copy in the database.
-		if ( "Dobrý nápad?\nDajme mu život." === str_replace( "\r\n", "\n", trim( $s['heading'] ) ) ) { $s['heading'] = "Spravme aj z vás jednotku\nvo vašom obore."; }
-		if ( in_array( trim( $s['description'] ), array( 'Web, značka alebo marketing. Povedzte nám, čo máte v hlave — spolu z toho spravíme niečo, čo funguje.', 'Web, značka alebo marketing. Spolu z vás spravíme jednotku vo vašom obore.' ), true ) ) { $s['description'] = 'Web, značka alebo marketing. Začneme tým, čo vás dnes najviac brzdí.'; }
+		if ( "Dobrý nápad?\nDajme mu život." === str_replace( "\r\n", "\n", trim( $s['heading'] ) ) ) { $s['heading'] = "Spravme aj z vás jednotku\nvo vašom odbore."; }
+		if ( in_array( preg_replace( '/\s+/u', ' ', trim( $s['description'] ) ), array( 'Web, značka alebo marketing. Povedzte nám, čo máte v hlave — spolu z toho spravíme niečo, čo funguje.', 'Web, značka alebo marketing. Spolu z vás spravíme jednotku vo vašom obore.' ), true ) ) { $s['description'] = 'Web, značka alebo marketing. Začneme tým, čo vás dnes najviac brzdí.'; }
+		$s['heading'] = \Jednotka\Elementor\Plugin::fix_copy( $s['heading'] );
+		$s['description'] = \Jednotka\Elementor\Plugin::fix_copy( $s['description'] );
 		$this->add_link_attributes( 'button_link', $s['button_link'] );
 		$this->add_render_attribute( 'button_link', 'class', 'button button--primary' );
 		$this->add_link_attributes( 'logo_link', $s['logo_link'] );

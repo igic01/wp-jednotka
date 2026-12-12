@@ -76,3 +76,5 @@ target/
 # nikii ==================
 examples/
 # temp/
+# Interné poznámky (nenasadzujú sa na web)
+poznamky/

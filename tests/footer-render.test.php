@@ -49,6 +49,7 @@ namespace {
  \Elementor\Plugin::$instance=(object)['editor'=>new \Elementor\EditorStub];
 
  function wp_kses($text,$allowed){return strip_tags($text,'<br>');}
+ require dirname(__DIR__).'/includes/class-plugin.php';
  require dirname(__DIR__).'/widgets/class-clients-footer-widget.php';
  require dirname(__DIR__).'/widgets/class-footer-widget.php';
  require dirname(__DIR__).'/widgets/class-header-widget.php';
@@ -85,6 +86,10 @@ namespace {
  $edited_cta=new \Jednotka\Elementor\Widgets\Clients_Footer_Widget;
  $edited_cta->overrides=['heading'=>'Iný nadpis'];
  check(str_contains($edited_cta->output(),'Iný nadpis'),'a newly edited heading stays as saved');
+ $typo_cta=new \Jednotka\Elementor\Widgets\Clients_Footer_Widget;
+ $typo_cta->overrides=['heading'=>'Spravme aj z vás Jednotku vo vašom obore','description'=>"Web, značka alebo marketing.  Spolu z vás spravíme jednotku vo vašom obore.\n"];
+ $typo_html=$typo_cta->output();
+ check(str_contains($typo_html,'vo vašom odbore')&&!str_contains($typo_html,'obore')&&str_contains($typo_html,'čo vás dnes najviac brzdí'),'saved copy with the obore typo and extra spaces is fixed');
  $placeholder=new \Jednotka\Elementor\Widgets\Footer_Widget;
  $placeholder->overrides=['social_links'=>[['_id'=>'a','label'=>'Ig','accessible_name'=>'Instagram','link'=>['url'=>'#']],['_id'=>'b','label'=>'Bē','accessible_name'=>'Behance','link'=>['url'=>'#']]],'contact_links'=>[['_id'=>'c','label'=>'hello@jednotka.sk','link'=>['url'=>'mailto:hello@jednotka.sk']],['_id'=>'d','label'=>'+421 000 000 000','link'=>['url'=>'tel:+421000000000']]]];
  $placeholder_html=$placeholder->output();

@@ -59,13 +59,13 @@ class Stats_Widget extends Widget_Base {
 	private function default_testimonials() {
 		return array(
 			array( 'quote' => '" Fantastická spolupráca - promptná komunikácia, rýchle a kvalitné riešenie a hlavne s prínosom objektívnych výsledkov. Odporúčam "', 'name' => 'Patrik B.', 'role' => 'Fitness centrum' ),
-			array( 'quote' => '" Cením osobný prístup, záujem, a veľmi ustretovú komunikáciu, logo mi dodali vo viacerých verziách a už teraz sa nachádza na firemnom oblečení. Som veľmi spokojný s výsledkom, ďakujem."', 'name' => 'Roman Buckulčík', 'role' => 'Fitness centrum' ),
+			array( 'quote' => '" Cením osobný prístup, záujem, a veľmi ústretovú komunikáciu, logo mi dodali vo viacerých verziách a už teraz sa nachádza na firemnom oblečení. Som veľmi spokojný s výsledkom, ďakujem."', 'name' => 'Roman Buckulčík', 'role' => 'Fitness centrum' ),
 			array( 'quote' => '“ Super, že neriešili len pekný dizajn, ale celý predaj. ”', 'name' => 'Lucia Benková', 'role' => 'Lokálna značka' ),
 		);
 	}
 	/** Saved quotes use mixed marks; show them all the same way. */
 	private function quote_text( $quote ) {
-		return '„' . trim( html_entity_decode( $quote, ENT_QUOTES, 'UTF-8' ), " \t\r\n\"'“”„" ) . '“';
+		return '„' . trim( \Jednotka\Elementor\Plugin::fix_copy( html_entity_decode( $quote, ENT_QUOTES, 'UTF-8' ) ), " \t\r\n\"'“”„" ) . '“';
 	}
 	private function inline_text( $key, $class = '' ) {
 		$this->add_inline_editing_attributes( $key, 'none' );

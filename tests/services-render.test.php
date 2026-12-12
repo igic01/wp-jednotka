@@ -36,6 +36,7 @@ namespace {
  function sanitize_title($s){$v=iconv('UTF-8','ASCII//TRANSLIT',$s);return trim(strtolower(preg_replace('/[^a-zA-Z0-9]+/','-',$v)),'-');}
  function wp_get_attachment_image_url($id,$size){return 'https://example.com/media-'.$id.'.jpg';}
  function untrailingslashit($s){return rtrim($s,'/');}
+ require dirname( __DIR__ ) . '/includes/class-plugin.php';
  require dirname( __DIR__ ) . '/widgets/class-services-widget.php';
  $w=new \Jednotka\Elementor\Widgets\Services_Widget;$html=$w->output();
  function check($v,$message){if(!$v)throw new \RuntimeException($message);}
