@@ -48,6 +48,7 @@ class Team_Widget extends Widget_Base {
 
 		$this->start_controls_section( 'motion_section', array( 'label' => 'Scrolling' ) );
 		$this->add_control( 'layout', array( 'label' => 'Layout', 'type' => Controls_Manager::SELECT, 'default' => 'grid', 'options' => array( 'grid' => 'Cards side by side (small team)', 'carousel' => 'Scrolling carousel (bigger team)' ) ) );
+		$this->add_control( 'show_heading', array( 'label' => 'Show heading', 'type' => Controls_Manager::SWITCHER, 'default' => '', 'description' => 'Off when the section sits right under the "Toto je Jednotka" hero: the text is then centered under that heading.', 'condition' => array( 'layout!' => 'carousel' ) ) );
 		$this->add_control( 'auto_scroll', array( 'label' => 'Automatic scrolling', 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
 		$this->add_control( 'speed', array( 'label' => 'Speed (pixels / second)', 'type' => Controls_Manager::NUMBER, 'default' => 45, 'min' => 5, 'max' => 200 ) );
 		$this->add_control( 'stage_label', array( 'label' => 'Carousel accessible name', 'type' => Controls_Manager::TEXT, 'default' => 'Náš tím. Potiahnite myšou alebo použite šípky na klávesnici.' ) );
@@ -112,11 +113,12 @@ class Team_Widget extends Widget_Base {
 	private function render_grid( $s ) {
 		$title_id = 'team-title-' . $this->get_id();
 		$columns  = max( 1, min( 4, count( $s['members'] ) ) );
+		$heading  = 'yes' === ( $s['show_heading'] ?? '' );
 		?>
-		<section class="team jn-team jn-team--grid" aria-labelledby="<?php echo esc_attr( $title_id ); ?>" data-auto="no">
+		<section class="team jn-team jn-team--grid<?php echo $heading ? '' : ' jn-team--under-hero'; ?>" <?php echo $heading ? 'aria-labelledby="' . esc_attr( $title_id ) . '"' : 'aria-label="Náš tím"'; ?> data-auto="no">
 			<div class="team__layout">
 				<div class="team__intro">
-					<h2 id="<?php echo esc_attr( $title_id ); ?>" <?php $this->inline_text( 'heading', 'team__title' ); ?>><?php echo nl2br( esc_html( $s['heading'] ) ); ?></h2>
+					<?php if ( $heading ) : ?><h2 id="<?php echo esc_attr( $title_id ); ?>" <?php $this->inline_text( 'heading', 'team__title' ); ?>><?php echo nl2br( esc_html( $s['heading'] ) ); ?></h2><?php endif; ?>
 					<p <?php $this->inline_text( 'description', 'team__text' ); ?>><?php echo esc_html( $s['description'] ); ?></p>
 				</div>
 				<div class="team__stage">
