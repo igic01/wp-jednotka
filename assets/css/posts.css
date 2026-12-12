@@ -32,10 +32,11 @@
   align-items: center;
   gap: 8px;
   margin-top: 12px;
-  color: rgb(255 255 255 / 42%);
+  color: var(--jn-text-small-color);
   font-family: "Aspekta Variable", Arial, sans-serif;
-  font-size: 14px;
+  font-size: var(--jn-text-small);
   font-weight: 600;
+  line-height: var(--jn-text-small-lh);
 }
 
 @media (max-width: 700px) {
@@ -244,9 +245,10 @@
   max-width: var(--posts-max-width, 1290px);
   margin: 0 auto;
   padding: 40px 0 140px;
-  color: rgb(255 255 255 / 58%);
+  color: var(--jn-text-lead-color);
   font-family: "Aspekta Variable", Arial, sans-serif;
-  font-size: 20px;
+  font-size: var(--jn-text-lead);
+  line-height: var(--jn-text-lead-lh);
 }
 
 .jn-posts .blog-empty[hidden] {
@@ -371,10 +373,10 @@
 .jn-posts .blog-card p {
   max-width: 27rem;
   margin: 10px 0 0;
-  color: rgb(255 255 255 / 58%);
+  color: var(--jn-text-body-color);
   font-family: "Aspekta Variable", Arial, sans-serif;
-  font-size: 18px;
-  line-height: 1.35;
+  font-size: var(--jn-text-body);
+  line-height: var(--jn-text-body-lh);
 }
 
 .jn-posts .blog-card-link:hover .blog-card-image {

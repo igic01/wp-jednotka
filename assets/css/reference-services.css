@@ -112,12 +112,12 @@
 
 .jn-services .services-overview-header p {
   margin: 22px 0 0;
-  color: rgb(255 255 255 / 70%);
+  color: var(--jn-text-large-color);
   font-family: var(--font-secondary);
-  font-size: clamp(24px, 1.9vw, 24px);
+  font-size: var(--jn-text-large);
   font-weight: 300;
   letter-spacing: 0;
-  line-height: 1.13;
+  line-height: var(--jn-text-large-lh);
 }
 
 .jn-services .services-overview-list {
@@ -168,12 +168,12 @@
 }
 
 .jn-services .service-copy {
-  color: rgb(255 255 255 / 70%);
+  color: var(--jn-text-large-color);
   font-family: var(--font-secondary);
-  font-size: clamp(22px, 1.85vw, 24px);
+  font-size: var(--jn-text-large);
   font-weight: 300;
   letter-spacing: 0;
-  line-height: 1.12;
+  line-height: var(--jn-text-large-lh);
 }
 
 .jn-services .service-arrow {

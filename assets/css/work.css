@@ -74,11 +74,11 @@
 .jn-work .services-timeline-step p {
   max-width: 260px;
   margin: 0;
-  color: rgb(255 255 255 / 60%);
+  color: var(--jn-text-body-color);
   font-family: "Aspekta Variable", Arial, sans-serif;
-  font-size: 16px;
+  font-size: var(--jn-text-body);
   font-weight: 400;
-  line-height: 1.45;
+  line-height: var(--jn-text-body-lh);
 }
 
 /* Intro animation: the line draws, then nodes pop in and the text follows, one step at a time */

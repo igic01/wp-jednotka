@@ -185,12 +185,12 @@
 
 .jn-results .project-card p {
   margin: 8px 0 0;
-  color: rgb(255 255 255 / 67%);
+  color: var(--jn-text-large-color);
   font-family: var(--font-accent);
-  font-size: clamp(19px, 1.7vw, 25px);
+  font-size: var(--jn-text-large);
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 1.08;
+  line-height: var(--jn-text-large-lh);
 }
 
 @media (max-width: 900px) {

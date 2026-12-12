@@ -32,9 +32,9 @@
 .jn-team .team__text {
   max-width: 520px;
   margin: clamp(20px, 2.4vw, 36px) 0 0;
-  color: rgb(255 255 255 / 68%);
-  font-size: clamp(16px, 1.4vw, 21px);
-  line-height: 1.6;
+  color: var(--jn-text-lead-color);
+  font-size: var(--jn-text-lead);
+  line-height: var(--jn-text-lead-lh);
 }
 
 .jn-team .team__stage {

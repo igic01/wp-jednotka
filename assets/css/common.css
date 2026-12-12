@@ -15,6 +15,24 @@ body.elementor-editor-active {
     --jn-heading-xl: clamp(48px, 7.2vw, 108px); /* short section headings */
     --jn-heading-lg: clamp(42px, 5.2vw, 76px); /* longer section headings */
     --jn-heading-tracking: -.02em;
+
+    /* Shared text styles. Change the look of all secondary texts here. */
+    /* Intro text under a section heading. */
+    --jn-text-lead: clamp(17px, 1.4vw, 20px);
+    --jn-text-lead-lh: 1.55;
+    --jn-text-lead-color: rgb(255 255 255 / 72%);
+    /* Deliberately large copy: the services list, project cards. */
+    --jn-text-large: clamp(20px, 1.85vw, 24px);
+    --jn-text-large-lh: 1.15;
+    --jn-text-large-color: rgb(255 255 255 / 72%);
+    /* Text inside cards: benefits, FAQ answers, process steps, job and blog cards. */
+    --jn-text-body: 16px;
+    --jn-text-body-lh: 1.55;
+    --jn-text-body-color: rgb(255 255 255 / 66%);
+    /* Dates, notes, meta data, footer notes. */
+    --jn-text-small: 14px;
+    --jn-text-small-lh: 1.4;
+    --jn-text-small-color: rgb(255 255 255 / 50%);
 }
 
 /* Google rating pill, shown by the Stats widget. */

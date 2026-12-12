@@ -55,7 +55,7 @@
 }
 .jn-career-jobs .career-perk-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .jn-career-jobs .career-perk h3 { margin: 0 0 8px; font: 800 22px/1.15 "Urbanist", Arial, sans-serif; overflow-wrap: anywhere; }
-.jn-career-jobs .career-perk p { margin: 0; color: rgb(255 255 255 / 62%); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.jn-career-jobs .career-perk p { margin: 0; color: var(--jn-text-body-color); font-size: var(--jn-text-body); line-height: var(--jn-text-body-lh); overflow-wrap: anywhere; }
 
 /* Heading and search */
 .jn-career-jobs .career-jobs-head {
@@ -163,8 +163,8 @@
   text-transform: uppercase;
 }
 .jn-career-jobs .career-job h3 { margin: 0; font: 800 clamp(26px, 3vw, 40px)/1.1 "Urbanist", Arial, sans-serif; color: #fff; letter-spacing: -0.01em; overflow-wrap: anywhere; }
-.jn-career-jobs .career-job-description { margin: 12px 0 0; max-width: 760px; color: #ffffff99; font-size: 17px; line-height: 1.55; overflow-wrap: anywhere; }
-.jn-career-jobs .career-job-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; color: #ffffffb3; font-size: 14px; overflow-wrap: anywhere; }
+.jn-career-jobs .career-job-description { margin: 12px 0 0; max-width: 760px; color: var(--jn-text-body-color); font-size: var(--jn-text-body); line-height: var(--jn-text-body-lh); overflow-wrap: anywhere; }
+.jn-career-jobs .career-job-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; color: var(--jn-text-small-color); font-size: var(--jn-text-small); overflow-wrap: anywhere; line-height: var(--jn-text-small-lh); }
 .jn-career-jobs .career-job-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: 999px; background: rgb(255 255 255 / 6%); }
 .jn-career-jobs .career-job-chip svg { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .jn-career-jobs .career-job-toggle {
@@ -203,7 +203,7 @@
   border-top: 1px solid var(--career-line);
 }
 .jn-career-jobs .career-job-body > .career-job-apply:only-child { grid-column: 2; }
-.jn-career-jobs .career-job-details { color: rgb(255 255 255 / 72%); font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
+.jn-career-jobs .career-job-details { color: var(--jn-text-body-color); font-size: var(--jn-text-body); line-height: var(--jn-text-body-lh); overflow-wrap: anywhere; }
 .jn-career-jobs .career-job-details > :first-child { margin-top: 0; }
 .jn-career-jobs .career-job-details > :last-child { margin-bottom: 0; }
 .jn-career-jobs .career-job-details h4 {
@@ -238,7 +238,7 @@
   background: linear-gradient(160deg, rgb(95 45 245 / 26%), rgb(95 45 245 / 6%)) #141414;
 }
 .jn-career-jobs .career-job-apply-heading { margin: 0 0 8px; font: 800 22px/1.15 "Urbanist", Arial, sans-serif; color: #fff; overflow-wrap: anywhere; }
-.jn-career-jobs .career-job-apply-text { margin: 0 0 22px; color: rgb(255 255 255 / 65%); font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+.jn-career-jobs .career-job-apply-text { margin: 0 0 22px; color: var(--jn-text-body-color); font-size: var(--jn-text-body); line-height: var(--jn-text-body-lh); overflow-wrap: anywhere; }
 .jn-career-jobs .career-job-link {
   display: inline-flex;
   align-items: center;
@@ -281,10 +281,10 @@
   padding: 32px 0;
   border-top: 1px solid rgb(255 255 255 / 12%);
   border-bottom: 1px solid rgb(255 255 255 / 12%);
-  color: rgb(255 255 255 / 60%);
-  font-size: 20px;
+  color: var(--jn-text-lead-color);
+  font-size: var(--jn-text-lead);
   font-weight: 400;
-  line-height: 1.4;
+  line-height: var(--jn-text-lead-lh);
 }
 .jn-career-jobs .career-jobs-empty[hidden],
 .jn-career-jobs .career-job[hidden],

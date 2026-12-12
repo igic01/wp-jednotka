@@ -46,11 +46,11 @@
 .jn-contact .services-contact-copy p {
   max-width: 470px;
   margin: 0;
-  color: rgb(255 255 255 / 66%);
+  color: var(--jn-text-lead-color);
   font-family: "Aspekta Variable", Arial, sans-serif;
-  font-size: 18px;
+  font-size: var(--jn-text-lead);
   font-weight: 400;
-  line-height: 1.42;
+  line-height: var(--jn-text-lead-lh);
 }
 
 .jn-contact .services-contact-form {
@@ -123,10 +123,11 @@
 
 .jn-contact .services-form-note {
   margin: 0;
-  color: rgb(255 255 255 / 66%);
+  color: var(--jn-text-small-color);
   font-family: "Aspekta Variable", Arial, sans-serif;
-  font-size: 14px;
+  font-size: var(--jn-text-small);
   font-weight: 400;
+  line-height: var(--jn-text-small-lh);
 }
 
 @media (max-width: 900px) {

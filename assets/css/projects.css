@@ -110,7 +110,8 @@
 
 .jn-projects .projects__caption span {
   color: rgb(255 255 255 / 72%);
-  font-size: clamp(13px, 1vw, 15px);
+  font-size: var(--jn-text-small);
+  line-height: var(--jn-text-small-lh);
 }
 
 .jn-projects .projects__item:hover .projects__caption,

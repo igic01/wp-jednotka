@@ -357,11 +357,11 @@
 
 .jn-hero .hero-copy p {
   margin: 0;
-  color: rgb(255 255 255 / 72%);
+  color: var(--jn-text-lead-color);
   font-family: Arial, sans-serif;
-  font-size: 17px;
+  font-size: var(--jn-text-lead);
   font-weight: 400;
-  line-height: 1.35;
+  line-height: var(--jn-text-lead-lh);
   text-align: center;
 }
 
