@@ -26,7 +26,7 @@ class Team_Widget extends Widget_Base {
 
 	protected function register_controls() {
 		$this->start_controls_section( 'intro_section', array( 'label' => 'Introduction' ) );
-		$this->text_controls( $this, 'heading', 'Heading', '{{WRAPPER}} .team__title', 'Náš tím', true );
+		$this->text_controls( $this, 'heading', 'Heading', '{{WRAPPER}} .team__title', 'Toto je Jednotka', true );
 		$this->text_controls( $this, 'description', 'Description', '{{WRAPPER}} .team__text', 'Sme menší tím, ktorý pozná každý projekt zblízka. Každý z nás má na starosti svoju oblasť a spolu dbáme na to, aby všetko fungovalo ako celok.', true );
 		$this->end_controls_section();
 
@@ -47,6 +47,7 @@ class Team_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'motion_section', array( 'label' => 'Scrolling' ) );
+		$this->add_control( 'layout', array( 'label' => 'Layout', 'type' => Controls_Manager::SELECT, 'default' => 'grid', 'options' => array( 'grid' => 'Cards side by side (small team)', 'carousel' => 'Scrolling carousel (bigger team)' ) ) );
 		$this->add_control( 'auto_scroll', array( 'label' => 'Automatic scrolling', 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
 		$this->add_control( 'speed', array( 'label' => 'Speed (pixels / second)', 'type' => Controls_Manager::NUMBER, 'default' => 45, 'min' => 5, 'max' => 200 ) );
 		$this->add_control( 'stage_label', array( 'label' => 'Carousel accessible name', 'type' => Controls_Manager::TEXT, 'default' => 'Náš tím. Potiahnite myšou alebo použite šípky na klávesnici.' ) );
@@ -107,9 +108,38 @@ class Team_Widget extends Widget_Base {
 		return $members;
 	}
 
+	/** Small team: heading and text on top, all cards side by side, nothing scrolls. */
+	private function render_grid( $s ) {
+		$title_id = 'team-title-' . $this->get_id();
+		$columns  = max( 1, min( 4, count( $s['members'] ) ) );
+		?>
+		<section class="team jn-team jn-team--grid" aria-labelledby="<?php echo esc_attr( $title_id ); ?>" data-auto="no">
+			<div class="team__layout">
+				<div class="team__intro">
+					<h2 id="<?php echo esc_attr( $title_id ); ?>" <?php $this->inline_text( 'heading', 'team__title' ); ?>><?php echo nl2br( esc_html( $s['heading'] ) ); ?></h2>
+					<p <?php $this->inline_text( 'description', 'team__text' ); ?>><?php echo esc_html( $s['description'] ); ?></p>
+				</div>
+				<div class="team__stage">
+					<div class="team__track">
+						<div class="team__group" style="--team-columns: <?php echo esc_attr( $columns ); ?>;"><?php $this->render_members( $s['members'] ); ?></div>
+					</div>
+				</div>
+			</div>
+		</section>
+		<?php
+	}
+
 	protected function render() {
 		$s = $this->get_settings_for_display();
 		$s['members'] = $this->current_members( $s['members'] );
+		// The section was renamed; pages saved with the old heading show the new one.
+		if ( 'Náš tím' === trim( $s['heading'] ) ) {
+			$s['heading'] = 'Toto je Jednotka';
+		}
+		if ( 'carousel' !== ( $s['layout'] ?? 'grid' ) ) {
+			$this->render_grid( $s );
+			return;
+		}
 		?>
 		<section class="team jn-team" aria-labelledby="team-title-<?php echo esc_attr( $this->get_id() ); ?>" data-auto="<?php echo esc_attr( $s['auto_scroll'] ); ?>" data-speed="<?php echo esc_attr( max( 5, min( 200, (float) $s['speed'] ) ) ); ?>">
 			<div class="team__layout">

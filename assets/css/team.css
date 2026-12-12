@@ -123,3 +123,30 @@
 .jn-team .team__title, .jn-team .team-card__role, .jn-team .team-card__name { overflow-wrap: anywhere; }
 .jn-team .team__stage:focus-visible { outline: 2px solid #9b75ff; outline-offset: 5px; }
 .jn-team .team-card { background: #1a1a1a; }
+
+/* Small team: heading and text on top, cards side by side in the 1290px grid. Nothing scrolls. */
+.jn-team.jn-team--grid .team__layout {
+  display: block;
+  min-height: 0;
+  padding: clamp(80px, 9vw, 140px) max(clamp(16px, 7vw, 110px), calc((100% - 1290px) / 2));
+}
+.jn-team.jn-team--grid .team__intro { margin-bottom: clamp(40px, 5vw, 72px); }
+.jn-team.jn-team--grid .team__text { max-width: 600px; }
+.jn-team.jn-team--grid .team__stage { overflow: visible; cursor: auto; touch-action: auto; user-select: auto; -webkit-user-select: auto; }
+.jn-team.jn-team--grid .team__track { display: block; width: auto; transform: none; }
+.jn-team.jn-team--grid .team__group {
+  display: grid;
+  grid-template-columns: repeat(var(--team-columns, 4), minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+  width: auto;
+}
+.jn-team.jn-team--grid .team-card { height: auto; margin: 0; aspect-ratio: 3 / 4; }
+.jn-team.jn-team--grid .team-card__role { font-size: clamp(20px, 1.9vw, 30px); }
+.jn-team.jn-team--grid .team-card__name { font-size: clamp(14px, 1.1vw, 17px); }
+@media (max-width: 1024px) {
+  .jn-team.jn-team--grid .team__group { grid-template-columns: repeat(min(var(--team-columns, 4), 2), minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .jn-team.jn-team--grid .team__layout { padding: 72px clamp(16px, 7vw, 110px); }
+  .jn-team.jn-team--grid .team__intro { padding-right: 0; }
+}
