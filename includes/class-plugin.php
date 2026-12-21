@@ -23,6 +23,9 @@ final class Plugin {
 		require_once JEDNOTKA_ELEMENTOR_PATH . 'includes/class-contact-form.php';
 		Contact_Form::init();
 
+		require_once JEDNOTKA_ELEMENTOR_PATH . 'includes/class-case-studies.php';
+		Case_Studies::init();
+
 		add_action( 'elementor/elements/categories_registered', array( __CLASS__, 'register_category' ) );
 		add_action( 'elementor/widgets/register', array( __CLASS__, 'register_widgets' ) );
 		add_action( 'elementor/element/container/section_layout_container/after_section_end', array( __CLASS__, 'set_container_width_default' ) );
@@ -163,6 +166,8 @@ final class Plugin {
 		$widgets_manager->register( new Widgets\Projects_Widget() );
 		require_once JEDNOTKA_ELEMENTOR_PATH . 'widgets/class-values-widget.php';
 		$widgets_manager->register( new Widgets\Values_Widget() );
+		require_once JEDNOTKA_ELEMENTOR_PATH . 'widgets/class-case-study-widget.php';
+		$widgets_manager->register( new Widgets\Case_Study_Widget() );
 	}
 
 	public static function register_assets() {
@@ -170,6 +175,8 @@ final class Plugin {
 		wp_register_style( 'jednotka-career-jobs', JEDNOTKA_ELEMENTOR_URL . 'assets/css/career-jobs.css', array( 'jednotka-common' ), JEDNOTKA_ELEMENTOR_VERSION );
 		wp_register_script( 'jednotka-career-jobs', JEDNOTKA_ELEMENTOR_URL . 'assets/js/career-jobs.js', array( 'elementor-frontend' ), JEDNOTKA_ELEMENTOR_VERSION, true );
 		wp_register_style( 'jednotka-career-hero', JEDNOTKA_ELEMENTOR_URL . 'assets/css/career-hero.css', array( 'jednotka-common' ), JEDNOTKA_ELEMENTOR_VERSION );
+		wp_register_style( 'jednotka-case-study', JEDNOTKA_ELEMENTOR_URL . 'assets/css/case-study.css', array( 'jednotka-common' ), JEDNOTKA_ELEMENTOR_VERSION );
+		wp_register_script( 'jednotka-case-study', JEDNOTKA_ELEMENTOR_URL . 'assets/js/case-study.js', array(), JEDNOTKA_ELEMENTOR_VERSION, true );
 		wp_register_style( 'jednotka-gallery', JEDNOTKA_ELEMENTOR_URL . 'assets/css/gallery.css', array( 'jednotka-common' ), JEDNOTKA_ELEMENTOR_VERSION );
 		wp_register_script( 'jednotka-gallery', JEDNOTKA_ELEMENTOR_URL . 'assets/js/gallery.js', array( 'elementor-frontend' ), JEDNOTKA_ELEMENTOR_VERSION, true );
 		wp_register_style( 'jednotka-footer', JEDNOTKA_ELEMENTOR_URL . 'assets/css/footer.css', array( 'jednotka-clients-footer' ), JEDNOTKA_ELEMENTOR_VERSION );

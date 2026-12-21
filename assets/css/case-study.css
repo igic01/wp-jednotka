@@ -1,0 +1,129 @@
+@font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-800.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Aspekta Variable'; src: url('../fonts/AspektaVariable.woff2') format('woff2-variations'); font-weight: 50 1000; font-style: normal; font-display: swap; }
+.jn-case, .jn-case * { box-sizing: border-box; }
+/* One scale for the whole page.
+   Text: h1, h2, --case-title (card names), --case-number (all tiles), --jn-text-lead (reading), --jn-text-body (labels).
+   Space: --case-section between sections, --case-block between text and media, --case-gap inside grids, --case-line between lines of text.
+   Columns: halves with --case-gap, so texts, screenshots and cards share the same middle line. */
+.jn-case { --case-section: clamp(80px, 9vw, 128px); --case-block: clamp(32px, 4vw, 56px); --case-gap: clamp(12px, 1.7vw, 24px); --case-line: 16px; --case-pad: clamp(18px, 2.2vw, 32px); --case-radius: clamp(20px, 2vw, 28px); --case-title: clamp(26px, 2.6vw, 38px); --case-number: clamp(28px, 3.6vw, 52px);
+  padding: clamp(48px, 7vw, 104px) clamp(16px, 7vw, 110px) var(--case-section); color: #fff; background: #0f0f0f; font-family: "Aspekta Variable", Arial, sans-serif; }
+.jn-case :is(h1, h2, h3) { margin: 0; color: #fff; font-family: 'Urbanist', Arial, sans-serif; font-weight: 800; letter-spacing: var(--jn-heading-tracking); line-height: 1; text-wrap: balance; }
+.jn-case :is(p, ul, dl, dd, figure) { margin: 0; }
+.jn-case ul { padding: 0; list-style: none; }
+/* After the reset above, with the same weight, so figures and lists stay centred too. */
+.jn-case > :is(*, figure, dl) { width: 100%; max-width: 1290px; margin-inline: auto; }
+/* Line the header up with the 1290px content, as on the home page. */
+@media (min-width: 1025px) { body:has(.jn-case) .jn-header { padding-inline: max(clamp(16px, 7vw, 110px), calc((100% - 1290px) / 2)); } }
+.jn-case img { display: block; width: 100%; height: auto; }
+
+.jn-case__hero h1 { max-width: 1200px; font-size: var(--jn-heading-xl); line-height: .98; }
+.jn-case__lead, .jn-case__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--case-gap); align-items: start; }
+.jn-case__lead { margin-top: var(--case-block); }
+.jn-case :is(.jn-case__intro, .jn-case__text) { color: var(--jn-text-lead-color); font-size: var(--jn-text-lead); line-height: var(--jn-text-lead-lh); }
+.jn-case .jn-case__intro { max-width: 580px; }
+.jn-case__hero > .jn-case__intro { margin-top: var(--case-gap); }
+/* The same glass as the service badges in the home hero (.hero-badge). */
+.jn-case__tags li, .jn-case__stats > div, .jn-case__chart { position: relative; background: rgb(255 255 255 / 10%); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+:is(.jn-case__tags li, .jn-case__stats > div, .jn-case__chart)::before { content: ""; position: absolute; inset: 0; padding: .7px; border-radius: inherit; background: linear-gradient(135deg, rgb(255 255 255 / 72%) 0%, rgb(255 255 255 / 18%) 34%, rgb(255 255 255 / 8%) 54%, rgb(255 255 255 / 42%) 100%); pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.jn-case__tags { display: flex; flex-wrap: wrap; gap: 10px; }
+.jn-case__tags li { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 8px 18px; border-radius: 999px; font-size: var(--jn-text-body); line-height: 1.2; }
+.jn-case .jn-case__tags img { width: 18px; height: 18px; object-fit: contain; }
+/* Same button as "Napíšte nám" in the header. */
+.jn-case .jn-case__site { display: inline-flex; align-items: center; gap: 12px; min-height: 49px; margin-top: var(--case-gap); padding: 12px 22px; border-radius: 999px; color: #fff; background: #5f2df5; font-size: var(--jn-text-body); font-weight: 700; line-height: 1.22; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+.jn-case__cover { margin-top: var(--case-block) !important; overflow: hidden; border-radius: var(--case-radius); background: #1a1a1a; }
+.jn-case__cover img { max-height: 720px; object-fit: cover; }
+
+.jn-case__stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--case-gap); }
+.jn-case .jn-case__cover + .jn-case__stats { margin-top: var(--case-gap); }
+.jn-case__stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--case-line); padding: var(--case-pad); border-radius: var(--case-radius); }
+.jn-case__stats dd { display: flex; align-items: center; gap: .24em; font-family: 'Urbanist', Arial, sans-serif; font-size: var(--case-number); font-weight: 800; letter-spacing: var(--jn-heading-tracking); line-height: 1; white-space: nowrap; }
+/* Icon next to the number, as on the hero badges. */
+.jn-case__stats svg { flex: none; width: .7em; height: .7em; fill: none; stroke: #ff6b00; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.jn-case__stats dt { color: var(--jn-text-lead-color); font-size: var(--jn-text-body); font-weight: 400; line-height: 1.4; text-wrap: balance; }
+
+.jn-case > :is(.jn-case__row, .jn-case__chapter, .jn-case__review, .jn-case__cta, .jn-case__more) { margin-top: var(--case-section); }
+.jn-case__chapter { scroll-margin-top: 110px; }
+.jn-case h2 { font-size: var(--jn-heading-lg); line-height: .98; }
+.jn-case__text { display: grid; gap: var(--case-line); }
+.jn-case__text ul { display: grid; gap: 10px; }
+.jn-case__text li { position: relative; padding-left: 24px; }
+.jn-case__text li::before { content: ""; position: absolute; top: .55em; left: 0; width: 9px; height: 9px; border-radius: 50%; background: #8b6cf0; }
+.jn-case .jn-case__chapter > .jn-case__row ~ * { margin-top: var(--case-block); }
+.jn-case .jn-case__chapter > .jn-case__stats + .jn-case__gallery { margin-top: var(--case-gap); }
+
+/* Orders by month. The marked months carry a number, the others show it on hover. */
+.jn-case__chart { padding: var(--case-pad); border-radius: var(--case-radius); }
+.jn-case__chart figcaption { color: var(--jn-text-lead-color); font-size: var(--jn-text-body); line-height: 1.4; }
+.jn-case .jn-case__months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); height: clamp(260px, 30vw, 400px); margin: var(--case-block) 0 0; padding: 0; list-style: none; }
+.jn-case__months li { display: flex; flex-direction: column-reverse; min-width: 0; text-align: center; }
+.jn-case__month { flex: none; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / 22%); color: var(--jn-text-lead-color); font-size: var(--jn-text-body); line-height: 1.3; }
+.jn-case__column { position: relative; flex: 1; }
+.jn-case__column::before { content: ""; position: absolute; bottom: 0; left: 50%; width: min(48px, 62%); height: var(--h); border-radius: 6px 6px 0 0; background: rgb(255 255 255 / 26%); transform: translateX(-50%); }
+.jn-case__months .is-up .jn-case__column::before { background: #ff6b00; }
+/* December is not over yet. */
+.jn-case__months .is-open .jn-case__column::before { background: repeating-linear-gradient(135deg, #ff6b00 0 5px, #ff6b0066 5px 10px); }
+.jn-case__column b { position: absolute; bottom: calc(var(--h) + 8px); left: 50%; color: #fff; font-size: var(--jn-text-lead); font-weight: 600; line-height: 1; white-space: nowrap; opacity: 0; transform: translateX(-50%); transition: opacity 160ms; }
+.jn-case__months :is(.is-marked, li:hover) b { opacity: 1; }
+.jn-case .jn-case__events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--case-gap); margin-top: var(--case-block); }
+.jn-case__events li { color: var(--jn-text-lead-color); font-size: var(--jn-text-body); line-height: 1.4; }
+.jn-case__events strong { display: block; margin-bottom: 4px; color: #fff; font-size: var(--jn-text-lead); font-weight: 600; }
+
+.jn-case__compare { --pos: 50%; position: relative; overflow: hidden; border-radius: var(--case-radius); background: #1a1a1a; }
+.jn-case__compare .jn-case__before { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.jn-case__label { position: absolute; bottom: 18px; padding: 8px 14px; border-radius: 999px; background: #0f0f0f; font-size: var(--jn-text-body); line-height: 1.3; pointer-events: none; }
+.jn-case__label--before { left: 18px; }
+.jn-case__label--after { right: 18px; }
+.jn-case__handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 4px; margin-left: -2px; background: #fff; pointer-events: none; }
+.jn-case__handle svg { position: absolute; top: 50%; left: 50%; width: 48px; height: 48px; padding: 11px; border-radius: 50%; background: #fff; fill: none; stroke: #17102b; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transform: translate(-50%, -50%); }
+/* The invisible range input covers the image, so dragging, touch and arrow keys all work natively. */
+.jn-case__compare input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.jn-case__compare:has(input:focus-visible) { outline: 3px solid #8b6cf0; outline-offset: 3px; }
+
+/* Before and after next to each other: tall screenshots with the sections under the hero. */
+.jn-case__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--case-gap); }
+.jn-case__pair img { border-radius: var(--case-radius); }
+.jn-case :is(.jn-case__pair, .jn-case__gallery) figcaption { margin-bottom: var(--case-line); color: #fff; font-size: var(--jn-text-lead); line-height: 1.3; }
+.jn-case .jn-case__gallery figcaption { margin: var(--case-line) 0 0; }
+
+.jn-case__gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--case-gap); }
+.jn-case__gallery:not(:has(> :nth-child(2), > .is-wide)) { grid-template-columns: minmax(0, 560px); }
+@media (min-width: 801px) { .jn-case__gallery:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.jn-case__gallery .is-wide { grid-column: 1 / -1; }
+.jn-case__gallery img { border-radius: var(--case-radius); }
+.jn-case__gallery figure:not(.is-wide) img { height: 100%; object-fit: cover; }
+.jn-case__gallery figure:has(figcaption) img { height: auto !important; }
+
+.jn-case__review .jn-review { max-width: 760px; margin-inline: auto; }
+
+/* Same gradient as the home hero, solid enough in the middle for white text. */
+.jn-case__cta { display: grid; justify-items: center; gap: 32px; padding: clamp(56px, 7vw, 96px) 24px; border-radius: var(--case-radius); text-align: center; background: linear-gradient(180deg, #09031a 0%, #170540 32%, #522fc7 100%); }
+.jn-case__cta h2 { max-width: 900px; }
+/* Same shape as the header button, white because the panel is purple. */
+.jn-case .jn-case__cta a { display: inline-flex; align-items: center; gap: 12px; min-height: 49px; padding: 12px 22px; border-radius: 999px; color: #17102b; background: #fff; font-size: var(--jn-text-body); font-weight: 700; line-height: 1.22; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+:is(.jn-case__cta, .jn-case__site) svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transform: rotate(45deg); transition: transform 360ms cubic-bezier(.16, 1, .3, 1); }
+:is(.jn-case__cta a, .jn-case__site):is(:hover, :focus-visible) svg { transform: rotate(0); }
+
+.jn-case__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--case-block) var(--case-gap); margin-top: var(--case-block); }
+.jn-case .jn-case__card { display: block; color: #fff; text-decoration: none; }
+.jn-case__card figure { overflow: hidden; border-radius: var(--case-radius); background: #1a1a1a; }
+.jn-case__card img { aspect-ratio: 4 / 3; object-fit: cover; transition: transform 500ms cubic-bezier(.22, 1, .36, 1); }
+.jn-case a.jn-case__card:is(:hover, :focus-visible) img { transform: scale(1.03); }
+.jn-case__card :is(h2, h3) { margin-top: var(--case-line); font-size: var(--case-title); }
+.jn-case__card p { margin-top: 8px; color: var(--jn-text-lead-color); font-size: var(--jn-text-lead); line-height: 1.4; }
+
+@media (max-width: 1040px) { .jn-case__stats:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 800px) {
+  .jn-case__lead, .jn-case__row, .jn-case__cards, .jn-case__pair { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .jn-case__cards, .jn-case__pair { gap: var(--case-block); }
+  .jn-case__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jn-case__stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .jn-case .jn-case__events { grid-template-columns: minmax(0, 1fr); gap: var(--case-line); }
+  .jn-case__label { bottom: 10px; padding: 5px 10px; }
+  .jn-case__label--before { left: 10px; }
+  .jn-case__label--after { right: 10px; }
+  .jn-case__handle svg { width: 38px; height: 38px; padding: 9px; }
+}
+/* Twelve months fit a phone only as initials. */
+@media (max-width: 600px) { .jn-case__month { font-size: 0; } .jn-case__month::first-letter { font-size: var(--jn-text-body); text-transform: uppercase; } }
+@media (max-width: 520px) { .jn-case__gallery { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .jn-case__card img, .jn-case__column b, :is(.jn-case__cta, .jn-case__site) svg { transition: none; } }

@@ -118,6 +118,10 @@ class Results_Widget extends Widget_Base {
 
 	protected function render() {
 		$s = $this->get_settings_for_display();
+		// The editor keeps the saved cards, so inline editing stays tied to the right card.
+		if ( ! \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+			$s['projects'] = \Jednotka\Elementor\Case_Studies::results_cards( $s['projects'] );
+		}
 		$title_id = 'results-title-' . $this->get_id();
 		?>
 		<section class="results-section jn-results" aria-labelledby="<?php echo esc_attr( $title_id ); ?>" data-animate="<?php echo esc_attr( $s['animate'] ); ?>">
