@@ -9,23 +9,24 @@ class FakeFormData {
   [Symbol.iterator]() { return this.items[Symbol.iterator](); }
 }
 
-function setup({ fetch, entries = [] } = {}) {
+function setup({ fetch, entries = [], search, select = null } = {}) {
   const button = { disabled: false };
   const form = new EventTarget();
   form.entries = entries; form.kept = null; form.added = [];
-  form.querySelector = () => button;
+  form.querySelector = selector => selector.startsWith('select') ? select : button;
   form.append = element => form.added.push(element);
   form.replaceChildren = element => { form.kept = element; };
   const calls = [];
   const window = {
     jednotkaContact: { url: '/wp-admin/admin-ajax.php', nonce: 'abc' },
+    location: { search },
     fetch: (...args) => { calls.push(args); return fetch(...args); },
   };
   const document = {
     querySelectorAll: () => [form],
     createElement: () => ({ style: {}, setAttribute() {}, hidden: false }),
   };
-  vm.runInNewContext(fs.readFileSync(__dirname + '/../assets/js/contact-page.js', 'utf8'), { window, document, FormData: FakeFormData });
+  vm.runInNewContext(fs.readFileSync(__dirname + '/../assets/js/contact-page.js', 'utf8'), { window, document, FormData: FakeFormData, URLSearchParams });
   return { form, button, calls, status: form.added[0] };
 }
 
@@ -69,4 +70,34 @@ test('server and network failures keep the form and show an error', async () => 
   await submit(offline.form);
   assert.match(offline.status.textContent, /nepodarilo/);
   assert.equal(offline.status.style.color, '#ff6b7d');
+});
+
+function serviceSelect() {
+  const options = ['S čím vám môžeme pomôcť?', 'Web / e-shop', 'Email marketing', 'Iné'].map((textContent, index) => ({ textContent, disabled: index === 0 }));
+  const value = { textContent: options[0].textContent };
+  const classes = new Set(['is-empty']);
+  const items = [1, 2, 3].map(index => ({ dataset: { index: String(index) }, setAttribute(name, state) { this[name] = state; } }));
+  const dropdown = {
+    querySelector: selector => selector === '.jdn-select__value' ? value : { classList: { remove: name => classes.delete(name) } },
+    querySelectorAll: () => items,
+  };
+  return { options, selectedIndex: 0, closest: () => dropdown, value, classes, items };
+}
+
+test('a service link preselects the matching option in the drawn dropdown', () => {
+  const select = serviceSelect();
+  setup({ search: '?oblast=web-e-shop', select });
+  assert.equal(select.selectedIndex, 1);
+  assert.equal(select.value.textContent, 'Web / e-shop');
+  assert.equal(select.classes.has('is-empty'), false);
+  assert.deepEqual(select.items.map(item => item['aria-selected']), ['true', 'false', 'false']);
+});
+
+test('no or unknown service leaves the form as it was', () => {
+  for (const search of ['', '?oblast=nieco', '?oblast=s-cim-vam-mozeme-pomoct']) {
+    const select = serviceSelect();
+    setup({ search, select });
+    assert.equal(select.selectedIndex, 0);
+    assert.equal(select.classes.has('is-empty'), true);
+  }
 });

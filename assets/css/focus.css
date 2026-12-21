@@ -1,4 +1,8 @@
 /* Our Story's scroll statement with the hero's glass badges in place of photos. */
+/* Shorter than Our Story: one short sentence does not need three screens of scrolling. */
+@media (prefers-reduced-motion: no-preference) {
+  .jn-focus { height: var(--story-scroll-height, 200vh); }
+}
 .jn-focus .jn-focus__text { white-space: pre-line; }
 .jn-focus .jn-focus__badges { position: absolute; inset: 0; z-index: 0; width: min(1440px, 100%); margin-inline: auto; pointer-events: none; }
 .jn-focus .jn-focus__badge { --visibility: 0; position: absolute; left: var(--x); top: var(--y); opacity: var(--visibility); filter: blur(calc((1 - var(--visibility)) * 14px)); transform: translate3d(0, calc((1 - var(--visibility)) * 34px), 0) rotate(var(--r)); will-change: opacity, filter, transform; }

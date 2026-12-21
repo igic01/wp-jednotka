@@ -8,9 +8,15 @@ use Elementor\Icons_Manager;
 use Elementor\Repeater;
 use Elementor\Widget_Base;
 
+use Jednotka\Elementor\Blog_Visibility;
+use Jednotka\Elementor\Company;
+
 defined( 'ABSPATH' ) || exit;
 
 class Clients_Footer_Widget extends Widget_Base {
+	/** Set to true once the newsletter form saves addresses somewhere. */
+	const NEWSLETTER_CONNECTED = false;
+
 	public function get_name() { return 'jednotka-clients-footer'; }
 	public function get_title() { return esc_html__( 'Jednotka Clients & Footer', 'jednotka-elementor' ); }
 	public function get_icon() { return 'eicon-footer'; }
@@ -100,7 +106,7 @@ class Clients_Footer_Widget extends Widget_Base {
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'newsletter_section', array( 'label' => 'Newsletter (unconnected)' ) );
-		$this->add_control( 'newsletter_show', array( 'label' => 'Show newsletter', 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'description' => 'The form is not connected to a newsletter service and does not submit or store email addresses.' ) );
+		$this->add_control( 'newsletter_show', array( 'label' => 'Show newsletter', 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'description' => 'Hidden on the website until the form is connected to a newsletter service.' ) );
 		$this->text_controls( $this, 'newsletter_label', 'Label', '{{WRAPPER}} .footer-newsletter label', 'Odber noviniek' );
 		$this->text_controls( $this, 'newsletter_placeholder', 'Placeholder', '{{WRAPPER}} .footer-newsletter-field input', 'Váš email' );
 		$this->add_control( 'placeholder_color', array( 'label' => 'Placeholder color', 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} .footer-newsletter input::placeholder' => 'color: {{VALUE}}; opacity: 1;' ) ) );
@@ -136,7 +142,7 @@ class Clients_Footer_Widget extends Widget_Base {
 				<div class="footer-brand">
 					<a <?php $this->print_render_attribute_string( 'logo_link' ); ?>><?php $this->render_media( $s, 'logo' ); ?></a>
 					<p <?php $this->inline_text( 'brand_text' ); ?>><?php echo esc_html( $s['brand_text'] ); ?></p>
-					<?php if ( 'yes' === $s['newsletter_show'] ) : ?>
+					<?php if ( self::NEWSLETTER_CONNECTED && 'yes' === $s['newsletter_show'] ) : ?>
 						<form class="footer-newsletter" data-unconnected="yes">
 							<label for="footer-email-<?php echo esc_attr( $id ); ?>" <?php $this->inline_text( 'newsletter_label' ); ?>><?php echo esc_html( $s['newsletter_label'] ); ?></label>
 							<div class="footer-newsletter-field">
@@ -155,6 +161,10 @@ class Clients_Footer_Widget extends Widget_Base {
 					<div class="footer-socials" aria-label="Sociálne siete"><?php $this->render_links( $s, 'social_links' ); ?></div>
 					<p <?php $this->inline_text( 'copyright' ); ?>><?php echo esc_html( $s['copyright'] ); ?></p>
 				</div>
+				<div class="footer-legal">
+					<p><?php echo esc_html( Company::NAME . ', IČO: ' . Company::ICO . ', ' . Company::STREET . ', ' . Company::ZIP . ' ' . Company::CITY . '. ' . Company::REGISTER . '.' ); ?></p>
+					<a href="<?php echo esc_url( home_url( Company::PRIVACY_PATH ) ); ?>">Ochrana osobných údajov</a>
+				</div>
 			</footer>
 		<?php
 	}
@@ -168,7 +178,7 @@ class Clients_Footer_Widget extends Widget_Base {
 		if ( 'video' === $item[ $prefix . '_type' ] && ! empty( $item[ $prefix . '_video' ]['url'] ) ) {
 			?><video src="<?php echo esc_url( $item[ $prefix . '_video' ]['url'] ); ?>" poster="<?php echo esc_url( $item[ $prefix . '_poster' ]['url'] ?? '' ); ?>" <?php echo $alt ? 'aria-label="' . esc_attr( $alt ) . '"' : 'aria-hidden="true"'; ?> muted loop playsinline preload="metadata"></video><?php
 		} elseif ( 'image' === $item[ $prefix . '_type' ] && ! empty( $item[ $prefix . '_image' ]['url'] ) ) {
-			?><img src="<?php echo esc_url( $item[ $prefix . '_image' ]['url'] ); ?>" alt="<?php echo esc_attr( $alt ); ?>" /><?php
+			?><img src="<?php echo esc_url( $item[ $prefix . '_image' ]['url'] ); ?>" alt="<?php echo esc_attr( $alt ); ?>" loading="lazy" decoding="async" /><?php
 		}
 	}
 	private function footer_menu() {
@@ -205,8 +215,10 @@ class Clients_Footer_Widget extends Widget_Base {
 	}
 	private function render_links( $s, $key ) {
 		if ( 'menu_links' === $key ) { $s[ $key ] = $this->current_menu( $s[ $key ] ); }
+		$editing = \Elementor\Plugin::$instance->editor->is_edit_mode();
 		foreach ( $s[ $key ] as $index => $item ) {
 			$item = $this->current_item( $item, $key );
+			if ( ! $editing && Blog_Visibility::hides( $item['link']['url'] ?? '' ) ) { continue; }
 			$text_key = $this->get_repeater_setting_key( 'label', $key, $index );
 			$this->add_link_attributes( $text_key, $item['link'] );
 			if ( ! empty( $item['accessible_name'] ) ) { $this->add_render_attribute( $text_key, 'aria-label', $item['accessible_name'] ); }

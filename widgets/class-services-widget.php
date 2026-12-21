@@ -133,8 +133,16 @@ Rozpoznateľná na prvý pohľad', 'cta' => 'Chcem branding' ),
 		}
 	}
 
+	/** Tells the contact form which service the visitor came from; contact-page.js selects it. */
+	private function with_interest( $url, $service ) {
+		$interests = array( 'weby' => 'web-e-shop', 'eshopy' => 'web-e-shop', 'emaily' => 'email-marketing', 'reklamy' => 'ppc-reklamy', 'grafika' => 'grafika', 'branding' => 'branding' );
+		$is_contact = untrailingslashit( (string) $url ) === untrailingslashit( home_url( '/kontakt/' ) );
+		return $is_contact && isset( $interests[ $service ] ) ? $url . '?oblast=' . $interests[ $service ] : $url;
+	}
+
 	protected function render() {
 		$s = $this->get_settings_for_display();
+		$editing = \Elementor\Plugin::$instance->editor->is_edit_mode();
 		$title_id = 'services-overview-title-' . $this->get_id();
 		$models = array(); $used = array();
 		foreach ( $s['services'] as $index => $item ) {
@@ -184,10 +192,11 @@ Rozpoznateľná na prvý pohľad', 'cta' => 'Chcem branding' ),
 					$cta = $item['detail_cta'] ?: $defaults['cta'];
 					$detail_link = $item['detail_link'];
 					if ( '#kontakt' === ( $detail_link['url'] ?? '' ) ) { $detail_link['url'] = home_url( '/kontakt/' ); }
+					$detail_link['url'] = $this->with_interest( $detail_link['url'] ?? '', $defaults['slug'] );
 					$cta_key = 'detail-cta-' . $index; $this->add_link_attributes( $cta_key, $detail_link );
 					?>
 					<div class="sv-detail elementor-repeater-item-<?php echo esc_attr( $item['_id'] ); ?>" data-sv-detail="<?php echo esc_attr( $model['id'] ); ?>" data-service-index="<?php echo esc_attr( $index ); ?>" data-default-heading="<?php echo esc_attr( $heading ); ?>" data-default-bullets="<?php echo esc_attr( $bullet_text ); ?>" data-default-cta="<?php echo esc_attr( $cta ); ?>" data-sv-hash="<?php echo esc_attr( $model['hash'] ); ?>" id="<?php echo esc_attr( $model['hash'] ); ?>" hidden>
-						<div class="sv-copy"><div class="sv-editor-tools"><button type="button" data-sv-edit="detail_bullets">Edit bullet points</button><button type="button" data-sv-edit="detail_images">Edit images</button></div><h2 <?php $this->inline_text( $this->get_repeater_setting_key( 'detail_heading', 'services', $index ) ); ?>><?php echo esc_html( $heading ); ?></h2><div <?php $this->inline_text( $this->get_repeater_setting_key( 'detail_bullets', 'services', $index ), 'sv-bullets-editor' ); ?>><?php echo esc_html( $bullet_text ); ?></div><ul class="sv-bullets sv-bullets-readonly"><?php foreach ( $bullets as $k => $bullet ) : if ( '' === trim( $bullet ) ) { continue; } ?><li style="--k: <?php echo esc_attr( $k ); ?>;"><?php echo esc_html( $bullet ); ?></li><?php endforeach; ?></ul>
+						<div class="sv-copy"><?php if ( $editing ) : ?><div class="sv-editor-tools"><button type="button" data-sv-edit="detail_bullets">Edit bullet points</button><button type="button" data-sv-edit="detail_images">Edit images</button></div><?php endif; ?><h2 <?php $this->inline_text( $this->get_repeater_setting_key( 'detail_heading', 'services', $index ) ); ?>><?php echo esc_html( $heading ); ?></h2><div <?php $this->inline_text( $this->get_repeater_setting_key( 'detail_bullets', 'services', $index ), 'sv-bullets-editor' ); ?>><?php echo esc_html( $bullet_text ); ?></div><ul class="sv-bullets sv-bullets-readonly"><?php foreach ( $bullets as $k => $bullet ) : if ( '' === trim( $bullet ) ) { continue; } ?><li style="--k: <?php echo esc_attr( $k ); ?>;"><?php echo esc_html( $bullet ); ?></li><?php endforeach; ?></ul>
 						<?php if ( ! empty( $item['detail_link']['url'] ) ) : ?><a class="button button--primary sv-cta" <?php $this->print_render_attribute_string( $cta_key ); ?>><span class="button-label"><span class="button-label-track"><span <?php $this->inline_text( $this->get_repeater_setting_key( 'detail_cta', 'services', $index ), 'button-label-line sv-cta-text' ); ?>><?php echo esc_html( $cta ); ?></span><span class="button-label-line" aria-hidden="true"><?php echo esc_html( $cta ); ?></span></span></span><span class="button-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></a><?php endif; ?>
 						</div><?php $this->render_wall( $item['detail_images'], $index ); ?>
 					</div>

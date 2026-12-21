@@ -191,7 +191,9 @@ class Header_Widget extends Widget_Base {
 			<dialog class="jn-header__menu" aria-label="<?php echo esc_attr__( 'Main navigation', 'jednotka-elementor' ); ?>">
 				<button class="jn-header__menu-close" type="button" aria-label="<?php echo esc_attr__( 'Close menu', 'jednotka-elementor' ); ?>"><span aria-hidden="true">✕</span></button>
 			<nav class="jn-header__nav site-nav" id="<?php echo esc_attr( $nav_id ); ?>" aria-label="<?php echo esc_attr__( 'Primary navigation', 'jednotka-elementor' ); ?>">
-				<?php foreach ( $settings['nav_items'] as $index => $item ) :
+				<?php $editing = \Elementor\Plugin::$instance->editor->is_edit_mode();
+				foreach ( $settings['nav_items'] as $index => $item ) :
+					if ( ! $editing && \Jednotka\Elementor\Blog_Visibility::hides( $item['link']['url'] ?? '' ) ) { continue; }
 					$text_key = $this->get_repeater_setting_key( 'label', $prefix . 'nav_items', $index );
 					$link_key = $prefix . 'nav_link_' . $index;
 					$this->add_link_attributes( $link_key, $item['link'] );

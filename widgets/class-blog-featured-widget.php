@@ -105,7 +105,7 @@ class Blog_Featured_Widget extends Widget_Base {
 		?>
 		<div class="jn-blog-featured">
 			<section class="blog-intro" aria-labelledby="blog-title-<?php echo esc_attr( $this->get_id() ); ?>">
-				<<?php echo $tag; ?> class="blog-intro-heading" id="blog-title-<?php echo esc_attr( $this->get_id() ); ?>"><span <?php $this->inline_text( 'heading' ); ?>><?php echo esc_html( $s['heading'] ); ?></span></<?php echo $tag; ?>>
+				<<?php echo $tag; ?> class="blog-intro-heading" id="blog-title-<?php echo esc_attr( $this->get_id() ); ?>"><span <?php $this->inline_text( 'heading' ); ?>><?php echo esc_html( $s['heading'] ); ?></span><?php if ( '' === trim( $s['heading'] ) ) : ?><span class="blog-intro-heading__fallback">Blog</span><?php endif; ?></<?php echo $tag; ?>>
 			</section>
 			<section class="blog-featured-wrap" aria-label="<?php echo esc_attr( $s['section_label'] ); ?>">
 				<?php if ( $entry ) : ?>

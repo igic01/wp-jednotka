@@ -38,6 +38,7 @@ namespace {
  function untrailingslashit($s){return rtrim($s,'/');}
  require dirname( __DIR__ ) . '/includes/class-plugin.php';
  require dirname( __DIR__ ) . '/widgets/class-services-widget.php';
+ \Elementor\Plugin::$instance=(object)['editor'=>new \Elementor\EditorStub];
  $w=new \Jednotka\Elementor\Widgets\Services_Widget;$html=$w->output();
  function check($v,$message){if(!$v)throw new \RuntimeException($message);}
  $d=new \DOMDocument;@$d->loadHTML('<?xml encoding="UTF-8">'.$html);$x=new \DOMXPath($d);
@@ -59,5 +60,10 @@ namespace {
  check($custom_x->query('//div[@data-sv-detail="emaily"]//img[@src="https://example.com/media-42.jpg"]')->length>0,'ID-only gallery image resolves');
  check($custom_x->query('//div[@data-sv-detail="emaily"]//img[@src="https://example.com/custom-email.jpg"]')->length>0,'custom gallery image renders');
  check($custom_x->query('//div[@data-sv-detail="weby"]//img[@src="https://example.com/custom-email.jpg"]')->length===0,'gallery changes stay scoped to the selected service');
+ $plain=(new \Jednotka\Elementor\Widgets\Services_Widget)->output();
+ check(!str_contains($plain,'data-sv-edit=')&&!str_contains($plain,'Edit bullet points'),'editor tools stay out of the public page');
+ \Elementor\Plugin::$instance->editor->editing=true;check(substr_count((new \Jednotka\Elementor\Widgets\Services_Widget)->output(),'data-sv-edit=')===12,'editor tools remain in the editor');\Elementor\Plugin::$instance->editor->editing=false;
+ $contact=new \Jednotka\Elementor\Widgets\Services_Widget;$items=$contact->get_settings_for_display()['services'];$items[2]['detail_link']=['url'=>'#kontakt'];$items[3]['detail_link']=['url'=>'/kontakt'];$items[4]['detail_link']=['url'=>'https://example.com/x'];$contact->overrides=['services'=>$items];$links=$contact->output();
+ check(str_contains($links,'/kontakt/?oblast=email-marketing"')&&str_contains($links,'/kontakt?oblast=ppc-reklamy"')&&str_contains($links,'href="https://example.com/x"'),'contact buttons name their service');
  echo "Services render compatibility checks passed.\n";
 }

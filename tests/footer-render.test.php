@@ -49,7 +49,10 @@ namespace {
  \Elementor\Plugin::$instance=(object)['editor'=>new \Elementor\EditorStub];
 
  function wp_kses($text,$allowed){return strip_tags($text,'<br>');}
+ function wp_parse_url($url,$part){return parse_url($url,$part);}
  require dirname(__DIR__).'/includes/class-plugin.php';
+ require dirname(__DIR__).'/includes/class-company.php';
+ require dirname(__DIR__).'/includes/class-blog-visibility.php';
  require dirname(__DIR__).'/widgets/class-clients-footer-widget.php';
  require dirname(__DIR__).'/widgets/class-footer-widget.php';
  require dirname(__DIR__).'/widgets/class-header-widget.php';
@@ -99,6 +102,11 @@ namespace {
  check(!isset($footer->get_controls()['cards'])&&!isset($footer->get_controls()['heading']),'only footer controls');
  check(isset($footer->get_controls()['newsletter_show']),'newsletter setting retained');
  $footer=new \Jednotka\Elementor\Widgets\Footer_Widget;$footer->overrides=['newsletter_show'=>'','brand_text'=>'<script>Brand</script>'];$safe=$footer->output();check(!str_contains($safe,'<form'),'newsletter can be hidden');check(str_contains($safe,'&lt;script&gt;Brand&lt;/script&gt;'),'brand escaped');
+ check(!str_contains($html,'<form'),'newsletter stays hidden until it is connected');
+ check(str_contains($html,'IČO: 57 337 063')&&str_contains($html,'href="/ochrana-osobnych-udajov/"'),'company details and privacy link');
+ $blog=(object)['ID'=>1,'post_title'=>'Ahoj svet!','post_name'=>'ahoj-svet'];$article=(object)['ID'=>9,'post_title'=>'Článok','post_name'=>'prvy-clanok'];
+ foreach([[[],false],[[$blog],false],[[$blog,$article],true]] as [$posts,$shown]){$GLOBALS['posts']=$posts;foreach([new \Jednotka\Elementor\Widgets\Footer_Widget,new \Jednotka\Elementor\Widgets\Header_Widget] as $menu)check(str_contains($menu->output(),'href="/blog/"')===$shown,'blog link follows real articles');}
+ $GLOBALS['posts']=[];\Elementor\Plugin::$instance->editor->editing=true;check(str_contains((new \Jednotka\Elementor\Widgets\Header_Widget)->output(),'href="/blog/"'),'the editor always shows the blog link');\Elementor\Plugin::$instance->editor->editing=false;
  $original=new \Jednotka\Elementor\Widgets\Clients_Footer_Widget;$combined=$original->output();check(str_contains($combined,'jn-cta-stage')&&str_contains($combined,'<footer class="site-footer-card"'),'original retains CTA and shared footer');check(substr_count($combined,'class="floating-project-card ')===6,'original retains floating cards');
  echo "Footer render checks passed (standalone controls, markup, inline editing, original widget).\n";
 }

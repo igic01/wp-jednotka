@@ -276,3 +276,6 @@
 .jn-blog-featured .blog-meta { flex-wrap: wrap; }
 .jn-blog-featured .blog-featured-empty { padding-block: 24px 64px; }
 @media (prefers-reduced-motion: reduce) { .jn-blog-featured .blog-featured-media img, .jn-blog-featured .blog-featured-arrow, .jn-blog-featured .blog-featured-arrow svg { transition: none; } .jn-blog-featured .blog-featured:hover .blog-featured-media img { transform: none; } }
+
+/* The page keeps a main heading for search engines and screen readers when none is typed in. */
+.jn-blog-featured .blog-intro-heading__fallback { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
