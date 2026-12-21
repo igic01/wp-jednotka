@@ -125,6 +125,6 @@
   .jn-case__handle svg { width: 38px; height: 38px; padding: 9px; }
 }
 /* Twelve months fit a phone only as initials. */
-@media (max-width: 600px) { .jn-case__month { font-size: 0; } .jn-case__month::first-letter { font-size: var(--jn-text-body); text-transform: uppercase; } }
+@media (max-width: 600px) { .jn-case__column b { font-size: var(--jn-text-small); } .jn-case__months .is-open b { transform: translateX(-38%); } .jn-case__month { font-size: 0; } .jn-case__month::first-letter { font-size: var(--jn-text-body); text-transform: uppercase; } }
 @media (max-width: 520px) { .jn-case__gallery { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .jn-case__card img, .jn-case__column b, :is(.jn-case__cta, .jn-case__site) svg { transition: none; } }
