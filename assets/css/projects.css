@@ -1,7 +1,7 @@
 @font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-800.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Aspekta Variable'; src: url('../fonts/AspektaVariable.woff2') format('woff2-variations'); font-weight: 50 1000; font-style: normal; font-display: swap; }
 .jn-projects, .jn-projects * { box-sizing: border-box; }
-.jn-projects { font-family: "Aspekta Variable", Arial, sans-serif; }
+.jn-projects { font-weight: 400; font-family: "Aspekta Variable", Arial, sans-serif; }
 .jn-projects {
   padding: clamp(72px, 10vw, 140px) 0 0;
   color: #ffffff;
@@ -103,7 +103,7 @@
 }
 
 .jn-projects .projects__caption strong {
-  font-size: clamp(16px, 1.4vw, 22px);
+  font-size: clamp(16px, 1.4vw, 20px);
   font-weight: 700;
   line-height: 1.1;
 }

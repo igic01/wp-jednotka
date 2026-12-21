@@ -1,6 +1,5 @@
 @font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-800.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Aspekta Variable'; src: url('../fonts/AspektaVariable.woff2') format('woff2-variations'); font-weight: 50 1000; font-style: normal; font-display: swap; }
-@font-face { font-family: "Momo Trust Sans"; src: url("../fonts/MomoTrustSans-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
 .jn-blog-featured, .jn-blog-featured * { box-sizing: border-box; }
 .jn-blog-featured { background: #0f0f0f; color: #fff; font-family: "Aspekta Variable", Arial, sans-serif; display: flow-root; }
 
@@ -16,7 +15,7 @@
   border-radius: 999px;
   color: #fff;
   font-family: "Aspekta Variable", Arial, sans-serif;
-  font-size: 22px;
+  font-size: var(--jn-text-lead);
   font-weight: 400;
   line-height: 1;
   background: rgb(26 26 26 / 48%);
@@ -138,7 +137,7 @@
 .jn-blog-featured .blog-featured-copy h2 {
   max-width: 560px;
   margin: 0;
-  font-family: "Momo Trust Sans", Arial, sans-serif;
+  font-family: "Urbanist", Arial, sans-serif;
   font-size: clamp(32px, 3.6vw, 54px);
   font-weight: 800;
   letter-spacing: 0;

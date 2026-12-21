@@ -9,6 +9,7 @@
   color: #fff;
   background: #0f0f0f;
   font-family: "Aspekta Variable", Arial, sans-serif;
+  font-weight: 400;
   padding: 96px max(clamp(16px, 7vw, 110px), calc((100vw - 1290px) / 2)) 160px;
 }
 .jn-career-jobs .career-jobs-inner { width: 100%; max-width: 1290px; margin: 0 auto; }
@@ -54,7 +55,7 @@
   backdrop-filter: blur(14px);
 }
 .jn-career-jobs .career-perk-icon svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.jn-career-jobs .career-perk h3 { margin: 0 0 8px; font: 800 22px/1.15 "Urbanist", Arial, sans-serif; overflow-wrap: anywhere; }
+.jn-career-jobs .career-perk h3 { margin: 0 0 8px; font: 800 24px/1.15 "Urbanist", Arial, sans-serif; overflow-wrap: anywhere; }
 .jn-career-jobs .career-perk p { margin: 0; color: var(--jn-text-body-color); font-size: var(--jn-text-body); line-height: var(--jn-text-body-lh); overflow-wrap: anywhere; }
 
 /* Heading and search */
@@ -85,7 +86,7 @@
   border-radius: 999px;
   color: #fff;
   background: var(--career-accent);
-  font: 700 clamp(13px, 1.2vw, 17px)/1 "Aspekta Variable", Arial, sans-serif;
+  font: 700 clamp(14px, 1.2vw, 16px)/1 "Aspekta Variable", Arial, sans-serif;
   letter-spacing: 0;
   vertical-align: middle;
 }
@@ -111,7 +112,7 @@
   border: 1px solid rgb(255 255 255 / 18%);
   border-radius: 999px;
   color: #fff;
-  font: 400 17px/1 "Aspekta Variable", Arial, sans-serif;
+  font: 400 16px/1 "Aspekta Variable", Arial, sans-serif;
   background: #1a1a1a;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%);
   outline: 0;
@@ -156,7 +157,7 @@
   border-radius: 999px;
   color: var(--career-accent-soft);
   background: rgb(95 45 245 / 16%);
-  font-size: 12px;
+  font-size: var(--jn-text-small);
   font-weight: 700;
   letter-spacing: 0.04em;
   line-height: 1;
@@ -209,7 +210,7 @@
 .jn-career-jobs .career-job-details h4 {
   margin: 30px 0 12px;
   color: var(--career-accent-soft);
-  font: 700 13px/1.3 "Aspekta Variable", Arial, sans-serif;
+  font: 700 14px/1.3 "Aspekta Variable", Arial, sans-serif;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -237,7 +238,7 @@
   border-radius: 22px;
   background: linear-gradient(160deg, rgb(95 45 245 / 26%), rgb(95 45 245 / 6%)) #141414;
 }
-.jn-career-jobs .career-job-apply-heading { margin: 0 0 8px; font: 800 22px/1.15 "Urbanist", Arial, sans-serif; color: #fff; overflow-wrap: anywhere; }
+.jn-career-jobs .career-job-apply-heading { margin: 0 0 8px; font: 800 24px/1.15 "Urbanist", Arial, sans-serif; color: #fff; overflow-wrap: anywhere; }
 .jn-career-jobs .career-job-apply-text { margin: 0 0 22px; color: var(--jn-text-body-color); font-size: var(--jn-text-body); line-height: var(--jn-text-body-lh); overflow-wrap: anywhere; }
 .jn-career-jobs .career-job-link {
   display: inline-flex;
@@ -251,7 +252,7 @@
   color: #fff;
   background: var(--career-accent);
   box-shadow: 0 12px 30px rgb(95 45 245 / 40%);
-  font-size: 13px;
+  font-size: var(--jn-text-body);
   font-weight: 700;
   letter-spacing: 0.04em;
   text-decoration: none;

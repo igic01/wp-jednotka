@@ -1,5 +1,5 @@
 @font-face {
-  font-family: "Jednotka Aspekta";
+  font-family: "Aspekta Variable";
   src: url("../fonts/AspektaVariable.woff2") format("woff2");
   font-weight: 50 1000;
   font-style: normal;
@@ -17,7 +17,7 @@
   padding: 40px 6.8%;
   background: #0f0f0f;
   color: #fff;
-  font-family: "Jednotka Aspekta", Arial, sans-serif;
+  font-family: "Aspekta Variable", Arial, sans-serif;
 }
 .jn-header, .jn-header * { box-sizing: border-box; }
 .jn-header a { text-decoration: none; box-shadow: none; }
@@ -107,7 +107,7 @@
     overscroll-behavior: contain;
     color: #fff;
     background: radial-gradient(ellipse at 0 0, #45247d40, transparent 60%), var(--jn-mobile-background, #1a1a1a);
-    font-family: "Jednotka Aspekta", Arial, sans-serif;
+    font-family: "Aspekta Variable", Arial, sans-serif;
   }
   .jn-header .jn-header__menu[open] { display: flex; flex-direction: column; }
   .jn-header .jn-header__menu::backdrop { background: #1a1a1a; }

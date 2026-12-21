@@ -1,6 +1,5 @@
 @font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-800.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Aspekta Variable'; src: url('../fonts/AspektaVariable.woff2') format('woff2-variations'); font-weight: 50 1000; font-style: normal; font-display: swap; }
-@font-face { font-family: "Momo Trust Sans"; src: url("../fonts/MomoTrustSans-700.ttf") format("truetype"); font-weight: 700; font-style: normal; font-display: swap; }
 .jn-work, .jn-work * { box-sizing: border-box; }
 .jn-work .jn-work__layout { width: 100%; max-width: 1290px; margin-inline: auto; }
 .jn-work {
@@ -64,9 +63,9 @@
 
 .jn-work .services-timeline-step h3 {
   margin: 0;
-  font-family: "Momo Trust Sans", Arial, sans-serif;
+  font-family: "Urbanist", Arial, sans-serif;
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0;
   line-height: 1.15;
 }

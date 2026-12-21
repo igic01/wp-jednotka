@@ -25,6 +25,7 @@ final class Contact_Form {
 		if ( ! is_page( 'kontakt' ) ) {
 			return;
 		}
+		wp_enqueue_style( 'jednotka-contact-page', JEDNOTKA_ELEMENTOR_URL . 'assets/css/contact-page.css', array( 'jednotka-common' ), JEDNOTKA_ELEMENTOR_VERSION );
 		wp_enqueue_script( 'jednotka-contact-page', JEDNOTKA_ELEMENTOR_URL . 'assets/js/contact-page.js', array(), JEDNOTKA_ELEMENTOR_VERSION, true );
 		wp_localize_script( 'jednotka-contact-page', 'jednotkaContact', array( 'url' => admin_url( 'admin-ajax.php' ), 'nonce' => wp_create_nonce( 'jednotka_contact' ) ) );
 	}

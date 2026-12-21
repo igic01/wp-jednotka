@@ -1,5 +1,4 @@
-@font-face { font-family: "Momo Trust Sans"; src: url("../fonts/MomoTrustSans-400.ttf") format("truetype"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-700.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-800.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Aspekta Variable'; src: url('../fonts/AspektaVariable.woff2') format('woff2-variations'); font-weight: 50 1000; font-style: normal; font-display: swap; }
 .jn-services-hero, .jn-services-hero * { box-sizing: border-box; }
 /* The gradient fades to near-white, and the cards hang below it onto the dark wrapper.
@@ -36,7 +35,7 @@
   margin: 0;
   font-family: "Urbanist", Arial, sans-serif;
   font-size: clamp(86px, 8.4vw, 140px);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: var(--jn-heading-tracking);
   line-height: 1.18;
   text-align: center;
@@ -61,8 +60,8 @@
   padding: 0 28px;
   border-radius: 999px;
   color: #fff;
-  font-family: Arial, sans-serif;
-  font-size: 28px;
+  font-family: "Aspekta Variable", Arial, sans-serif;
+  font-size: 24px;
   font-weight: 400;
   line-height: 1;
   background: rgb(255 255 255 / 10%);
@@ -233,14 +232,15 @@
 .jn-services-hero .services-case-copy strong,
 .jn-services-hero .services-case-copy span {
   display: block;
-  font-family: "Momo Trust Sans", Arial, sans-serif;
+  font-family: "Aspekta Variable", Arial, sans-serif;
   letter-spacing: 0;
   line-height: 1;
 }
 
 .jn-services-hero .services-case-copy strong {
-  font-size: 46px;
-  font-weight: 400;
+  font-family: "Urbanist", Arial, sans-serif;
+  font-size: 48px;
+  font-weight: 800;
 }
 
 .jn-services-hero .services-case-copy span {

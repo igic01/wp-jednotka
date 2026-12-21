@@ -64,7 +64,7 @@
 .jn-clients-footer .clients-cta-content .button {
   --button-height: 51px;
   --button-padding-x: 22px;
-  --button-font-size: 17px;
+  --button-font-size: 16px;
   max-width: 100%;
   padding: 0 var(--button-padding-x);
   background: var(--button-bg);
@@ -175,10 +175,10 @@
   gap: 3px;
   padding: 24px 14px 12px;
   background: linear-gradient(transparent, #0b032bdd);
-  font: 600 13px/1.3 var(--font-secondary);
+  font: 600 var(--jn-text-body)/1.3 var(--font-secondary);
   overflow-wrap: anywhere;
 }
-.jn-clients-footer .jn-project-caption small { color: #ffffffe0; font: 400 10px/1.4 var(--font-secondary); }
+.jn-clients-footer .jn-project-caption small { color: #ffffffe0; font: 400 var(--jn-text-small)/1.4 var(--font-secondary); }
 .jn-clients-footer .floating-project-card--one { top: 20%; left: 1%; --card-rotate: -11deg; }
 .jn-clients-footer .floating-project-card--two { bottom: 15%; left: 4%; --card-width: clamp(195px, 19.5vw, 273px); --card-rotate: 8deg; }
 .jn-clients-footer .floating-project-card--three { top: 152px; left: 35%; --card-width: clamp(195px, 18.2vw, 260px); --card-rotate: -6deg; }
@@ -219,7 +219,7 @@
 .jn-clients-footer .footer-logo > video { display: block; width: 100%; height: auto; object-fit: contain; }
 .jn-clients-footer .footer-newsletter { display: grid; gap: 14px; width: 100%; max-width: 360px; }
 .jn-clients-footer .footer-newsletter label,
-.jn-clients-footer .footer-nav-group > span { color: #ffffff70; font-family: var(--font-secondary); font-size: 12px; font-weight: 600; line-height: 1.5; text-transform: uppercase; letter-spacing: .08em; }
+.jn-clients-footer .footer-nav-group > span { color: #ffffff70; font-family: var(--font-secondary); font-size: var(--jn-text-small); font-weight: 600; line-height: 1.5; text-transform: uppercase; letter-spacing: .08em; }
 .jn-clients-footer .footer-newsletter-field { background: #1a1a1a; grid-template-columns: minmax(0, 1fr) 44px; height: 52px; }
 .jn-clients-footer .footer-newsletter-field input { width: 100%; font-size: 16px; }
 .jn-clients-footer .footer-nav-wrap { display: grid; align-items: start; padding: 6px 0 0; border: 0; }
@@ -270,7 +270,7 @@
   .jn-clients-footer .floating-project-card--six { display: none; }
   .jn-clients-footer .floating-project-card--three,
   .jn-clients-footer .floating-project-card--five { grid-column: 2; }
-  .jn-clients-footer .clients-cta-content .button { --button-font-size: 13px; --button-height: 48px; --button-padding-x: 18px; }
+  .jn-clients-footer .clients-cta-content .button { --button-font-size: 14px; --button-height: 48px; --button-padding-x: 18px; }
   .jn-clients-footer .footer-newsletter { display: grid; }
 }
 @media (max-width: 380px) {

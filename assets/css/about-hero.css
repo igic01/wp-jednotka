@@ -1,4 +1,5 @@
 /* Scoped adaptation of temp/about-hero.css. */
+@font-face { font-family: 'Aspekta Variable'; src: url('../fonts/AspektaVariable.woff2') format('woff2-variations'); font-style: normal; font-weight: 50 1000; font-display: swap; }
 @font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-800.ttf') format('truetype'); font-style: normal; font-weight: 800; font-display: swap; }
 .jn-about-hero, .jn-about-hero * { box-sizing: border-box; }
 .jn-about-hero {
@@ -55,8 +56,8 @@
   padding: 0 28px;
   border-radius: 999px;
   color: #ffffff;
-  font-family: Arial, sans-serif;
-  font-size: 28px;
+  font-family: "Aspekta Variable", Arial, sans-serif;
+  font-size: 24px;
   font-weight: 400;
   line-height: 1;
   background: rgb(255 255 255 / 10%);

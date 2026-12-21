@@ -2,7 +2,7 @@
 @font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-800.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Aspekta Variable'; src: url('../fonts/AspektaVariable.woff2') format('woff2-variations'); font-weight: 50 1000; font-style: normal; font-display: swap; }
 .jn-team, .jn-team * { box-sizing: border-box; }
-.jn-team { font-family: 'Aspekta Variable', Arial, sans-serif; }
+.jn-team { font-weight: 400; font-family: 'Aspekta Variable', Arial, sans-serif; }
 .jn-team {
   color: #ffffff;
   background: #0f0f0f;
@@ -34,6 +34,7 @@
   margin: clamp(20px, 2.4vw, 36px) 0 0;
   color: var(--jn-text-lead-color);
   font-size: var(--jn-text-lead);
+  text-wrap: balance;
   line-height: var(--jn-text-lead-lh);
 }
 
@@ -142,7 +143,7 @@
 }
 .jn-team.jn-team--grid .team-card { height: auto; margin: 0; aspect-ratio: 3 / 4; }
 .jn-team.jn-team--grid .team-card__role { font-size: clamp(20px, 1.9vw, 30px); }
-.jn-team.jn-team--grid .team-card__name { font-size: clamp(14px, 1.1vw, 17px); }
+.jn-team.jn-team--grid .team-card__name { font-size: clamp(14px, 1.1vw, 16px); }
 @media (max-width: 1024px) {
   .jn-team.jn-team--grid .team__group { grid-template-columns: repeat(min(var(--team-columns, 4), 2), minmax(0, 1fr)); }
 }

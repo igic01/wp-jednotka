@@ -16,7 +16,7 @@
   --font-secondary: "Aspekta Variable", Arial, sans-serif;
   --font-primary: var(--font-secondary);
   --font-display: "Urbanist", Arial, sans-serif;
-  --font-accent: "Momo Trust Sans", Arial, sans-serif;
+  --font-accent: var(--font-display);
 
   --page-frame-margin: 16px;
   --hero-frame-radius: 32px;

@@ -106,7 +106,7 @@
   color: var(--jn-text-large-color);
   font-family: var(--font-secondary);
   font-size: var(--jn-text-large);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0;
   line-height: var(--jn-text-large-lh);
 }
@@ -147,7 +147,7 @@
 .jn-services.sv-section .sv-row strong {
   font-family: var(--font-display);
   font-size: clamp(44px, 3.8vw, 48px);
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0;
   line-height: 0.95;
 }
@@ -156,7 +156,7 @@
   color: var(--jn-text-large-color);
   font-family: var(--font-secondary);
   font-size: var(--jn-text-large);
-  font-weight: 300;
+  font-weight: 400;
   letter-spacing: 0;
   line-height: var(--jn-text-large-lh);
 }
@@ -224,7 +224,7 @@
   border: 0;
   color: var(--color-white);
   font-family: var(--font-primary);
-  font-size: 15px;
+  font-size: var(--jn-text-body);
   font-weight: 700;
   letter-spacing: 0.02em;
   background: none;
@@ -705,7 +705,7 @@
 
 /* Detail panes retain the original service control selectors for saved widgets. */
 .jn-services.sv-section, .jn-services.sv-section * { box-sizing: border-box; }
-.jn-services.sv-section { padding: 0; --button-height: 56px; --button-padding-x: 24px; --button-radius: 999px; --button-color: #fff; --button-bg: #5f2df5; --button-font-size: 14px; --button-font-weight: 700; --button-letter-spacing: .04em; }
+.jn-services.sv-section { padding: 0; --button-height: 56px; --button-padding-x: 24px; --button-radius: 999px; --button-color: #fff; --button-bg: #5f2df5; --button-font-size: 16px; --button-font-weight: 700; --button-letter-spacing: .04em; }
 .jn-services.sv-section .sv-row { color: #fff; text-decoration: none; }
 .jn-services.sv-section .sv-row > strong { margin: 0; }
 .jn-services.sv-section .sv-badge { min-width: 0; flex: none; }

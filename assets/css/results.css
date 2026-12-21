@@ -1,6 +1,4 @@
 /* Elementor integration; the reference design is in reference-results.css. */
-@font-face { font-family: 'Momo Trust Sans'; font-style: normal; font-weight: 400; font-display: swap; src: url('../fonts/MomoTrustSans-400.ttf') format('truetype'); }
-@font-face { font-family: 'Momo Trust Sans'; font-style: normal; font-weight: 700; font-display: swap; src: url('../fonts/MomoTrustSans-700.ttf') format('truetype'); }
 @font-face { font-family: 'Urbanist'; font-style: normal; font-weight: 800; font-display: swap; src: url('../fonts/Urbanist-800.ttf') format('truetype'); }
 .results-section.jn-results, .results-section.jn-results * { box-sizing: content-box; }
 .jn-results .project-card { position: relative; }
@@ -18,3 +16,4 @@
 .jn-results .project-media { background: #1a1a1a; }
 
 .jn-results h2 { font-size: var(--jn-heading-xl); letter-spacing: var(--jn-heading-tracking); line-height: .98; }
+.jn-results .project-media .content-badge { font-size: var(--jn-text-body); }
