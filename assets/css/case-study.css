@@ -11,7 +11,8 @@
 .jn-case :is(p, ul, dl, dd, figure) { margin: 0; }
 .jn-case ul { padding: 0; list-style: none; }
 /* After the reset above, with the same weight, so figures and lists stay centred too. */
-.jn-case > :is(*, figure, dl) { width: 100%; max-width: 1290px; margin-inline: auto; }
+/* !important because Elementor resets the margins of every figure with a stronger rule. */
+.jn-case > * { width: 100%; max-width: 1290px; margin-inline: auto !important; }
 /* Line the header up with the 1290px content, as on the home page. */
 @media (min-width: 1025px) { body:has(.jn-case) .jn-header { padding-inline: max(clamp(16px, 7vw, 110px), calc((100% - 1290px) / 2)); } }
 .jn-case img { display: block; width: 100%; height: auto; }
