@@ -39,7 +39,7 @@ class Stats_Widget extends Widget_Base {
 		$this->text_controls( $card, 'role', 'Client description', '{{WRAPPER}} {{CURRENT_ITEM}} small' );
 		$card->add_control( 'review_link', array( 'label' => 'Link to this review', 'type' => Controls_Manager::URL, 'description' => 'Optional. Shows a link so visitors can verify the review.' ) );
 		$card->add_control( 'show_stars', array( 'label' => 'Show five stars', 'type' => Controls_Manager::SWITCHER, 'description' => 'Use only for a real five-star review.' ) );
-		$card->add_control( 'avatar_type', array( 'label' => 'Avatar', 'type' => Controls_Manager::SELECT, 'default' => 'reference', 'options' => array( 'reference' => 'Original reference avatar', 'image' => 'Image', 'video' => 'Uploaded video' ) ) );
+		$card->add_control( 'avatar_type', array( 'label' => 'Avatar', 'type' => Controls_Manager::SELECT, 'default' => 'reference', 'options' => array( 'reference' => 'Initial of the name', 'image' => 'Image', 'video' => 'Uploaded video' ) ) );
 		$card->add_control( 'avatar_image', array( 'label' => 'Image', 'type' => Controls_Manager::MEDIA, 'condition' => array( 'avatar_type' => 'image' ) ) );
 		$card->add_control( 'avatar_video', array( 'label' => 'Video', 'type' => Controls_Manager::MEDIA, 'media_types' => array( 'video' ), 'condition' => array( 'avatar_type' => 'video' ) ) );
 		$card->add_control( 'avatar_poster', array( 'label' => 'Video poster', 'type' => Controls_Manager::MEDIA, 'condition' => array( 'avatar_type' => 'video' ) ) );
@@ -63,9 +63,9 @@ class Stats_Widget extends Widget_Base {
 			array( 'quote' => '“ Super, že neriešili len pekný dizajn, ale celý predaj. ”', 'name' => 'Lucia Benková', 'role' => 'Lokálna značka' ),
 		);
 	}
-	/** Saved quotes use mixed marks; show them all the same way. */
+	/** Saved quotes use mixed marks; review cards show the text without them, like Google does. */
 	private function quote_text( $quote ) {
-		return '„' . trim( \Jednotka\Elementor\Plugin::fix_copy( html_entity_decode( $quote, ENT_QUOTES, 'UTF-8' ) ), " \t\r\n\"'“”„" ) . '“';
+		return trim( \Jednotka\Elementor\Plugin::fix_copy( html_entity_decode( $quote, ENT_QUOTES, 'UTF-8' ) ), " \t\r\n\"'“”„" );
 	}
 	private function inline_text( $key, $class = '' ) {
 		$this->add_inline_editing_attributes( $key, 'none' );
@@ -77,6 +77,7 @@ class Stats_Widget extends Widget_Base {
 		$title_id = 'testimonials-title-' . $this->get_id();
 		$editing = \Elementor\Plugin::$instance->editor->is_edit_mode();
 		$variants = array( 'one', 'two', 'three', 'four', 'five' );
+		$used_avatars = array();
 		?>
 		<section class="stats-section jn-stats" aria-label="Výsledky agentúry" data-editor="<?php echo $editing ? 'yes' : 'no'; ?>" data-count="<?php echo esc_attr( $s['count_animation'] ); ?>" data-reveal="<?php echo esc_attr( $s['reveal_animation'] ); ?>" data-drift="<?php echo esc_attr( $s['drift_animation'] ); ?>" data-many="<?php echo count( $s['testimonials'] ) > 5 ? 'yes' : 'no'; ?>">
 			<div class="testimonials-wrap" aria-labelledby="<?php echo esc_attr( $title_id ); ?>">
@@ -96,24 +97,33 @@ class Stats_Widget extends Widget_Base {
 				<div class="testimonials-field">
 					<?php foreach ( $s['testimonials'] as $index => $card ) : $variant = $variants[ $index % 5 ]; ?>
 						<article class="testimonial-card testimonial-card--<?php echo esc_attr( $variant ); ?> elementor-repeater-item-<?php echo esc_attr( $card['_id'] ); ?>">
-							<div class="testimonial-card-inner">
-								<?php if ( 'yes' === ( $card['show_stars'] ?? '' ) ) : ?><span class="jn-stars" role="img" aria-label="5 z 5 hviezdičiek"><?php for ( $star = 0; $star < 5; $star++ ) : ?><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z"/></svg><?php endfor; ?></span><?php endif; ?>
-								<p <?php $this->inline_text( $this->get_repeater_setting_key( 'quote', 'testimonials', $index ) ); ?>><?php echo esc_html( $this->quote_text( $card['quote'] ) ); ?></p>
-								<footer>
-									<span class="testimonial-avatar<?php echo 'reference' === $card['avatar_type'] ? ' testimonial-avatar--' . esc_attr( $variant ) : ' jn-testimonial-avatar--custom'; ?>" aria-hidden="true">
-										<?php if ( 'image' === $card['avatar_type'] && ! empty( $card['avatar_image']['url'] ) ) : ?>
-											<img src="<?php echo esc_url( $card['avatar_image']['url'] ); ?>" alt="" />
-										<?php elseif ( 'video' === $card['avatar_type'] && ! empty( $card['avatar_video']['url'] ) ) : ?>
+							<div class="testimonial-card-inner jn-review">
+								<?php
+								$is_google = \Jednotka\Elementor\Google_Rating::is_google_review( $card['name'] );
+								$image = 'image' === $card['avatar_type'] ? (string) ( $card['avatar_image']['url'] ?? '' ) : '';
+								// One picture belongs to one person; a repeated one falls back to the initial.
+								if ( '' !== $image && isset( $used_avatars[ $image ] ) ) { $image = ''; }
+								if ( '' !== $image ) { $used_avatars[ $image ] = true; }
+								$has_video = 'video' === $card['avatar_type'] && ! empty( $card['avatar_video']['url'] );
+								?>
+								<footer class="jn-review__head">
+									<span class="jn-review__avatar" aria-hidden="true">
+										<?php if ( '' !== $image ) : ?>
+											<img src="<?php echo esc_url( $image ); ?>" alt="" />
+										<?php elseif ( $has_video ) : ?>
 											<video src="<?php echo esc_url( $card['avatar_video']['url'] ); ?>" poster="<?php echo esc_url( $card['avatar_poster']['url'] ?? '' ); ?>" muted loop playsinline preload="metadata"></video>
-										<?php endif; ?>
+										<?php else : echo esc_html( \Jednotka\Elementor\Google_Rating::initial( $card['name'] ) ); endif; ?>
 									</span>
-									<span>
+									<span class="jn-review__who">
 										<strong <?php $this->inline_text( $this->get_repeater_setting_key( 'name', 'testimonials', $index ) ); ?>><?php echo esc_html( $card['name'] ); ?></strong>
 										<small <?php $this->inline_text( $this->get_repeater_setting_key( 'role', 'testimonials', $index ) ); ?>><?php echo esc_html( $card['role'] ); ?></small>
 									</span>
+									<?php if ( $is_google ) { echo \Jednotka\Elementor\Google_Rating::google_logo(); } // phpcs:ignore WordPress.Security.EscapeOutput -- Static SVG. ?>
 								</footer>
-								<?php if ( ! empty( $card['review_link']['url'] ) ) : $link_key = 'review-link-' . $index; $this->add_link_attributes( $link_key, $card['review_link'] ); $this->add_render_attribute( $link_key, 'class', 'testimonial-link' ); ?>
-									<a <?php $this->print_render_attribute_string( $link_key ); ?>>Pozrieť recenziu →</a>
+								<?php if ( $is_google || 'yes' === ( $card['show_stars'] ?? '' ) ) { echo \Jednotka\Elementor\Google_Rating::review_source( $is_google ); } // phpcs:ignore WordPress.Security.EscapeOutput -- Static SVG. ?>
+								<p <?php $this->inline_text( $this->get_repeater_setting_key( 'quote', 'testimonials', $index ) ); ?>><?php echo esc_html( $this->quote_text( $card['quote'] ) ); ?></p>
+								<?php if ( ! empty( $card['review_link']['url'] ) ) : $link_key = 'review-link-' . $index; $this->add_link_attributes( $link_key, $card['review_link'] ); $this->add_render_attribute( $link_key, 'class', 'jn-review__link' ); ?>
+									<a <?php $this->print_render_attribute_string( $link_key ); ?>>Pozrieť recenziu</a>
 								<?php endif; ?>
 							</div>
 						</article>
