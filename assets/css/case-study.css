@@ -52,7 +52,8 @@
 .jn-case .jn-case__chapter > .jn-case__stats + .jn-case__gallery { margin-top: var(--case-gap); }
 
 /* Orders by month. The marked months carry a number, the others show it on hover. */
-.jn-case__chart { padding: var(--case-pad); border-radius: var(--case-radius); }
+/* Elementor resets the margins of every figure with a stronger rule. */
+.jn-case__chart { margin-top: var(--case-block) !important; padding: var(--case-pad); border-radius: var(--case-radius); }
 .jn-case__chart figcaption { color: var(--jn-text-lead-color); font-size: var(--jn-text-body); line-height: 1.4; }
 .jn-case .jn-case__months { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); height: clamp(260px, 30vw, 400px); margin: var(--case-block) 0 0; padding: 0; list-style: none; }
 .jn-case__months li { display: flex; flex-direction: column-reverse; min-width: 0; text-align: center; }
