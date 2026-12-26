@@ -14,6 +14,14 @@
   background: #0f0f0f;
 }
 
+/* Without service cards nothing hangs below the hero, so no space is kept for them,
+   and the gradient sits in a rounded frame like the home hero. */
+.jn-services-hero:not(:has(.services-cases)) { padding-bottom: 0; }
+.jn-services-hero:not(:has(.services-cases)) .services-hero { height: calc(100vh - 32px); margin: 16px; border-radius: 32px; }
+@media (max-width: 520px) {
+  .jn-services-hero:not(:has(.services-cases)) .services-hero { height: calc(100svh - 10px); margin: 5px; border-radius: 22px; }
+}
+
 .jn-services-hero .services-hero {
   position: relative;
   --hero-badge-x: 0px;

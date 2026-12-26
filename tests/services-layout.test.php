@@ -1,0 +1,53 @@
+<?php
+/** Standalone checks of the one-time Služby page rearrangement; no WordPress required. */
+define( 'ABSPATH', __DIR__ );
+function wp_json_encode( $data ) { return json_encode( $data ); }
+require __DIR__ . '/../includes/class-services-layout.php';
+use Jednotka\Elementor\Services_Layout;
+
+function section( $id, ...$widgets ) {
+	return array( 'id' => $id, 'elType' => 'container', 'isInner' => false, 'settings' => new stdClass(), 'elements' => $widgets );
+}
+function widget( $id, $type, $settings = array() ) {
+	return array( 'id' => $id, 'elType' => 'widget', 'widgetType' => 'jednotka-' . $type, 'settings' => (object) $settings, 'elements' => array() );
+}
+function decode( $data ) { return json_decode( json_encode( $data ) ); }
+function types( $layout ) {
+	return array_map( function ( $section ) { return implode( '+', array_map( function ( $w ) { return str_replace( 'jednotka-', '', $w->widgetType ); }, $section->elements ) ); }, $layout );
+}
+function check( $ok, $message ) { if ( ! $ok ) { fwrite( STDERR, "FAIL: $message\n" ); exit( 1 ); } }
+
+// The live structure: the services list and the gallery share one section.
+$page = decode( array(
+	section( 'ef94474', widget( '8eb96bd', 'services-hero', array( 'heading' => 'Naše služby sú na mieru' ) ) ),
+	section( '5648270', widget( 'c1bc7bd', 'our-story' ) ),
+	section( '9463119', widget( '8e613db', 'work' ) ),
+	section( 'ccaaa33', widget( 'd2c1a30', 'services' ), widget( 'e527f05', 'projects' ) ),
+	section( 'eaf0510', widget( 'bb71406', 'faq' ) ),
+	section( '74bde2e', widget( '836da2d', 'footer' ) ),
+) );
+$home = decode( array(
+	section( 'a949bc0', widget( 'dd9294d', 'hero' ) ),
+	section( '956cac7', widget( '6ce7716', 'focus' ), widget( 'd284216', 'stats' ) ),
+	section( 'ad71032', widget( '23330be', 'results', array( 'title' => 'Naše projekty' ) ) ),
+	section( 'e01d739', widget( '671ef6c', 'services' ) ),
+	section( 'c00cd5a', widget( 'f2a7d56', 'clients-footer' ) ),
+) );
+
+$layout = Services_Layout::layout( $page, $home );
+check( types( $layout ) === array( 'services-hero', 'services', 'our-story', 'work', 'results', 'faq', 'clients-footer' ), 'order is ' . implode( ', ', types( $layout ) ) );
+check( array() === $layout[0]->elements[0]->settings->cards, 'the hero has no cards' );
+check( 'Naše služby sú na mieru' === $layout[0]->elements[0]->settings->heading, 'the hero keeps its other settings' );
+check( 'ccaaa33' === $layout[1]->id && 'd2c1a30' === $layout[1]->elements[0]->id, 'the services list keeps its section and ids' );
+check( 'ad71032' !== $layout[4]->id && '23330be' !== $layout[4]->elements[0]->id, 'copied sections get new ids' );
+check( 'Naše projekty' === $layout[4]->elements[0]->settings->title, 'copied sections keep their settings' );
+check( isset( $page[0]->elements[0]->settings ) && ! isset( $page[0]->elements[0]->settings->cards ), 'the original data is not changed' );
+$json = json_encode( Services_Layout::layout( decode( array( section( 'a', widget( 'b', 'services-hero' ) ), section( 'c', widget( 'd', 'services' ) ), section( 'e', widget( 'f', 'faq' ) ) ) ), array() ) );
+check( false !== strpos( $json, '"settings":{}' ), 'empty settings stay JSON objects' );
+check( false !== strpos( $json, '"cards":[]' ), 'an empty card list is saved' );
+check( null === Services_Layout::layout( decode( array( section( 'x', widget( 'y', 'faq' ) ) ) ), $home ), 'an unexpected page is left alone' );
+
+// Without the home sections the gallery and the plain footer stay.
+$layout = Services_Layout::layout( $page, array() );
+check( types( $layout ) === array( 'services-hero', 'services+projects', 'our-story', 'work', 'faq', 'footer' ), 'fallback order is ' . implode( ', ', types( $layout ) ) );
+echo "Services layout checks passed.\n";
