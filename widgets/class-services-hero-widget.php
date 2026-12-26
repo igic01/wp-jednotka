@@ -64,7 +64,7 @@ class Services_Hero_Widget extends Header_Widget {
 		$this->end_controls_section();
 		$this->start_controls_section( 'style', array( 'label' => 'Section and cards', 'tab' => Controls_Manager::TAB_STYLE ) );
 		foreach ( array(
-			'background' => array( 'Background', '{{WRAPPER}} .jn-services-hero', 'background-color', '#ffffff' ),
+			'background' => array( 'Background', '{{WRAPPER}} .jn-services-hero', 'background-color', '#0f0f0f' ),
 			'gradient' => array( 'Hero background', '{{WRAPPER}} .services-hero', 'background', '' ),
 			'heading_color' => array( 'Heading color', '{{WRAPPER}} .services-title', 'color', '' ),
 			'badge_color' => array( 'Badge background', '{{WRAPPER}} .hero-badge', 'background', '' ),
