@@ -10,10 +10,15 @@ body.elementor-editor-active {
     background-color: #FFFFFF !important;
 }
 
-/* Shared heading scale, based on the Stats heading. Change the look of section headings here. */
+/* Shared type scale, taken from the home page. Change the look of the whole site here.
+   Headings use Urbanist 800, texts Aspekta 400 (labels 600, buttons 700 in capitals).
+   The home hero, the Focus section and the Stats & reviews section keep their own styles. */
 :root {
+    --jn-heading-page: clamp(48px, calc(6.4vw + 23px), 115px); /* page titles, as tall as the home hero title */
     --jn-heading-xl: clamp(48px, 7.2vw, 108px); /* short section headings */
     --jn-heading-lg: clamp(42px, 5.2vw, 76px); /* longer section headings */
+    --jn-title-card: clamp(30px, 3.4vw, 48px); /* card and list titles, as the home services list */
+    --jn-title-small: clamp(20px, 1.7vw, 24px); /* small card titles: FAQ questions, steps, benefits */
     --jn-heading-tracking: -.02em;
 
     /* Shared text styles. Change the look of all secondary texts here. */

@@ -34,7 +34,7 @@
   width: min(1160px, 90vw);
   margin: 0;
   font-family: "Urbanist", Arial, sans-serif;
-  font-size: clamp(86px, 8.4vw, 140px);
+  font-size: var(--jn-heading-page);
   font-weight: 800;
   letter-spacing: var(--jn-heading-tracking);
   line-height: 1.18;
@@ -239,7 +239,7 @@
 
 .jn-services-hero .services-case-copy strong {
   font-family: "Urbanist", Arial, sans-serif;
-  font-size: 48px;
+  font-size: var(--jn-title-card);
   font-weight: 800;
 }
 
@@ -276,7 +276,7 @@
   .jn-services-hero .services-title {
     top: 44%;
     width: min(680px, 86vw);
-    font-size: clamp(58px, 12vw, 98px);
+    font-size: var(--jn-heading-page);
     line-height: 1.1;
   }
 
@@ -344,7 +344,7 @@
   }
 
   .jn-services-hero .services-case-copy strong {
-    font-size: clamp(31px, 7vw, 38px);
+    font-size: var(--jn-title-card);
   }
 
   .jn-services-hero .services-case-copy span {
@@ -366,7 +366,7 @@
   .jn-services-hero .services-title {
     top: 45%;
     width: 92vw;
-    font-size: 46px;
+    font-size: var(--jn-heading-page);
   }
 
   .jn-services-hero .hero-badge-row {

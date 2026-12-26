@@ -64,7 +64,7 @@
 .jn-work .services-timeline-step h3 {
   margin: 0;
   font-family: "Urbanist", Arial, sans-serif;
-  font-size: 24px;
+  font-size: var(--jn-title-small);
   font-weight: 800;
   letter-spacing: 0;
   line-height: 1.15;

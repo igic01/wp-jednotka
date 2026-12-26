@@ -92,7 +92,7 @@
 .jn-team .team-card__role {
   margin: 0;
   font-family: "Urbanist", Arial, sans-serif;
-  font-size: clamp(26px, 2.8vw, 46px);
+  font-size: var(--jn-title-small);
   font-weight: 800;
   line-height: 0.95;
 }
@@ -142,8 +142,8 @@
   width: auto;
 }
 .jn-team.jn-team--grid .team-card { height: auto; margin: 0; aspect-ratio: 3 / 4; }
-.jn-team.jn-team--grid .team-card__role { font-size: clamp(20px, 1.9vw, 30px); }
-.jn-team.jn-team--grid .team-card__name { font-size: clamp(14px, 1.1vw, 16px); }
+.jn-team.jn-team--grid .team-card__role { font-size: var(--jn-title-small); line-height: 1.1; }
+.jn-team.jn-team--grid .team-card__name { font-size: var(--jn-text-body); }
 @media (max-width: 1024px) {
   .jn-team.jn-team--grid .team__group { grid-template-columns: repeat(min(var(--team-columns, 4), 2), minmax(0, 1fr)); }
 }

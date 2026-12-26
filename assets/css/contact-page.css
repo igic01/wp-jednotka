@@ -2,8 +2,9 @@
 @font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-800.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
 section.jdn-contact .jdn-contact__intro h1 { font-size: var(--jn-heading-lg); font-weight: 800; letter-spacing: var(--jn-heading-tracking); }
 section.jdn-contact .jdn-contact__intro p { font-size: var(--jn-text-lead); font-weight: 400; line-height: var(--jn-text-lead-lh); }
-section.jdn-contact .jdn-contact__points li { font-size: var(--jn-text-body); }
-section.jdn-contact .jdn-contact__card-title span { font-weight: 400; }
+section.jdn-contact .jdn-contact__points li { font-size: var(--jn-text-body); font-weight: 400; }
+section.jdn-contact .jdn-contact__card-title { font-family: "Urbanist", Arial, sans-serif; font-size: var(--jn-title-small); font-weight: 800; letter-spacing: 0; }
+section.jdn-contact .jdn-contact__card-title span { color: rgb(255 255 255 / 50%); font-family: inherit; font-weight: 800; }
 section.jdn-contact .jdn-select__list li,
 section.jdn-contact .jdn-file__text { font-size: var(--jn-text-body); font-weight: 400; }
 section.jdn-contact .jdn-consent label { font-size: var(--jn-text-small); }

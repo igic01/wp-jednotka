@@ -5,8 +5,8 @@
    Text: h1, h2, --case-title (card names), --case-number (all tiles), --jn-text-lead (reading), --jn-text-body (labels).
    Space: --case-section between sections, --case-block between text and media, --case-gap inside grids, --case-line between lines of text.
    Columns: halves with --case-gap, so texts, screenshots and cards share the same middle line. */
-.jn-case { --case-section: clamp(80px, 9vw, 128px); --case-block: clamp(32px, 4vw, 56px); --case-gap: clamp(12px, 1.7vw, 24px); --case-line: 16px; --case-pad: clamp(18px, 2.2vw, 32px); --case-radius: clamp(20px, 2vw, 28px); --case-title: clamp(26px, 2.6vw, 38px); --case-number: clamp(28px, 3.6vw, 52px);
-  padding: clamp(48px, 7vw, 104px) clamp(16px, 7vw, 110px) var(--case-section); color: #fff; background: #0f0f0f; font-family: "Aspekta Variable", Arial, sans-serif; }
+.jn-case { --case-section: clamp(80px, 9vw, 128px); --case-block: clamp(32px, 4vw, 56px); --case-gap: clamp(12px, 1.7vw, 24px); --case-line: 16px; --case-pad: clamp(18px, 2.2vw, 32px); --case-radius: clamp(20px, 2vw, 28px); --case-title: var(--jn-title-card); --case-number: var(--jn-title-card);
+  padding: clamp(48px, 7vw, 104px) clamp(16px, 7vw, 110px) var(--case-section); color: #fff; background: #0f0f0f; font-family: "Aspekta Variable", Arial, sans-serif; font-weight: 400; }
 .jn-case :is(h1, h2, h3) { margin: 0; color: #fff; font-family: 'Urbanist', Arial, sans-serif; font-weight: 800; letter-spacing: var(--jn-heading-tracking); line-height: 1; text-wrap: balance; }
 .jn-case :is(p, ul, dl, dd, figure) { margin: 0; }
 .jn-case ul { padding: 0; list-style: none; }
@@ -17,7 +17,8 @@
 @media (min-width: 1025px) { body:has(.jn-case) .jn-header { padding-inline: max(clamp(16px, 7vw, 110px), calc((100% - 1290px) / 2)); } }
 .jn-case img { display: block; width: 100%; height: auto; }
 
-.jn-case__hero h1 { max-width: 1200px; font-size: var(--jn-heading-xl); line-height: .98; }
+.jn-case__hero h1 { max-width: 1200px; font-size: var(--jn-heading-lg); line-height: .98; }
+div.jn-case > .jn-case__hero h1 { font-size: var(--jn-heading-page); }
 .jn-case__lead, .jn-case__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--case-gap); align-items: start; }
 .jn-case__lead { margin-top: var(--case-block); }
 .jn-case :is(.jn-case__intro, .jn-case__text) { color: var(--jn-text-lead-color); font-size: var(--jn-text-lead); line-height: var(--jn-text-lead-lh); }
@@ -68,7 +69,7 @@
 .jn-case__months :is(.is-marked, li:hover) b { opacity: 1; }
 .jn-case .jn-case__events { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--case-gap); margin-top: var(--case-block); }
 .jn-case__events li { color: var(--jn-text-lead-color); font-size: var(--jn-text-body); line-height: 1.4; }
-.jn-case__events strong { display: block; margin-bottom: 4px; color: #fff; font-size: var(--jn-text-lead); font-weight: 600; }
+.jn-case__events strong { display: block; margin-bottom: 6px; color: #fff; font-family: 'Urbanist', Arial, sans-serif; font-size: var(--jn-title-small); font-weight: 800; }
 
 .jn-case__compare { --pos: 50%; position: relative; overflow: hidden; border-radius: var(--case-radius); background: #1a1a1a; }
 .jn-case__compare .jn-case__before { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }

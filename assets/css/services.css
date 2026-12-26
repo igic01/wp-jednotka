@@ -146,7 +146,7 @@
 
 .jn-services.sv-section .sv-row strong {
   font-family: var(--font-display);
-  font-size: clamp(44px, 3.8vw, 48px);
+  font-size: var(--jn-title-card);
   font-weight: 800;
   letter-spacing: 0;
   line-height: 0.95;
@@ -227,6 +227,7 @@
   font-size: var(--jn-text-body);
   font-weight: 700;
   letter-spacing: 0.02em;
+  text-transform: uppercase;
   background: none;
   cursor: pointer;
 }
@@ -273,7 +274,7 @@
 .jn-services.sv-section .sv-copy h2 {
   margin: 0 0 36px;
   font-family: var(--font-display);
-  font-size: clamp(38px, 4.6vw, 68px);
+  font-size: var(--jn-heading-lg);
   font-weight: 800;
   letter-spacing: 0;
   line-height: 1;
@@ -545,7 +546,7 @@
   }
 
   .jn-services.sv-section .sv-row strong {
-    font-size: 34px;
+    font-size: var(--jn-title-card);
   }
 
   .jn-services.sv-section .sv-arrow {

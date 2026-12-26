@@ -103,8 +103,9 @@
 }
 
 .jn-projects .projects__caption strong {
-  font-size: clamp(16px, 1.4vw, 20px);
-  font-weight: 700;
+  font-family: "Urbanist", Arial, sans-serif;
+  font-size: var(--jn-title-small);
+  font-weight: 800;
   line-height: 1.1;
 }
 

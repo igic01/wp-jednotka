@@ -23,7 +23,7 @@
   align-items: center;
   margin: 0;
   font-family: "Urbanist", Arial, sans-serif;
-  font-size: clamp(82px, 9.6vw, 124px);
+  font-size: var(--jn-heading-page);
   font-weight: 800;
   letter-spacing: var(--jn-heading-tracking);
   line-height: 0.82;
@@ -127,7 +127,7 @@
   }
 
   .jn-about-hero .about-title {
-    font-size: clamp(64px, 14vw, 94px);
+    font-size: var(--jn-heading-page);
   }
 
   .jn-about-hero .about-title img {
@@ -172,7 +172,7 @@
   }
 
   .jn-about-hero .about-title {
-    font-size: clamp(52px, 15.8vw, 62px);
+    font-size: var(--jn-heading-page);
   }
 
   .jn-about-hero .about-title img {
