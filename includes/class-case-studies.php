@@ -280,7 +280,6 @@ final class Case_Studies {
 							'Verzia s nápisom LOFT Sport a obrysová verzia na jednofarebnú tlač.',
 							'Logo sme ukázali na tričku, nálepke aj v priestore centra, aby si ho klient vedel predstaviť skôr, než ho dal vyrobiť.',
 						),
-						'after'   => 'Klient dostal všetky verzie v SVG aj PNG. Logo dnes nosí na firemnom oblečení.',
 						'gallery' => array(
 							array( 'src' => 'loft-logo.jpg', 'alt' => 'Logo LOFT na tmavom pozadí', 'wide' => true ),
 							array( 'src' => 'loft-tshirt.jpg', 'alt' => 'Logo LOFT na čiernom tričku' ),
@@ -302,11 +301,7 @@ final class Case_Studies {
 						),
 					),
 				),
-				'quote' => array(
-					'text'   => 'Cením osobný prístup, záujem a veľmi ústretovú komunikáciu, logo mi dodali vo viacerých verziách a už teraz sa nachádza na firemnom oblečení. Som veľmi spokojný s výsledkom, ďakujem.',
-					'author' => 'Roman Buckulčík',
-					'role'   => 'LOFT Sport',
-				),
+				'quote' => array(),
 				'cta'   => 'Potrebujete logo, ktoré obstojí na tričku aj na Instagrame?',
 			),
 		);
