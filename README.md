@@ -735,6 +735,27 @@ section padding are editable. Assets are bundled locally and do not depend on
 Run `node --test tests/career-jobs-search.test.cjs` and
 `php tests/career-jobs-render.test.php` to check search and markup.
 
+## Page transition
+
+Clicking a link to another page of the site grows a circle in the home hero's
+gradient, with the logo in the middle, from the clicked point. When it covers
+the screen, the browser navigates. The next page starts covered and opens from
+the same point once it has loaded, after at least 0.35 s.
+
+- Files: `includes/class-page-transition.php` (loads the assets and prints a
+  short script in `<head>` so the next page is covered before its first paint),
+  `assets/css/page-transition.css` and `assets/js/page-transition.js`.
+- Not used in the Elementor editor or preview, for new tabs (`target`, Ctrl/Cmd
+  click), downloads, links to other sites, `mailto:`/`tel:`, anchors on the
+  same page, files such as PDFs, or with reduced motion turned on.
+- To leave out a link or a whole section, add `data-no-transition` to it or to
+  a parent element.
+- If the main script never runs, the cover is removed after 3 s. If a link
+  turns out to be a download, the page opens again after 8 s.
+
+Run `node --test tests/page-transition.test.cjs` to check which links start
+the transition and that the next page opens from the saved point.
+
 ## Adding widgets
 
 Use the namespace `Jednotka\Elementor\Widgets`, unique widget names prefixed with
