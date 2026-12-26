@@ -102,7 +102,7 @@ class Clients_Footer_Widget extends Widget_Base {
 		$this->add_control( 'logo_name', array( 'label' => 'Logo accessible name', 'type' => Controls_Manager::TEXT, 'default' => 'Jednotka' ) );
 		$this->add_control( 'logo_link', array( 'label' => 'Logo link', 'type' => Controls_Manager::URL, 'default' => array( 'url' => home_url( '/' ) ) ) );
 		$this->add_responsive_control( 'logo_width', array( 'label' => 'Logo width', 'type' => Controls_Manager::SLIDER, 'range' => array( 'px' => array( 'min' => 40, 'max' => 350 ) ), 'selectors' => array( '{{WRAPPER}} .footer-logo' => 'width: {{SIZE}}{{UNIT}};' ) ) );
-		$this->text_controls( $this, 'brand_text', 'Brand description', '{{WRAPPER}} .footer-brand > p', 'Jeden tím pre web, reklamu, emaily a vizuál. Bez chaosu medzi kanálmi.', true );
+		$this->text_controls( $this, 'brand_text', 'Brand description', '{{WRAPPER}} .footer-brand > p', 'Výkonnostná marketingová agentúra. Robíme weby, e-shopy, e-mailing a reklamy, ktoré vám prinesú zákazníkov.', true );
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'newsletter_section', array( 'label' => 'Newsletter (unconnected)' ) );
@@ -137,6 +137,10 @@ class Clients_Footer_Widget extends Widget_Base {
 	}
 
 	protected function render_footer( $s, $id ) {
+		// Pages saved earlier keep the old description in the database.
+		if ( 'Jeden tím pre web, reklamu, emaily a vizuál. Bez chaosu medzi kanálmi.' === preg_replace( '/\s+/u', ' ', trim( $s['brand_text'] ) ) ) {
+			$s['brand_text'] = 'Výkonnostná marketingová agentúra. Robíme weby, e-shopy, e-mailing a reklamy, ktoré vám prinesú zákazníkov.';
+		}
 		?>
 			<footer class="site-footer-card" aria-label="Päta stránky">
 				<div class="footer-brand">
