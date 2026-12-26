@@ -260,7 +260,7 @@
 }
 
 .jn-services.sv-section .sv-detail {
-  padding-top: 5vh;
+  padding-top: 40px;
 }
 
 .jn-services.sv-section .sv-detail[hidden] {
@@ -271,19 +271,20 @@
   max-width: 40%;
 }
 
+/* Same type as the list: a long section heading, then the large text of the service rows. */
 .jn-services.sv-section .sv-copy h2 {
-  margin: 0 0 36px;
+  margin: 0 0 32px;
   font-family: var(--font-display);
   font-size: var(--jn-heading-lg);
   font-weight: 800;
-  letter-spacing: 0;
-  line-height: 1;
+  letter-spacing: var(--jn-heading-tracking);
+  line-height: 0.98;
 }
 
 .jn-services.sv-section .sv-bullets {
   display: grid;
-  gap: 16px;
-  margin: 0 0 40px;
+  gap: 14px;
+  margin: 0 0 44px;
   padding: 0;
   list-style: none;
 }
@@ -291,19 +292,19 @@
 .jn-services.sv-section .sv-bullets li {
   position: relative;
   padding-left: 32px;
-  color: var(--jn-text-lead-color);
+  color: var(--jn-text-large-color);
   font-family: var(--font-secondary);
-  font-size: var(--jn-text-lead);
+  font-size: var(--jn-text-large);
   font-weight: 400;
-  line-height: var(--jn-text-lead-lh);
+  line-height: 1.3;
 }
 
 .jn-services.sv-section .sv-bullets li::before {
   position: absolute;
   top: 0.5em;
   left: 2px;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #ff6b00;
   content: "";
@@ -376,6 +377,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  /* Screenshots and ads keep their header or headline in view. */
+  object-position: top center;
 }
 
 @keyframes jn-sv-wall-up {

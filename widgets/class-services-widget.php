@@ -100,14 +100,28 @@ Rozpoznateľná na prvý pohľad', 'cta' => 'Chcem branding' ),
 		return $defaults[ $item['title'] ] ?? array( 'slug' => sanitize_title( $item['title'] ), 'heading' => $item['title'], 'bullets' => $item['description'], 'cta' => 'Napísať nám' );
 	}
 
-	private function render_wall( $images, $index ) {
+	/** Work from the case studies, shown in a service's image wall until photos are chosen in Elementor. */
+	private function default_wall( $slug ) {
+		$sets = array(
+			'weby'     => array( 'progym-after.jpg', 'stylova-after.jpg', 'vmall-mobile-after.jpg' ),
+			'eshopy'   => array( 'stylova-after.jpg', 'vmall-mobile-after.jpg', 'vmall-after.jpg' ),
+			'emaily'   => array( 'progym-email.jpg', 'stylova-ad-studena.jpg', 'loft-ad-2.jpg', 'stylova-ad-1.jpg' ),
+			'reklamy'  => array( 'stylova-ad-1.jpg', 'loft-ad-1.jpg', 'stylova-ad-blond.jpg', 'loft-ad-2.jpg', 'stylova-ad-studena.jpg' ),
+			'grafika'  => array( 'loft-sticker.jpg', 'stylova-ad-blond.jpg', 'loft-tshirt.jpg', 'loft-ad-1.jpg', 'loft-card.jpg' ),
+			'branding' => array( 'loft-cover.jpg', 'progym-logo-new.png', 'loft-tshirt.jpg', 'loft-sticker.jpg', 'loft-card.jpg' ),
+		);
+		$files = $sets[ $slug ] ?? array( 'loft-card.jpg', 'vmall-card.jpg', 'stylova-ad-1.jpg', 'progym-after.jpg' );
+		return array_map( function ( $file ) { return JEDNOTKA_ELEMENTOR_URL . 'assets/images/case-studies/' . $file; }, $files );
+	}
+
+	private function render_wall( $images, $index, $slug = '' ) {
 		$urls = array();
 		foreach ( $images as $image ) {
 			$url = $image['url'] ?? '';
 			if ( ! $url && ! empty( $image['id'] ) ) { $url = wp_get_attachment_image_url( (int) $image['id'], 'full' ); }
 			if ( $url ) { $urls[] = $url; }
 		}
-		if ( ! $urls ) { foreach ( array( 1, 2, 3 ) as $n ) { $urls[] = JEDNOTKA_ELEMENTOR_URL . 'assets/images/showcase/gallery-' . ( ( $index + $n - 1 ) % 4 + 1 ) . '.jpg'; } }
+		if ( ! $urls ) { $urls = $this->default_wall( $slug ); }
 		$ratios = array( '3 / 4', '1 / 1', '4 / 5', '3 / 4', '5 / 6', '1 / 1' );
 		?><div class="sv-wall" aria-hidden="true"><?php
 		for ( $column = 0; $column < 3; $column++ ) : ?>
@@ -198,7 +212,7 @@ Rozpoznateľná na prvý pohľad', 'cta' => 'Chcem branding' ),
 					<div class="sv-detail elementor-repeater-item-<?php echo esc_attr( $item['_id'] ); ?>" data-sv-detail="<?php echo esc_attr( $model['id'] ); ?>" data-service-index="<?php echo esc_attr( $index ); ?>" data-default-heading="<?php echo esc_attr( $heading ); ?>" data-default-bullets="<?php echo esc_attr( $bullet_text ); ?>" data-default-cta="<?php echo esc_attr( $cta ); ?>" data-sv-hash="<?php echo esc_attr( $model['hash'] ); ?>" id="<?php echo esc_attr( $model['hash'] ); ?>" hidden>
 						<div class="sv-copy"><?php if ( $editing ) : ?><div class="sv-editor-tools"><button type="button" data-sv-edit="detail_bullets">Edit bullet points</button><button type="button" data-sv-edit="detail_images">Edit images</button></div><?php endif; ?><h2 <?php $this->inline_text( $this->get_repeater_setting_key( 'detail_heading', 'services', $index ) ); ?>><?php echo esc_html( $heading ); ?></h2><div <?php $this->inline_text( $this->get_repeater_setting_key( 'detail_bullets', 'services', $index ), 'sv-bullets-editor' ); ?>><?php echo esc_html( $bullet_text ); ?></div><ul class="sv-bullets sv-bullets-readonly"><?php foreach ( $bullets as $k => $bullet ) : if ( '' === trim( $bullet ) ) { continue; } ?><li style="--k: <?php echo esc_attr( $k ); ?>;"><?php echo esc_html( $bullet ); ?></li><?php endforeach; ?></ul>
 						<?php if ( ! empty( $item['detail_link']['url'] ) ) : ?><a class="button button--primary sv-cta" <?php $this->print_render_attribute_string( $cta_key ); ?>><span class="button-label"><span class="button-label-track"><span <?php $this->inline_text( $this->get_repeater_setting_key( 'detail_cta', 'services', $index ), 'button-label-line sv-cta-text' ); ?>><?php echo esc_html( $cta ); ?></span><span class="button-label-line" aria-hidden="true"><?php echo esc_html( $cta ); ?></span></span></span><span class="button-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></a><?php endif; ?>
-						</div><?php $this->render_wall( $item['detail_images'], $index ); ?>
+						</div><?php $this->render_wall( $item['detail_images'], $index, $defaults['slug'] ?? '' ); ?>
 					</div>
 				<?php endforeach; ?>
 			</div>
