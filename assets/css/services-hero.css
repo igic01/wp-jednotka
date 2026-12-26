@@ -17,7 +17,7 @@
 /* Without service cards nothing hangs below the hero, so no space is kept for them,
    and the gradient sits in a rounded frame like the home hero. */
 .jn-services-hero:not(:has(.services-cases)) { padding-bottom: 0; }
-.jn-services-hero:not(:has(.services-cases)) .services-hero { height: calc(100vh - 32px); margin: 16px; border-radius: 32px; }
+.jn-services-hero:not(:has(.services-cases)) .services-hero { height: calc(100vh - 32px); max-height: none; margin: 16px; border-radius: 32px; }
 @media (max-width: 520px) {
   .jn-services-hero:not(:has(.services-cases)) .services-hero { height: calc(100svh - 10px); margin: 5px; border-radius: 22px; }
 }
@@ -25,14 +25,11 @@
 /* A short description and button under the heading, styled like the home hero's.
    Everything above them moves up a little to make room. */
 .jn-services-hero .services-hero__copy {
-  position: absolute;
-  top: 64%;
-  left: 50%;
+  position: relative;
   z-index: 1;
   display: grid;
   justify-items: center;
-  width: min(44%, 620px);
-  transform: translateX(-50%);
+  width: min(90%, 620px);
 }
 .jn-services-hero .services-hero__copy p {
   margin: 0;
@@ -77,21 +74,10 @@
 @media (prefers-reduced-motion: reduce) {
   .jn-services-hero .services-hero__button .button-label-track, .jn-services-hero .services-hero__button .button-arrow svg { transition: none; }
 }
-@media (min-width: 901px) {
-  .jn-services-hero:has(.services-hero__copy) .services-title { top: 41%; }
-  .jn-services-hero:has(.services-hero__copy) .hero-badge--eshopy { top: 20.6%; }
-  .jn-services-hero:has(.services-hero__copy) .hero-badge--web { top: 17.7%; }
-  .jn-services-hero:has(.services-hero__copy) .hero-badge--emaily { top: 24.6%; }
-  .jn-services-hero:has(.services-hero__copy) .hero-badge--grafika { top: 46.2%; }
-  .jn-services-hero:has(.services-hero__copy) .hero-badge--reklamy { top: 53.8%; }
-}
 @media (max-width: 900px) {
-  .jn-services-hero:has(.services-hero__copy) .services-title { top: 40%; }
-  .jn-services-hero .services-hero__copy { top: 58%; width: min(74%, 520px); }
   .jn-services-hero .services-hero__copy p { font-size: 15px; }
 }
 @media (max-width: 520px) {
-  .jn-services-hero .services-hero__copy { top: 57%; width: min(84%, 320px); }
   .jn-services-hero .services-hero__copy p { font-size: 14px; line-height: 1.4; }
   .jn-services-hero .services-hero__button { margin-top: 24px; min-height: 48px; padding: 0 18px; font-size: 14px; }
 }
@@ -518,4 +504,50 @@
   width: 100%;
   max-width: 1290px;
   margin-inline: auto;
+}
+
+/* Heading, badges and description sit together as one block, centred in the space under the
+   navbar. The badges are placed around the heading (not by the hero's height), so they keep
+   their distance from the words at any window size. --h is the heading size. */
+.jn-services-hero .services-hero__content { display: flex; flex-direction: column; }
+.jn-services-hero .services-hero__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 150px 0 6%;
+}
+.jn-services-hero .services-hero__stage {
+  --h: var(--jn-heading-page);
+  position: relative;
+  width: min(1160px, 90vw);
+  padding: calc(60px + var(--h) * .42) 0 calc(28px + var(--h) * .62);
+}
+.jn-services-hero .services-hero__stage .services-title {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: auto;
+  line-height: 1.02;
+  transform: none;
+}
+.jn-services-hero .services-hero__stage .hero-badge--eshopy { top: calc(var(--h) * .3); right: calc(50% + var(--h) * 1.75); left: auto; }
+.jn-services-hero .services-hero__stage .hero-badge--web { top: 0; left: 50%; }
+.jn-services-hero .services-hero__stage .hero-badge--emaily { top: calc(var(--h) * .22); left: calc(50% + var(--h) * 1.75); right: auto; }
+.jn-services-hero .services-hero__stage .hero-badge--grafika { top: calc(60px + var(--h) * 1.62); right: calc(50% + var(--h) * 2.55); left: auto; }
+.jn-services-hero .services-hero__stage .hero-badge--reklamy { bottom: 0; left: calc(50% + var(--h) * 1.15); top: auto; right: auto; }
+
+@media (max-width: 900px) {
+  .jn-services-hero .services-hero__body { padding: 96px 0 4%; gap: 8px; }
+  .jn-services-hero .services-hero__stage { width: min(680px, 88vw); padding: 0 0 28px; }
+  .jn-services-hero .services-hero__stage .services-title { line-height: 1.06; }
+  .jn-services-hero .services-hero__stage .hero-badge-row { position: static; width: 100%; margin: 0 auto 32px; transform: none; }
+  .jn-services-hero .services-hero__stage .hero-badge { top: auto; right: auto; bottom: auto; left: auto; }
+}
+@media (max-width: 520px) {
+  .jn-services-hero .services-hero__body { padding-top: 84px; }
+  .jn-services-hero .services-hero__stage { width: 92vw; }
+  .jn-services-hero .services-hero__stage .hero-badge-row { width: min(100%, 340px); margin-bottom: 28px; }
 }

@@ -95,12 +95,14 @@ class Services_Hero_Widget extends Header_Widget {
 			<div class="services-hero">
 				<div class="services-hero__content">
 				<?php if ( 'yes' === $s['show_navigation'] ) { $this->render_header( 'header_' ); } ?>
+				<div class="services-hero__body"><div class="services-hero__stage">
 				<?php if ( 'yes' === $s['show_badges'] ) : ?><div class="hero-badge-row" aria-hidden="true">
 				<?php foreach ( $s['badges'] as $badge_index => $badge ) :
 					$position = in_array( $badge['position'], array( 'eshopy', 'web', 'emaily', 'grafika', 'reklamy' ), true ) ? $badge['position'] : 'eshopy'; ?>
 					<div class="hero-badge hero-badge--<?php echo esc_attr( $position ); ?> elementor-repeater-item-<?php echo esc_attr( $badge['_id'] ); ?>"><?php if ( ! empty( $badge['icon']['url'] ) ) : ?><img class="hero-badge-icon" src="<?php echo esc_url( $badge['icon']['url'] ); ?>" alt="" decoding="async" /><?php endif; ?><span <?php $this->inline_text( $this->get_repeater_setting_key( 'label', 'badges', $badge_index ) ); ?>><?php echo esc_html( $badge['label'] ); ?></span></div>
 				<?php endforeach; ?></div><?php endif; ?>
 				<<?php echo $tag; ?> <?php $this->inline_text( 'heading', 'services-title' ); ?> id="services-title-<?php echo esc_attr( $this->get_id() ); ?>"><?php echo nl2br( esc_html( $s['heading'] ) ); ?></<?php echo $tag; ?>>
+				</div>
 				<?php $description = \Jednotka\Elementor\Plugin::fix_copy( (string) $s['description'] );
 				if ( '' !== trim( $description ) || 'yes' === $s['show_button'] ) : ?><div class="services-hero__copy">
 					<?php if ( '' !== trim( $description ) ) : ?><p <?php $this->inline_text( 'description' ); ?>><?php echo esc_html( $description ); ?></p><?php endif; ?>
@@ -110,6 +112,7 @@ class Services_Hero_Widget extends Header_Widget {
 					<a <?php $this->print_render_attribute_string( 'button_link' ); ?>><span class="button-label"><span class="button-label-track"><span <?php $this->inline_text( 'button_text', 'button-label-line' ); ?>><?php echo esc_html( $s['button_text'] ); ?></span><span class="button-label-line" aria-hidden="true"><?php echo esc_html( $s['button_text'] ); ?></span></span></span><span class="button-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></a>
 					<?php endif; ?>
 				</div><?php endif; ?>
+				</div>
 				</div>
 				<?php if ( $s['cards'] ) : ?><div class="services-cases" role="region" tabindex="0" aria-label="<?php echo esc_attr( $s['track_label'] ); ?>">
 				<?php foreach ( $s['cards'] as $index => $card ) :
