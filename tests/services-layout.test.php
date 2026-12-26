@@ -63,4 +63,11 @@ check( 'yes' === $swapped[2]->elements[0]->settings->animate, 'the other home se
 check( 'Home text' === $home[1]->elements[0]->settings->text && 'jednotka-our-story' === $arranged[2]->elements[0]->widgetType, 'the inputs are not changed' );
 check( null === Services_Layout::focus( $swapped, $home, 'x', 'y' ), 'a page without the statement is left alone' );
 check( null === Services_Layout::focus( $arranged, array(), 'x', 'y' ), 'nothing changes without the home widget' );
+
+// The text step changes only the first saved text.
+$first = Services_Layout::focus( $arranged, $home, Services_Layout::OLD_FOCUS_TEXT, 'Kde začať' );
+$retexted = Services_Layout::set_text( $first, Services_Layout::OLD_FOCUS_TEXT, Services_Layout::FOCUS_TEXT, Services_Layout::FOCUS_LABEL );
+check( Services_Layout::FOCUS_TEXT === $retexted[2]->elements[0]->settings->text && Services_Layout::FOCUS_LABEL === $retexted[2]->elements[0]->settings->section_label, 'the chosen text is set' );
+check( Services_Layout::OLD_FOCUS_TEXT === $first[2]->elements[0]->settings->text, 'the input is not changed' );
+check( null === Services_Layout::set_text( $retexted, Services_Layout::OLD_FOCUS_TEXT, 'x', 'y' ), 'an edited text is left alone' );
 echo "Services layout checks passed.\n";

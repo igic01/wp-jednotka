@@ -20,12 +20,49 @@ final class Services_Layout {
 	const BACKUP = 'jednotka_services_layout_backup';
 	const FOCUS_OPTION = 'jednotka_services_focus';
 	const FOCUS_BACKUP = 'jednotka_services_focus_backup';
-	const FOCUS_TEXT = "Neviete, ktorú službu potrebujete?\nPo prvom rozhovore vám povieme, kde začať.";
-	const FOCUS_LABEL = 'Kde začať';
+	const FOCUS_TEXT = "Nemusíte rozumieť marketingu.\nNechajte to na nás.";
+	const FOCUS_LABEL = 'Marketing nechajte na nás';
+	// The first text the statement step saved; set_text() replaces it once, unless someone edited it.
+	const OLD_FOCUS_TEXT = "Neviete, ktorú službu potrebujete?\nPo prvom rozhovore vám povieme, kde začať.";
+	const TEXT_OPTION = 'jednotka_services_focus_text';
+	const TEXT_BACKUP = 'jednotka_services_focus_text_backup';
 
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'apply' ), 40 );
 		add_action( 'init', array( __CLASS__, 'apply_focus' ), 41 );
+		add_action( 'init', array( __CLASS__, 'apply_text' ), 42 );
+	}
+
+	/** Runs once, after apply_focus(): puts the chosen statement text in place of the first one. */
+	public static function apply_text() {
+		if ( get_option( self::TEXT_OPTION ) || 'done' !== get_option( self::FOCUS_OPTION ) || ! did_action( 'elementor/loaded' ) || ! add_option( self::TEXT_OPTION, 'started', '', false ) ) {
+			return;
+		}
+		$page = get_page_by_path( self::SLUG );
+		$raw = $page ? (string) get_post_meta( $page->ID, '_elementor_data', true ) : '';
+		$data = json_decode( $raw );
+		$layout = is_array( $data ) ? self::set_text( $data, self::OLD_FOCUS_TEXT, self::FOCUS_TEXT, self::FOCUS_LABEL ) : null;
+		if ( null === $layout ) {
+			update_option( self::TEXT_OPTION, 'skipped: text already changed', false );
+			return;
+		}
+		self::save( $page->ID, $raw, $layout, self::TEXT_BACKUP );
+		update_option( self::TEXT_OPTION, 'done', false );
+	}
+
+	/** The page with the Focus statement's $old text changed to $new; null when it holds something else. */
+	public static function set_text( array $page, $old, $new, $label ) {
+		$layout = self::copy( $page );
+		foreach ( $layout as $element ) {
+			foreach ( self::widgets( $element, 'jednotka-focus' ) as $widget ) {
+				if ( isset( $widget->settings->text ) && $old === $widget->settings->text ) {
+					$widget->settings->text = $new;
+					$widget->settings->section_label = $label;
+					return $layout;
+				}
+			}
+		}
+		return null;
 	}
 
 	/** Runs once, after apply(): the statement becomes the home page's one with badges. */
