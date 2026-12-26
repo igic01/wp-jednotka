@@ -159,11 +159,8 @@ class Clients_Footer_Widget extends Widget_Base {
 				</nav></div>
 				<div class="footer-side">
 					<div class="footer-socials" aria-label="Sociálne siete"><?php $this->render_links( $s, 'social_links' ); ?></div>
+					<a class="footer-privacy" href="<?php echo esc_url( home_url( Company::PRIVACY_PATH ) ); ?>">Ochrana osobných údajov</a>
 					<p <?php $this->inline_text( 'copyright' ); ?>><?php echo esc_html( $s['copyright'] ); ?></p>
-				</div>
-				<div class="footer-legal">
-					<p><?php echo esc_html( Company::NAME . ', IČO: ' . Company::ICO . ', ' . Company::STREET . ', ' . Company::ZIP . ' ' . Company::CITY . '. ' . Company::REGISTER . '.' ); ?></p>
-					<a href="<?php echo esc_url( home_url( Company::PRIVACY_PATH ) ); ?>">Ochrana osobných údajov</a>
 				</div>
 			</footer>
 		<?php

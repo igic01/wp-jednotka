@@ -103,7 +103,7 @@ namespace {
  check(isset($footer->get_controls()['newsletter_show']),'newsletter setting retained');
  $footer=new \Jednotka\Elementor\Widgets\Footer_Widget;$footer->overrides=['newsletter_show'=>'','brand_text'=>'<script>Brand</script>'];$safe=$footer->output();check(!str_contains($safe,'<form'),'newsletter can be hidden');check(str_contains($safe,'&lt;script&gt;Brand&lt;/script&gt;'),'brand escaped');
  check(!str_contains($html,'<form'),'newsletter stays hidden until it is connected');
- check(str_contains($html,'IČO: 57 337 063')&&str_contains($html,'href="/ochrana-osobnych-udajov/"'),'company details and privacy link');
+ check(!str_contains($html,'IČO')&&str_contains($html,'class="footer-privacy" href="/ochrana-osobnych-udajov/"'),'privacy link next to the copyright, company details only on the privacy page');
  $blog=(object)['ID'=>1,'post_title'=>'Ahoj svet!','post_name'=>'ahoj-svet'];$article=(object)['ID'=>9,'post_title'=>'Článok','post_name'=>'prvy-clanok'];
  foreach([[[],false],[[$blog],false],[[$blog,$article],true]] as [$posts,$shown]){$GLOBALS['posts']=$posts;foreach([new \Jednotka\Elementor\Widgets\Footer_Widget,new \Jednotka\Elementor\Widgets\Header_Widget] as $menu)check(str_contains($menu->output(),'href="/blog/"')===$shown,'blog link follows real articles');}
  $GLOBALS['posts']=[];\Elementor\Plugin::$instance->editor->editing=true;check(str_contains((new \Jednotka\Elementor\Widgets\Header_Widget)->output(),'href="/blog/"'),'the editor always shows the blog link');\Elementor\Plugin::$instance->editor->editing=false;
