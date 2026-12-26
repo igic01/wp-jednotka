@@ -1,7 +1,10 @@
 @font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-800.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Aspekta Variable'; src: url('../fonts/AspektaVariable.woff2') format('woff2-variations'); font-weight: 50 1000; font-style: normal; font-display: swap; }
 .jn-faq, .jn-faq * { box-sizing: border-box; }
-.jn-faq { padding: 128px 40px 64px; background: #0f0f0f; color: #fff; }
+.jn-faq { padding: 128px clamp(16px, 7vw, 110px) 64px; background: #0f0f0f; color: #fff; }
+/* Same side spacing as the services and projects sections. */
+@media (max-width: 900px) { .jn-faq { padding-inline: 24px; } }
+@media (max-width: 520px) { .jn-faq { padding-inline: 16px; } }
 .jn-faq .jn-faq__layout { width: 100%; max-width: 1290px; margin-inline: auto; }
 .jn-faq .services-faq-head h2 {
   margin: 0;

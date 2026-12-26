@@ -20,7 +20,7 @@ class Work_Widget extends Widget_Base {
 
 	protected function register_controls() {
 		$this->start_controls_section( 'content', array( 'label' => 'Process timeline' ) );
-		$this->add_control( 'heading', array( 'label' => 'Heading', 'type' => Controls_Manager::TEXTAREA, 'default' => 'Od prvého rozhovoru po výsledky, ktoré vidíte' ) );
+		$this->add_control( 'heading', array( 'label' => 'Heading', 'type' => Controls_Manager::TEXTAREA, 'default' => 'Ako pracujeme' ) );
 		$step = new Repeater();
 		$step->add_control( 'title', array( 'label' => 'Step title', 'type' => Controls_Manager::TEXT ) );
 		$step->add_control( 'description', array( 'label' => 'Step description', 'type' => Controls_Manager::TEXTAREA ) );

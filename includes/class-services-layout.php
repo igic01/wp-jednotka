@@ -26,11 +26,56 @@ final class Services_Layout {
 	const OLD_FOCUS_TEXT = "Neviete, ktorú službu potrebujete?\nPo prvom rozhovore vám povieme, kde začať.";
 	const TEXT_OPTION = 'jednotka_services_focus_text';
 	const TEXT_BACKUP = 'jednotka_services_focus_text_backup';
+	// The process heading, shortened to match the other section headings.
+	const WORK_OPTION = 'jednotka_services_work_heading';
+	const WORK_BACKUP = 'jednotka_services_work_heading_backup';
+	const OLD_WORK_HEADING = 'Od prvého rozhovoru po výsledky, ktoré vidíte';
+	const WORK_HEADING = 'Ako pracujeme';
 
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'apply' ), 40 );
 		add_action( 'init', array( __CLASS__, 'apply_focus' ), 41 );
 		add_action( 'init', array( __CLASS__, 'apply_text' ), 42 );
+		add_action( 'init', array( __CLASS__, 'apply_work_heading' ), 43 );
+	}
+
+	/** Runs once: the saved process heading, if it is still the long one, becomes the short one. */
+	public static function apply_work_heading() {
+		if ( get_option( self::WORK_OPTION ) || ! did_action( 'elementor/loaded' ) || ! add_option( self::WORK_OPTION, 'started', '', false ) ) {
+			return;
+		}
+		$page = get_page_by_path( self::SLUG );
+		$raw = $page ? (string) get_post_meta( $page->ID, '_elementor_data', true ) : '';
+		$data = json_decode( $raw );
+		$layout = is_array( $data ) ? self::set_setting( $data, 'jednotka-work', 'heading', self::OLD_WORK_HEADING, self::WORK_HEADING ) : null;
+		if ( null === $layout ) {
+			// Nothing saved means the widget shows its default, which is already the short heading.
+			update_option( self::WORK_OPTION, 'skipped: heading not saved or already changed', false );
+			return;
+		}
+		self::save( $page->ID, $raw, $layout, self::WORK_BACKUP );
+		update_option( self::WORK_OPTION, 'done', false );
+	}
+
+	/**
+	 * The page with the first $type widget's $key changed from $old to $new (spacing and
+	 * line breaks ignored when comparing), plus any $extra settings; null when no widget holds $old.
+	 */
+	public static function set_setting( array $page, $type, $key, $old, $new, array $extra = array() ) {
+		$normal = function ( $text ) { return trim( preg_replace( '/\s+/', ' ', str_replace( "\u{00A0}", ' ', (string) $text ) ) ); };
+		$layout = self::copy( $page );
+		foreach ( $layout as $element ) {
+			foreach ( self::widgets( $element, $type ) as $widget ) {
+				if ( isset( $widget->settings->$key ) && $normal( $old ) === $normal( $widget->settings->$key ) ) {
+					$widget->settings->$key = $new;
+					foreach ( $extra as $name => $value ) {
+						$widget->settings->$name = $value;
+					}
+					return $layout;
+				}
+			}
+		}
+		return null;
 	}
 
 	/** Runs once, after apply_focus(): puts the chosen statement text in place of the first one. */
@@ -52,17 +97,7 @@ final class Services_Layout {
 
 	/** The page with the Focus statement's $old text changed to $new; null when it holds something else. */
 	public static function set_text( array $page, $old, $new, $label ) {
-		$layout = self::copy( $page );
-		foreach ( $layout as $element ) {
-			foreach ( self::widgets( $element, 'jednotka-focus' ) as $widget ) {
-				if ( isset( $widget->settings->text ) && $old === $widget->settings->text ) {
-					$widget->settings->text = $new;
-					$widget->settings->section_label = $label;
-					return $layout;
-				}
-			}
-		}
-		return null;
+		return self::set_setting( $page, 'jednotka-focus', 'text', $old, $new, array( 'section_label' => $label ) );
 	}
 
 	/** Runs once, after apply(): the statement becomes the home page's one with badges. */

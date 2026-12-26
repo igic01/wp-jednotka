@@ -70,4 +70,11 @@ $retexted = Services_Layout::set_text( $first, Services_Layout::OLD_FOCUS_TEXT, 
 check( Services_Layout::FOCUS_TEXT === $retexted[2]->elements[0]->settings->text && Services_Layout::FOCUS_LABEL === $retexted[2]->elements[0]->settings->section_label, 'the chosen text is set' );
 check( Services_Layout::OLD_FOCUS_TEXT === $first[2]->elements[0]->settings->text, 'the input is not changed' );
 check( null === Services_Layout::set_text( $retexted, Services_Layout::OLD_FOCUS_TEXT, 'x', 'y' ), 'an edited text is left alone' );
+
+// The process heading changes only while it is the long one, even with other spacing.
+$long = decode( array( section( 'w', widget( 'x', 'work', array( 'heading' => "Od prvého rozhovoru\npo výsledky,\u{00A0}ktoré vidíte" ) ) ) ) );
+$short = Services_Layout::set_setting( $long, 'jednotka-work', 'heading', Services_Layout::OLD_WORK_HEADING, Services_Layout::WORK_HEADING );
+check( 'Ako pracujeme' === $short[0]->elements[0]->settings->heading, 'the process heading is shortened' );
+check( null === Services_Layout::set_setting( $short, 'jednotka-work', 'heading', Services_Layout::OLD_WORK_HEADING, 'x' ), 'an edited heading is left alone' );
+check( null === Services_Layout::set_setting( decode( array( section( 'w', widget( 'x', 'work' ) ) ) ), 'jednotka-work', 'heading', Services_Layout::OLD_WORK_HEADING, 'x' ), 'a default heading is left alone' );
 echo "Services layout checks passed.\n";
