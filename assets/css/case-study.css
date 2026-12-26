@@ -112,6 +112,8 @@
 .jn-case a.jn-case__card:is(:hover, :focus-visible) img { transform: scale(1.03); }
 .jn-case__card :is(h2, h3) { margin-top: var(--case-line); font-size: var(--case-title); }
 .jn-case__card p { margin-top: 8px; color: var(--jn-text-lead-color); font-size: var(--jn-text-lead); line-height: 1.4; }
+.jn-case__card-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--case-line) !important; }
+.jn-case__card-tags li { padding: 5px 12px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 999px; color: var(--jn-text-small-color, #bdbdbd); font-size: var(--jn-text-small); line-height: 1.3; }
 
 @media (max-width: 1040px) { .jn-case__stats:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 800px) {

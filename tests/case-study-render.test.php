@@ -33,7 +33,7 @@ namespace {
 	function show( $settings ) { $widget = new Case_Study_Widget(); $widget->overrides = $settings; return $widget->output(); }
 
 	$all = Case_Studies::all();
-	check( array( 'stylova-a-krasna' ) === array_keys( $all ), 'Only clients cleared for the site are listed' );
+	check( array( 'stylova-a-krasna', 'progym', 'v-mall', 'loft-sport' ) === array_keys( $all ), 'Only clients cleared for the site are listed' );
 	foreach ( $all as $slug => $project ) {
 		$html = show( array( 'mode' => 'project', 'project' => $slug ) );
 		check( ! str_contains( $html, '€' ) && ! str_contains( $html, 'Megaled' ), "$slug shows no revenue and no uncleared client" );
@@ -42,10 +42,11 @@ namespace {
 		preg_match_all( '#plugin/(assets/images/[^"]+)#', $html, $images );
 		foreach ( $images[1] as $image ) { check( is_file( __DIR__ . '/../' . $image ), "Image exists: $image" ); }
 	}
-	check( ! str_contains( show( array( 'mode' => 'project', 'project' => 'stylova-a-krasna' ) ), 'Ďalšie projekty' ), 'A lone project has no empty list of others' );
+	check( count( $all ) - 1 === substr_count( show( array( 'mode' => 'project', 'project' => 'stylova-a-krasna' ) ), 'class="jn-case__card"' ), 'A project lists every other project' );
 	$extra = array( 'druhy' => array_replace( $all['stylova-a-krasna'], array( 'name' => 'Druhý klient', 'quote' => array( 'text' => 'Veta.', 'author' => 'Jana N.', 'role' => 'Klient' ) ) ) );
 	check( str_contains( show( array( 'mode' => 'project', 'project' => 'druhy' ) ), 'Jana N.' ), 'A project shows its review' );
-	check( 2 === substr_count( show( array( 'mode' => 'list' ) ), '<a class="jn-case__card"' ), 'The list links every project' );
+	check( count( $all ) + 1 === substr_count( show( array( 'mode' => 'list' ) ), '<a class="jn-case__card"' ), 'The list links every project' );
+	check( str_contains( show( array( 'mode' => 'list' ) ), '<li>Redizajn e-shopu</li>' ), 'List cards name the services' );
 	check( str_contains( show( array( 'mode' => 'project', 'project' => 'stylova-a-krasna' ) ), 'projekty/druhy/' ), 'Projects link to each other' );
 	$extra = array();
 
@@ -54,7 +55,7 @@ namespace {
 	check( ! preg_match( '/\d (objedn|nákup)/u', $html ), 'Order counts stay private' );
 
 	$cards = Case_Studies::results_cards( array( array( '_id' => 'a', 'name' => 'Štýlová a krásna' ), array( '_id' => 'b', 'name' => 'Cammino OZ', 'column' => 'left' ), array( '_id' => 'c', 'name' => 'Štýlová a krásna' ) ) );
-	check( array( 'Štýlová a krásna', 'Cammino OZ' ) === array_column( $cards, 'name' ), 'Home shows one card per client and keeps other projects' );
+	check( array( 'Štýlová a krásna', 'Progym', 'V-mall', 'LOFT Sport', 'Cammino OZ' ) === array_column( $cards, 'name' ), 'Home shows one card per client and keeps other projects' );
 	$published = false;
 	check( '#' === Case_Studies::results_cards( array() )[0]['link']['url'], 'Cards stay unlinked until the page exists' );
 	echo "Case study checks passed.\n";

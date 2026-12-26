@@ -96,6 +96,7 @@ class Case_Study_Widget extends Widget_Base {
 					<figure><?php $this->image( array( 'src' => $project['card']['image'] ) ); ?></figure>
 					<<?php echo $level; ?>><?php echo esc_html( $project['name'] ); ?></<?php echo $level; ?>>
 					<p><?php echo esc_html( $project['card']['line'] ); ?></p>
+					<ul class="jn-case__card-tags"><?php foreach ( $project['tags'] as $service ) : ?><li><?php echo esc_html( $service ); ?></li><?php endforeach; ?></ul>
 				</<?php echo $tag; ?>>
 			<?php endforeach; ?>
 		</div>

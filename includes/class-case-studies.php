@@ -12,7 +12,7 @@ final class Case_Studies {
 	const PARENT = 'projekty';
 	const SEED_OPTION = 'jednotka_case_studies_version';
 	/** Raise after adding a project, so its page gets created. */
-	const SEED_VERSION = '1';
+	const SEED_VERSION = '2';
 
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'seed' ), 30 );
@@ -128,8 +128,188 @@ final class Case_Studies {
 				'quote' => array(),
 				'cta'   => 'Máte e-shop, ktorý by mohol predávať viac?',
 			),
+			'progym' => array(
+				'name'  => 'Progym',
+				'site'  => array( 'url' => 'https://progymorava.sk/', 'label' => 'progymorava.sk' ),
+				'tags'  => array( 'Redizajn webu', 'Nové logo', 'E-mailing', 'Push notifikácie' ),
+				'card'  => array( 'badge' => 'Web, logo, e-maily', 'line' => 'Newsletter, ktorý otvorí takmer každý tretí človek', 'image' => 'https://jednotka.studio/wp-content/uploads/2026/10/MacBook_Mockup_3-1-scaled-1.webp' ),
+				'title' => 'Newsletter, ktorý otvorí takmer každý tretí človek',
+				'intro' => 'Progym je fitko v Zákamennom na Orave, otvorené 24 hodín denne. Okrem posilňovne má osobných trénerov, fyzioterapiu a výživové poradenstvo a organizuje podujatia. Prerobili sme mu web aj logo a od marca 2026 mu píšeme newsletter.',
+				'cover' => array( 'src' => 'https://jednotka.studio/wp-content/uploads/2026/10/MacBook_Mockup_3-1-scaled-1.webp', 'alt' => 'Nový web Progym na notebooku' ),
+				'stats' => array(
+					array( '31 %', 'ľudí v priemere otvorí newsletter', 'mail-open' ),
+					array( '57,8 %', 'otvorilo najlepší newsletter', 'trophy' ),
+					array( '0,3 %', 'sa po jednom e-maile odhlási', 'leave' ),
+					array( '99,4 %', 'e-mailov sa doručí', 'check' ),
+				),
+				'start' => array(
+					'title' => 'Ako to vyzeralo na začiatku',
+					'text'  => array(
+						'Fitko rástlo rýchlejšie ako jeho web. Pribúdali tréneri, služby aj podujatia a v auguste 2026 sa Progym presťahoval do nových priestorov.',
+						'Starý web to nestíhal. Na úvode sa striedali tri fotky s heslami ako „Zmeň svoj život“. Kto chcel zistiť, koľko stojí vstup alebo čo sa vo fitku chystá, musel to hľadať v podstránkach.',
+					),
+				),
+				'chapters' => array(
+					array(
+						'id'      => 'redizajn',
+						'title'   => 'Redizajn webu',
+						'text'    => array( 'Nový web beží na WordPresse s vlastnou šablónou. Texty, ceny aj podujatia si fitko mení samo v administrácii, bez nás.' ),
+						'points'  => array(
+							'Cenník permanentiek je na jednej stránke aj s odpoveďami na časté otázky.',
+							'Osobní tréneri, fyzioterapia a výživové poradenstvo majú vlastné stránky.',
+							'Najbližšie veľké podujatie je hneď na úvode, ostatné sú v sekcii Organizujeme.',
+							'Pri prenájme miestností kalkulačka sama spočíta cenu aj zľavy.',
+							'Okno na webe pošle návštevníka stiahnuť si aplikáciu ProGym Orava.',
+						),
+						'compare' => array(
+							'before' => array( 'src' => 'progym-before.jpg', 'label' => 'Pôvodný web' ),
+							'after'  => array( 'src' => 'progym-after.jpg', 'label' => 'Nový web' ),
+						),
+					),
+					array(
+						'id'      => 'logo',
+						'title'   => 'Nové logo',
+						'text'    => array( 'Pôvodné logo bol len nápis. Do nového sme pridali symbol: písmeno P, z ktorého vychádza šípka hore. Fialovú so zelenou a heslo Become better sme nechali, ľudia ich z fitka poznajú.' ),
+						'gallery' => array(
+							array( 'src' => 'progym-logo-old.png', 'alt' => 'Pôvodné logo Progym', 'caption' => 'Pôvodné logo' ),
+							array( 'src' => 'progym-logo-new.png', 'alt' => 'Nové logo Progym so symbolom', 'caption' => 'Nové logo' ),
+						),
+					),
+					array(
+						'id'     => 'emailing',
+						'title'  => 'E-mailing a push notifikácie',
+						'text'   => array( 'Od marca 2026 sme poslali 47 newsletterov členom aj bývalým členom. Píšeme o novinkách, podujatiach, výžive a tréningu. Keď sa fitko v auguste sťahovalo, ľudia sa to dozvedeli z e-mailu. Novinky chodia aj ako push notifikácie v aplikácii ProGym Orava.' ),
+						'points' => array(
+							'E-maily chodia z vlastnej domény fitka, aby nekončili v spame.',
+							'Skúšame, čo ľudia otvoria radšej. Napríklad či e-mail od „ProGym“, alebo od „Adam z ProGym“.',
+							'Pred spustením boxu a Muay Thai sme záujem zisťovali dotazníkom. Kto ho vyplnil, dostal pozvánku na ukážkovú hodinu.',
+							'Kto prestal chodiť, dostal e-mail so zľavou 25 % na návrat.',
+							'Pripomienku workshopu Feldenkraisovej metódy otvorilo 43 % ľudí.',
+						),
+						'gallery' => array(
+							array( 'src' => 'progym-email.jpg', 'alt' => 'Banner Chceš Muay Thai a K-1 v ProGyme?', 'wide' => true ),
+						),
+						'after'  => 'Otvorenosť je len približné číslo, niektoré e-mailové aplikácie ju nadsadzujú. Preto sledujeme aj odhlásenia. Po jednom e-maile sa odhlási 0,3 % ľudí, takže newsletter ich neotravuje.',
+					),
+				),
+				'quote' => array(
+					'text'   => 'Fantastická spolupráca – promptná komunikácia, rýchle a kvalitné riešenie a hlavne s prínosom objektívnych výsledkov. Odporúčam.',
+					'author' => 'Patrik B.',
+					'role'   => 'Progym',
+				),
+				'cta'   => 'Chcete byť so zákazníkmi v kontakte, aj keď práve nie sú u vás?',
+			),
+			'v-mall' => array(
+				'name'  => 'V-mall',
+				'site'  => array( 'url' => 'https://www.v-mall.sk/', 'label' => 'v-mall.sk' ),
+				'tags'  => array( 'Redizajn e-shopu' ),
+				'card'  => array( 'badge' => 'Stránka produktu', 'line' => 'O 37 % viac ľudí pridá tovar do košíka', 'image' => 'vmall-card.jpg' ),
+				'title' => 'O 37 % viac ľudí pridá tovar do košíka',
+				'intro' => 'V-mall je predajňa náradia v Stupave a autorizovaný distribútor náradia Milwaukee. Cez e-shop predáva aj ručné náradie, dielenské vybavenie a chémiu. Prerobili sme mu stránku produktu, teda miesto, kde sa človek rozhoduje, či nakúpi.',
+				'cover' => array( 'src' => 'vmall-cover.jpg', 'alt' => 'Nová stránka produktu na e-shope V-mall' ),
+				'stats' => array(
+					array( '+37 %', 'viac návštevníkov pridá tovar do košíka', 'cart' ),
+					array( '+32 %', 'vyšší konverzný pomer celého e-shopu', 'growth' ),
+					array( '3×', 'viac objednávok pri 2,4× vyššej návštevnosti', 'growth' ),
+					array( '30 %', 'ľudí dokončí nákup z košíka, rovnako ako predtým', 'check' ),
+				),
+				'start' => array(
+					'title' => 'Ako to vyzeralo na začiatku',
+					'text'  => array(
+						'E-shop beží na Shoptete a stránka produktu vyzerala tak, ako ju dodala šablóna. Tlačidlo Pridať do košíka bolo malé. O doprave sa človek dozvedel až pod fotkami, zo štyroch ikoniek. Pod názvom produktu svietilo „Neohodnotené“, hoci predajňa má na Googli 5 hviezdičiek.',
+						'Pri mnohých produktoch bola v popise len veta „Popis produktu nie je dostupný“. Kto kupuje náradie, chce pred kúpou vedieť, čo dostane a kedy mu to príde.',
+					),
+				),
+				'chapters' => array(
+					array(
+						'id'      => 'redizajn',
+						'title'   => 'Nová stránka produktu',
+						'text'    => array( 'Všetko, čo človek potrebuje pred kúpou, sme dali k tlačidlu. Cenu, sklad, doručenie aj dopravu vidí naraz a nemusí nikam rolovať.' ),
+						'points'  => array(
+							'Cena, sklad, doručenie a tlačidlo Pridať do košíka sú v jednom rámčeku.',
+							'Pri zľave stránka napíše, koľko eur človek ušetrí. Keď zostávajú posledné kusy, napíše aj to.',
+							'Lišta pod tlačidlom ukazuje, koľko chýba do dopravy zdarma.',
+							'Hneď pod ňou je osobný odber v Stupave zadarmo, cena kuriéra a 14 dní na vrátenie.',
+							'Namiesto „Neohodnotené“ sú pod produktom recenzie predajne z Googlu.',
+						),
+						'after'   => 'Keď produkt nemá popis, namiesto prázdnej vety sa ukážu jeho hlavné vlastnosti.',
+						'compare' => array(
+							'layout' => 'pair',
+							'before' => array( 'src' => 'vmall-before.jpg', 'label' => 'Pôvodná stránka produktu' ),
+							'after'  => array( 'src' => 'vmall-after.jpg', 'label' => 'Nová stránka produktu' ),
+						),
+						'gallery' => array(
+							array( 'src' => 'vmall-mobile-before.jpg', 'alt' => 'Pôvodná stránka produktu V-mall na mobile', 'caption' => 'Pôvodná stránka na mobile' ),
+							array( 'src' => 'vmall-mobile-after.jpg', 'alt' => 'Nová stránka produktu V-mall na mobile', 'caption' => 'Nová stránka na mobile' ),
+						),
+					),
+					array(
+						'id'    => 'vysledky',
+						'title' => 'Čo ukázali čísla',
+						'text'  => array(
+							'V Google Analytics sme porovnali dve rovnako dlhé obdobia. Od 10. 5. do 31. 8. 2026 mal e-shop starú stránku produktu, od 1. 9. do 21. 12. 2026 novú.',
+							'Do košíka teraz pridá tovar 6,7 % návštevníkov, predtým to bolo 4,9 %. Z košíka potom nákup dokončí asi 30 % z nich, rovnako ako predtým. Nová stránka teda neláka do košíka zvedavcov, ktorí nakoniec odídu. Konverzný pomer celého e-shopu stúpol z 1,55 % na 2,04 %.',
+							'Pomohli aj iné veci. V druhom období bol Black Friday a predvianočné nakupovanie. Reklama sa navyše presunula z Google Ads na Facebook a Instagram a na web prišlo 2,4-krát viac ľudí. Ľudia z Facebooku pritom zvyčajne nakupujú menej ako tí, ktorí náradie práve hľadajú v Googli. Konverzný pomer napriek tomu stúpol.',
+						),
+					),
+				),
+				'quote' => array(),
+				'cta'   => 'Prezerajú si ľudia vaše produkty, ale nekupujú?',
+			),
+			'loft-sport' => array(
+				'name'  => 'LOFT Sport',
+				'site'  => array(),
+				'tags'  => array( 'Logo', 'Vizuálna identita', 'Reklamy' ),
+				'card'  => array( 'badge' => 'Logo a reklamy', 'line' => 'Logo, ktoré už nosia na tričkách', 'image' => 'loft-card.jpg' ),
+				'title' => 'Logo, ktoré už nosia na tričkách',
+				'intro' => 'LOFT Sport je fitness a športové centrum s detským kútikom. Navrhli sme mu logo a vizuálnu identitu a potom aj reklamy na sociálne siete.',
+				'cover' => array( 'src' => 'loft-cover.jpg', 'alt' => 'Logo LOFT Sport v priestore posilňovne' ),
+				'stats' => array(),
+				'start' => array(
+					'title' => 'Zadanie',
+					'text'  => array( 'Centrum potrebovalo značku, ktorá bude dobre vyzerať na tričku, na Instagrame aj na stene posilňovne. A ktorá obstojí, aj keď z nej zostane len malý štvorček na profilovej fotke.' ),
+				),
+				'chapters' => array(
+					array(
+						'id'      => 'logo',
+						'title'   => 'Logo a symbol',
+						'text'    => array( 'Základom je hrubé šikmé písmo, ktoré vyzerá, akoby bežalo. V písmene O je šípka smerom hore a dopredu. Tam chce ísť každý, kto chodí cvičiť.' ),
+						'points'  => array(
+							'Samostatný symbol so šípkou na malé plochy: profilovú fotku, nálepku, výšivku.',
+							'Štyri farby, čierna, tmavomodrá, mätová a ružová, a k nim farebný prechod na pozadia.',
+							'Verzia s nápisom LOFT Sport a obrysová verzia na jednofarebnú tlač.',
+							'Logo sme ukázali na tričku, nálepke aj v priestore centra, aby si ho klient vedel predstaviť skôr, než ho dal vyrobiť.',
+						),
+						'after'   => 'Klient dostal všetky verzie v SVG aj PNG. Logo dnes nosí na firemnom oblečení.',
+						'gallery' => array(
+							array( 'src' => 'loft-logo.jpg', 'alt' => 'Logo LOFT na tmavom pozadí', 'wide' => true ),
+							array( 'src' => 'loft-tshirt.jpg', 'alt' => 'Logo LOFT na čiernom tričku' ),
+							array( 'src' => 'loft-sticker.jpg', 'alt' => 'Nálepka so symbolom LOFT' ),
+							array( 'src' => 'loft-colors.jpg', 'alt' => 'Symbol LOFT v štyroch farbách', 'wide' => true ),
+						),
+					),
+					array(
+						'id'      => 'reklamy',
+						'title'   => 'Reklamy',
+						'text'    => array( 'Kto má malé deti, často necvičí, lebo ich nemá kde nechať. V LOFTe je detský kútik hneď vedľa, a na tom sme postavili reklamy: vy cvičíte, vaše dieťa sa hrá.' ),
+						'points'  => array(
+							'Samostatná séria pozýva na detské oslavy, ktoré sa v LOFTe dajú usporiadať.',
+							'Každá grafika je v troch formátoch: banner, štvorec a stories.',
+						),
+						'gallery' => array(
+							array( 'src' => 'loft-ad-1.jpg', 'alt' => 'Reklama Tréning, kde sa budete cítiť skvelo' ),
+							array( 'src' => 'loft-ad-2.jpg', 'alt' => 'Reklama Vy cvičíte, vaše dieťa sa hrá' ),
+						),
+					),
+				),
+				'quote' => array(
+					'text'   => 'Cením osobný prístup, záujem a veľmi ústretovú komunikáciu, logo mi dodali vo viacerých verziách a už teraz sa nachádza na firemnom oblečení. Som veľmi spokojný s výsledkom, ďakujem.',
+					'author' => 'Roman Buckulčík',
+					'role'   => 'LOFT Sport',
+				),
+				'cta'   => 'Potrebujete logo, ktoré obstojí na tričku aj na Instagrame?',
+			),
 		);
-		// Projects still waiting for approval are added here only in local previews.
 		return apply_filters( 'jednotka_case_studies', $projects );
 	}
 
