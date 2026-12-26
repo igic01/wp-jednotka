@@ -54,8 +54,8 @@ namespace {
 	check( 12 === substr_count( $html, 'class="jn-case__month"' ) && str_contains( $html, '3,1×' ), 'The orders chart shows every month' );
 	check( ! preg_match( '/\d (objedn|nákup)/u', $html ), 'Order counts stay private' );
 
-	$cards = Case_Studies::results_cards( array( array( '_id' => 'a', 'name' => 'Štýlová a krásna' ), array( '_id' => 'b', 'name' => 'Cammino OZ', 'column' => 'left' ), array( '_id' => 'c', 'name' => 'Štýlová a krásna' ) ) );
-	check( array( 'Štýlová a krásna', 'Progym', 'V-mall', 'LOFT Sport', 'Cammino OZ' ) === array_column( $cards, 'name' ), 'Home shows one card per client and keeps other projects' );
+	$cards = Case_Studies::results_cards( array( array( '_id' => 'a', 'name' => 'Štýlová a krásna' ), array( '_id' => 'b', 'name' => 'Iný klient', 'column' => 'left' ), array( '_id' => 'c', 'name' => 'Štýlová a krásna' ), array( '_id' => 'd', 'name' => 'Cammino OZ' ) ) );
+	check( array( 'Štýlová a krásna', 'Progym', 'V-mall', 'LOFT Sport', 'Iný klient' ) === array_column( $cards, 'name' ), 'Home shows one card per client, keeps other projects and drops removed ones' );
 	$published = false;
 	check( '#' === Case_Studies::results_cards( array() )[0]['link']['url'], 'Cards stay unlinked until the page exists' );
 	echo "Case study checks passed.\n";

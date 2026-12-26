@@ -113,6 +113,7 @@ class Projects_Widget extends Widget_Base {
 	protected function render() {
 		$s = $this->get_settings_for_display();
 		$projects = empty( $s['gallery'] ) ? $s['projects'] : $this->gallery_projects( $s['gallery'] );
+		$projects = array_filter( $projects, fn( $item ) => ! \Jednotka\Elementor\Case_Studies::removed( $item['name'] ?? '' ) );
 		$columns = array_fill( 1, 6, array() );
 		foreach ( $projects as $item ) { $columns[ max( 1, min( 6, (int) $item['column'] ) ) ][] = $item; }
 		$speed = max( 15, min( 180, (float) $s['speed'] ) );

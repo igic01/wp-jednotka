@@ -308,6 +308,13 @@ final class Case_Studies {
 		return apply_filters( 'jednotka_case_studies', $projects );
 	}
 
+	/** Projects saved in Elementor that are no longer shown anywhere. */
+	const REMOVED = array( 'cammino oz' );
+
+	public static function removed( $name ) {
+		return in_array( self::normalize( $name ), self::REMOVED, true );
+	}
+
 	public static function get( $slug ) {
 		$all = self::all();
 		return $all[ $slug ] ?? null;
@@ -354,7 +361,7 @@ final class Case_Studies {
 		foreach ( (array) $projects as $project ) {
 			$slug = self::match( $project['name'] ?? '' );
 			$key = '' !== $slug ? $slug : self::normalize( $project['name'] ?? '' );
-			if ( '' === $key || isset( $seen[ $key ] ) ) {
+			if ( '' === $key || isset( $seen[ $key ] ) || self::removed( $key ) ) {
 				continue;
 			}
 			$seen[ $key ] = true;

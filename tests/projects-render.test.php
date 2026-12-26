@@ -39,12 +39,14 @@ namespace {
  function get_the_title($id){return 'Project '.$id;}
  function wp_get_attachment_caption($id){return 'Caption '.$id;}
  function get_post_meta($id,$key,$single){return 'Alt <'.$id.'>';}
+ require dirname(__DIR__).'/includes/class-case-studies.php';
  require dirname(__DIR__).'/widgets/class-projects-widget.php';
  function check($value,$message){if(!$value)throw new \RuntimeException($message);}
  $widget=new \Jednotka\Elementor\Widgets\Projects_Widget;
  check($widget->get_controls()['gallery']['type']==='gallery','Elementor gallery picker');
  $legacy=$widget->output();
  check(str_contains($legacy,'Progym')&&str_contains($legacy,'gallery-1.jpg'),'original projects remain without gallery selection');
+ check(!str_contains($legacy,'Cammino'),'removed projects stay hidden');
  $widget=new \Jednotka\Elementor\Widgets\Projects_Widget;
  $widget->overrides=['gallery'=>[['id'=>42],['url'=>'https://example.com/custom.jpg'],['id'=>43],[],['id'=>44],['id'=>45],['id'=>46],['id'=>47]]];
  $html=$widget->output();
