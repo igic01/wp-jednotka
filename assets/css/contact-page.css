@@ -9,3 +9,5 @@ section.jdn-contact .jdn-select__list li,
 section.jdn-contact .jdn-file__text { font-size: var(--jn-text-body); font-weight: 400; }
 section.jdn-contact .jdn-consent label { font-size: var(--jn-text-small); }
 section.jdn-contact .jdn-form .jdn-button { font-size: var(--jn-text-body); }
+/* The pasted block's violet glow behind the form was cut off by the section edge, leaving a hard-edged band above the footer. */
+section.jdn-contact::before { display: none; }
