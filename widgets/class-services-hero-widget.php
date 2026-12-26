@@ -23,6 +23,10 @@ class Services_Hero_Widget extends Header_Widget {
 		$this->start_controls_section( 'intro', array( 'label' => 'Heading' ) );
 		$this->add_control( 'heading', array( 'label' => 'Heading', 'type' => Controls_Manager::TEXTAREA, 'default' => "Naše služby sú\nna mieru" ) );
 		$this->add_control( 'heading_tag', array( 'label' => 'Heading tag', 'type' => Controls_Manager::SELECT, 'default' => 'h1', 'options' => array( 'h1' => 'H1', 'h2' => 'H2', 'h3' => 'H3' ) ) );
+		$this->add_control( 'description', array( 'label' => 'Description', 'type' => Controls_Manager::TEXTAREA, 'default' => 'Web, e-shop, e-maily, reklamy aj grafika. Vyberte si, čo vašej firme chýba. My sa postaráme, aby to predávalo.' ) );
+		$this->add_control( 'show_button', array( 'label' => 'Show button', 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
+		$this->add_control( 'button_text', array( 'label' => 'Button text', 'type' => Controls_Manager::TEXT, 'default' => 'Čo robíme' ) );
+		$this->add_control( 'button_link', array( 'label' => 'Button link', 'type' => Controls_Manager::URL, 'default' => array( 'url' => '#sluzby' ), 'description' => 'The services list uses the anchor #sluzby.' ) );
 		$this->end_controls_section();
 		$this->start_controls_section( 'badges_section', array( 'label' => 'Floating badges' ) );
 		$this->add_control( 'show_badges', array( 'label' => 'Show badges', 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
@@ -97,6 +101,15 @@ class Services_Hero_Widget extends Header_Widget {
 					<div class="hero-badge hero-badge--<?php echo esc_attr( $position ); ?> elementor-repeater-item-<?php echo esc_attr( $badge['_id'] ); ?>"><?php if ( ! empty( $badge['icon']['url'] ) ) : ?><img class="hero-badge-icon" src="<?php echo esc_url( $badge['icon']['url'] ); ?>" alt="" decoding="async" /><?php endif; ?><span <?php $this->inline_text( $this->get_repeater_setting_key( 'label', 'badges', $badge_index ) ); ?>><?php echo esc_html( $badge['label'] ); ?></span></div>
 				<?php endforeach; ?></div><?php endif; ?>
 				<<?php echo $tag; ?> <?php $this->inline_text( 'heading', 'services-title' ); ?> id="services-title-<?php echo esc_attr( $this->get_id() ); ?>"><?php echo nl2br( esc_html( $s['heading'] ) ); ?></<?php echo $tag; ?>>
+				<?php $description = \Jednotka\Elementor\Plugin::fix_copy( (string) $s['description'] );
+				if ( '' !== trim( $description ) || 'yes' === $s['show_button'] ) : ?><div class="services-hero__copy">
+					<?php if ( '' !== trim( $description ) ) : ?><p <?php $this->inline_text( 'description' ); ?>><?php echo esc_html( $description ); ?></p><?php endif; ?>
+					<?php if ( 'yes' === $s['show_button'] && '' !== trim( (string) $s['button_text'] ) ) :
+						$this->add_link_attributes( 'button_link', $s['button_link'] );
+						$this->add_render_attribute( 'button_link', 'class', 'services-hero__button' ); ?>
+					<a <?php $this->print_render_attribute_string( 'button_link' ); ?>><span class="button-label"><span class="button-label-track"><span <?php $this->inline_text( 'button_text', 'button-label-line' ); ?>><?php echo esc_html( $s['button_text'] ); ?></span><span class="button-label-line" aria-hidden="true"><?php echo esc_html( $s['button_text'] ); ?></span></span></span><span class="button-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span></a>
+					<?php endif; ?>
+				</div><?php endif; ?>
 				</div>
 				<?php if ( $s['cards'] ) : ?><div class="services-cases" role="region" tabindex="0" aria-label="<?php echo esc_attr( $s['track_label'] ); ?>">
 				<?php foreach ( $s['cards'] as $index => $card ) :

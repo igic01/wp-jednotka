@@ -5,6 +5,9 @@
  * the process, the home page's projects section, the FAQ and the home page's closing call
  * to action with the footer. The page stays a normal Elementor page afterwards.
  * The previous page data is kept in the jednotka_services_layout_backup option.
+ * A second one-time step swaps the statement under the services list for the home page's
+ * statement with service badges, with its own text; the data before it is kept in
+ * jednotka_services_focus_backup.
  */
 
 namespace Jednotka\Elementor;
@@ -15,9 +18,92 @@ final class Services_Layout {
 	const SLUG = 'sluzby';
 	const OPTION = 'jednotka_services_layout';
 	const BACKUP = 'jednotka_services_layout_backup';
+	const FOCUS_OPTION = 'jednotka_services_focus';
+	const FOCUS_BACKUP = 'jednotka_services_focus_backup';
+	const FOCUS_TEXT = "Neviete, ktorú službu potrebujete?\nPo prvom rozhovore vám povieme, kde začať.";
+	const FOCUS_LABEL = 'Kde začať';
 
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'apply' ), 40 );
+		add_action( 'init', array( __CLASS__, 'apply_focus' ), 41 );
+	}
+
+	/** Runs once, after apply(): the statement becomes the home page's one with badges. */
+	public static function apply_focus() {
+		if ( get_option( self::FOCUS_OPTION ) || 'done' !== get_option( self::OPTION ) || ! did_action( 'elementor/loaded' ) || ! add_option( self::FOCUS_OPTION, 'started', '', false ) ) {
+			return;
+		}
+		$page = get_page_by_path( self::SLUG );
+		$home_id = (int) get_option( 'page_on_front' );
+		if ( ! $page || ! $home_id ) {
+			update_option( self::FOCUS_OPTION, 'skipped: page not found', false );
+			return;
+		}
+		$raw = (string) get_post_meta( $page->ID, '_elementor_data', true );
+		$data = json_decode( $raw );
+		$home = json_decode( (string) get_post_meta( $home_id, '_elementor_data', true ) );
+		$layout = ( is_array( $data ) && is_array( $home ) ) ? self::focus( $data, $home, self::FOCUS_TEXT, self::FOCUS_LABEL ) : null;
+		if ( null === $layout ) {
+			update_option( self::FOCUS_OPTION, 'skipped: unexpected page structure', false );
+			return;
+		}
+		self::save( $page->ID, $raw, $layout, self::FOCUS_BACKUP );
+		update_option( self::FOCUS_OPTION, 'done', false );
+	}
+
+	/**
+	 * The page with its Our Story statement replaced by a copy of the home page's Focus widget,
+	 * carrying the given text; null when either is missing. The section around it stays.
+	 */
+	public static function focus( array $page, array $home, $text, $label ) {
+		$index = self::top_index( $home, 'jednotka-focus' );
+		if ( null === $index || null === self::top_index( $page, 'jednotka-our-story' ) ) {
+			return null;
+		}
+		$focus = self::copy( self::widgets( $home[ $index ], 'jednotka-focus' )[0] );
+		self::new_ids( $focus );
+		if ( ! isset( $focus->settings ) || ! is_object( $focus->settings ) ) {
+			$focus->settings = new \stdClass();
+		}
+		$focus->settings->text = $text;
+		$focus->settings->section_label = $label;
+		$layout = self::copy( $page );
+		foreach ( $layout as $element ) {
+			if ( self::replace_widget( $element, 'jednotka-our-story', $focus ) ) {
+				return $layout;
+			}
+		}
+		return null;
+	}
+
+	/** Puts $widget in place of the first widget of this type inside $element. */
+	private static function replace_widget( $element, $type, $widget ) {
+		if ( ! is_object( $element ) || ! isset( $element->elements ) || ! is_array( $element->elements ) ) {
+			return false;
+		}
+		foreach ( $element->elements as $i => $child ) {
+			if ( is_object( $child ) && 'widget' === ( $child->elType ?? '' ) && $type === ( $child->widgetType ?? '' ) ) {
+				$element->elements[ $i ] = $widget;
+				return true;
+			}
+			if ( self::replace_widget( $child, $type, $widget ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** Saves new page data, keeping the old in $backup and clearing Elementor's caches. */
+	private static function save( $page_id, $raw, $layout, $backup ) {
+		add_option( $backup, $raw, '', false );
+		update_post_meta( $page_id, '_elementor_data', wp_slash( wp_json_encode( $layout ) ) );
+		foreach ( array( '_elementor_css', '_elementor_element_cache', '_elementor_page_assets' ) as $key ) {
+			delete_post_meta( $page_id, $key );
+		}
+		clean_post_cache( $page_id );
+		if ( isset( \Elementor\Plugin::$instance->files_manager ) ) {
+			\Elementor\Plugin::$instance->files_manager->clear_cache();
+		}
 	}
 
 	/** Runs once. add_option() is atomic, so two visitors at the same time cannot both run it. */
@@ -40,15 +126,7 @@ final class Services_Layout {
 			update_option( self::OPTION, 'skipped: unexpected page structure', false );
 			return;
 		}
-		add_option( self::BACKUP, $raw, '', false );
-		update_post_meta( $page->ID, '_elementor_data', wp_slash( wp_json_encode( $layout ) ) );
-		foreach ( array( '_elementor_css', '_elementor_element_cache', '_elementor_page_assets' ) as $key ) {
-			delete_post_meta( $page->ID, $key );
-		}
-		clean_post_cache( $page->ID );
-		if ( isset( \Elementor\Plugin::$instance->files_manager ) ) {
-			\Elementor\Plugin::$instance->files_manager->clear_cache();
-		}
+		self::save( $page->ID, $raw, $layout, self::BACKUP );
 		update_option( self::OPTION, 'done', false );
 	}
 

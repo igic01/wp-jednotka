@@ -50,4 +50,17 @@ check( null === Services_Layout::layout( decode( array( section( 'x', widget( 'y
 // Without the home sections the gallery and the plain footer stay.
 $layout = Services_Layout::layout( $page, array() );
 check( types( $layout ) === array( 'services-hero', 'services+projects', 'our-story', 'work', 'faq', 'footer' ), 'fallback order is ' . implode( ', ', types( $layout ) ) );
+
+// The statement step: the Our Story widget gives way to a copy of the home Focus widget.
+$home[1]->elements[0]->settings = (object) array( 'text' => 'Home text', 'animate' => 'yes' );
+$arranged = Services_Layout::layout( $page, $home );
+$swapped = Services_Layout::focus( $arranged, $home, "Prvý riadok\nDruhý", 'Kde začať' );
+check( types( $swapped ) === array( 'services-hero', 'services', 'focus', 'work', 'results', 'faq', 'clients-footer' ), 'statement order is ' . implode( ', ', types( $swapped ) ) );
+check( '5648270' === $swapped[2]->id, 'the statement keeps its section' );
+check( '6ce7716' !== $swapped[2]->elements[0]->id, 'the copied widget gets a new id' );
+check( "Prvý riadok\nDruhý" === $swapped[2]->elements[0]->settings->text && 'Kde začať' === $swapped[2]->elements[0]->settings->section_label, 'the new text is set' );
+check( 'yes' === $swapped[2]->elements[0]->settings->animate, 'the other home settings stay' );
+check( 'Home text' === $home[1]->elements[0]->settings->text && 'jednotka-our-story' === $arranged[2]->elements[0]->widgetType, 'the inputs are not changed' );
+check( null === Services_Layout::focus( $swapped, $home, 'x', 'y' ), 'a page without the statement is left alone' );
+check( null === Services_Layout::focus( $arranged, array(), 'x', 'y' ), 'nothing changes without the home widget' );
 echo "Services layout checks passed.\n";
