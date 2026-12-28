@@ -100,7 +100,7 @@ class Team_Widget extends Widget_Base {
 			$members[ $index ]['name'] = strtr( trim( $member['name'] ?? '' ), array( 'Erik Beňuš' => 'Erik', 'Adriána Igić' => 'Adriána' ) );
 		}
 		$names = implode( ' ', array_column( $members, 'name' ) );
-		foreach ( array( 'nikoletta' => array( 'Nikoletta', 'Project Manager' ), 'marianna' => array( 'Marianna', 'Sales Manager' ) ) as $file => $member ) {
+		foreach ( array( 'nikoletta' => array( 'Nikoletta', 'Project Manager' ), 'marianna' => array( 'Marianna', 'Sales Manager' ), 'tomas' => array( 'Tomáš', 'PPC Specialist' ) ) as $file => $member ) {
 			if ( false !== stripos( $names, $member[0] ) ) {
 				continue;
 			}
@@ -112,7 +112,9 @@ class Team_Widget extends Widget_Base {
 	/** Small team: heading and text on top, all cards side by side, nothing scrolls. */
 	private function render_grid( $s ) {
 		$title_id = 'team-title-' . $this->get_id();
-		$columns  = max( 1, min( 4, count( $s['members'] ) ) );
+		// Five fit in one row; six and more read better in rows of three or four.
+		$count    = count( $s['members'] );
+		$columns  = 6 === $count ? 3 : max( 1, min( 5 === $count ? 5 : 4, $count ) );
 		$heading  = 'yes' === ( $s['show_heading'] ?? '' );
 		?>
 		<section class="team jn-team jn-team--grid<?php echo $heading ? '' : ' jn-team--under-hero'; ?>" <?php echo $heading ? 'aria-labelledby="' . esc_attr( $title_id ) . '"' : 'aria-label="Náš tím"'; ?> data-auto="no">
