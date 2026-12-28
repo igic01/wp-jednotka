@@ -16,6 +16,8 @@
   align-items: center;
   height: 100vh;
   overflow: hidden;
+  /* Light behind the glass cards; without it there is nothing for them to blur */
+  background: radial-gradient(ellipse 46% 58% at 70% 50%, var(--card-color) 0%, rgb(95 45 245 / 55%) 38%, transparent 100%);
 }
 
 .jn-values .values__layout {
@@ -45,47 +47,61 @@
   line-height: var(--jn-text-lead-lh);
 }
 
-/* Cards are stacked in one cell; scripts slide each one up over the last */
+/* Cards share one grid cell, so all are as tall as the longest text; scripts slide each one up over the last */
 .jn-values .values__stage {
   position: relative;
-  height: min(62vh, 560px);
+  display: grid;
   perspective: 1400px;
 }
 
 /* The card only handles the scroll stacking; the face inside tilts toward the cursor */
 .jn-values .values__card {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  grid-area: 1 / 1;
   /* Every card has its own position and rotation (set from script) from the moment it enters */
   transform:
-    translate3d(calc(var(--pose-x, 0) * 1%), calc(var(--pose-y, 0) * 1%), 0)
-    translate3d(calc(var(--dir, 0) * var(--fall, 0) * 22%), calc(var(--fall, 0) * 135%), 0)
-    translate3d(0, calc(var(--enter, 0) * 105%), 0)
+    translate3d(calc(var(--pose-x, 0) * 0.5%), calc(var(--pose-y, 0) * 1%), 0)
+    translate3d(calc(var(--dir, 0) * var(--fall, 0) * 22%), calc(var(--fall, 0) * (50vh + 85%)), 0)
+    translate3d(0, calc(var(--enter, 0) * (50vh + 85%)), 0)
     rotate(calc(var(--pose-rot, 0) * 1deg + var(--dir, 0) * var(--fall, 0) * 22deg));
-  filter: brightness(calc(1 - var(--settle, 0) * 0.16 - var(--behind, 0) * 0.07));
-  will-change: transform, filter;
+  /* No filter or opacity here: either would stop the glass from blurring what is behind it */
+  will-change: transform;
 }
 
 .jn-values .values__face {
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: flex;
-  align-items: flex-end;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(20px, 2.4vw, 36px);
+  height: 100%;
   overflow: hidden;
   padding: clamp(24px, 3vw, 48px);
-  border: 1px solid rgb(255 255 255 / 22%);
   border-radius: var(--card-radius);
-  background: var(--card-color);
-  box-shadow:
-    calc(var(--ry, 0) * -2.2px) calc(var(--rx, 0) * 2.2px + 12px) calc(30px + var(--lift, 0) * 30px)
-      rgb(95 45 245 / calc(var(--lift, 0) * 45%)),
-    0 2px 0 rgb(255 255 255 / 4%) inset;
+  /* Covered cards lose most of their white, or five layers of glass add up to grey */
+  background: rgb(255 255 255 / calc(10% - var(--settle, 0) * 8%));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   transform:
     perspective(1100px)
     rotateX(calc(var(--rx, 0) * 1deg))
     rotateY(calc(var(--ry, 0) * 1deg))
     scale(calc(1 + var(--lift, 0) * 0.025));
   will-change: transform;
+}
+
+/* The same light edge as the hero badges */
+.jn-values .values__face::before {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgb(255 255 255 / 72%) 0%, rgb(255 255 255 / 18%) 34%, rgb(255 255 255 / 8%) 54%, rgb(255 255 255 / 42%) 100%);
+  content: "";
+  pointer-events: none;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 }
 
 /* The colour glow: drifts with scroll, and chases the cursor while hovered */
@@ -98,14 +114,13 @@
   border-radius: 50%;
   background: radial-gradient(circle, var(--glow-color, rgb(200 180 255 / 60%)) 0%, transparent 68%);
   filter: blur(30px);
+  opacity: calc(var(--lift, 0) * 0.5);
   transform: translate3d(calc(-50% + var(--drift, 0) * -12%), calc(-50% + var(--drift, 0) * 8%), 0)
     scale(calc(1 + var(--lift, 0) * 0.15));
 }
 
 .jn-values .values__number {
-  position: absolute;
-  top: clamp(16px, 2vw, 32px);
-  left: clamp(24px, 3vw, 48px);
+  position: relative;
   font-family: "Urbanist", Arial, sans-serif;
   font-size: var(--jn-heading-lg);
   letter-spacing: var(--jn-heading-tracking);
@@ -132,12 +147,17 @@
 
 .jn-values .values__card-text {
   margin: 14px 0 0;
-  color: var(--jn-text-large-color);
-  font-size: var(--jn-text-large);
-  line-height: var(--jn-text-large-lh);
+  color: rgb(255 255 255 / 86%);
+  font-size: var(--jn-text-lead);
+  line-height: var(--jn-text-lead-lh);
 }
 
+/* A covered card empties out, so its words never show through the glass above it */
+.jn-values :is(.values__number, .values__card-body) { opacity: calc(2 - var(--settle, 0) * 2.4); }
+
 @media (max-width: 900px) {
+  .jn-values .values__sticky { background-image: radial-gradient(ellipse 95% 46% at 50% 58%, var(--card-color) 0%, rgb(95 45 245 / 55%) 38%, transparent 100%); }
+
   .jn-values .values__layout {
     grid-template-columns: 1fr;
     gap: 28px;
@@ -146,19 +166,15 @@
   .jn-values .values__lead {
     display: none;
   }
-
-  .jn-values .values__stage {
-    height: min(52vh, 460px);
-  }
 }
 
 .jn-values .values__title, .jn-values .values__card-title, .jn-values .values__card-text { overflow-wrap: anywhere; }
 .jn-values[data-static="yes"] { height: auto; }
 .jn-values[data-static="yes"] .values__sticky { position: relative; height: auto; overflow: visible; padding-block: 80px; }
 .jn-values[data-static="yes"] .values__layout { align-items: start; }
-.jn-values[data-static="yes"] .values__stage { display: grid; gap: 24px; height: auto; perspective: none; }
-.jn-values[data-static="yes"] .values__card { position: relative; transform: none; filter: none; will-change: auto; }
-.jn-values[data-static="yes"] .values__face { position: relative; min-height: 360px; transform: none; }
+.jn-values[data-static="yes"] .values__stage { display: grid; gap: 24px; perspective: none; }
+.jn-values[data-static="yes"] .values__card { grid-area: auto; transform: none; will-change: auto; }
+.jn-values[data-static="yes"] .values__face { transform: none; }
 .jn-values[data-static="yes"] .values__lead { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .jn-values .values__face { transform: none; }

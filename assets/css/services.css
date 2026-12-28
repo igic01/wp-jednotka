@@ -153,12 +153,12 @@
 }
 
 .jn-services.sv-section .sv-row-copy {
-  color: var(--jn-text-large-color);
+  color: var(--jn-text-lead-color);
   font-family: var(--font-secondary);
-  font-size: var(--jn-text-large);
+  font-size: var(--jn-text-lead);
   font-weight: 400;
   letter-spacing: 0;
-  line-height: var(--jn-text-large-lh);
+  line-height: var(--jn-text-lead-lh);
 }
 
 .jn-services.sv-section .sv-arrow {
@@ -292,16 +292,16 @@
 .jn-services.sv-section .sv-bullets li {
   position: relative;
   padding-left: 32px;
-  color: var(--jn-text-large-color);
+  color: var(--jn-text-lead-color);
   font-family: var(--font-secondary);
-  font-size: var(--jn-text-large);
+  font-size: var(--jn-text-lead);
   font-weight: 400;
-  line-height: 1.3;
+  line-height: var(--jn-text-lead-lh);
 }
 
 .jn-services.sv-section .sv-bullets li::before {
   position: absolute;
-  top: 0.5em;
+  top: calc(0.775em - 4px);
   left: 2px;
   width: 8px;
   height: 8px;
@@ -469,7 +469,6 @@
   .jn-services.sv-section .sv-row-copy {
     grid-column: 1 / -1;
     max-width: 620px;
-    font-size: 23px;
   }
 
   .jn-services.sv-section .sv-arrow {
@@ -523,8 +522,7 @@
     font-size: var(--jn-heading-xl);
   }
 
-  .jn-services.sv-section .sv-header p,
-  .jn-services.sv-section .sv-row-copy {
+  .jn-services.sv-section .sv-header p {
     font-size: 19px;
   }
 
