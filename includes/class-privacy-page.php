@@ -7,9 +7,12 @@ defined( 'ABSPATH' ) || exit;
 final class Privacy_Page {
 	const SLUG = 'ochrana-osobnych-udajov';
 	const OPTION = 'jednotka_privacy_page_created';
+	const FORM_OPTION = 'jednotka_privacy_two_step_form';
+	const FORM_BACKUP = 'jednotka_privacy_two_step_form_backup';
 
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'create' ), 30 );
+		add_action( 'init', array( __CLASS__, 'describe_form' ), 40 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'style' ), 20 );
 	}
 
@@ -50,6 +53,52 @@ final class Privacy_Page {
 		update_post_meta( $id, '_elementor_version', ELEMENTOR_VERSION );
 		update_post_meta( $id, '_wp_page_template', 'elementor_canvas' );
 		update_post_meta( $id, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+	}
+
+	/** Runs once: adds the two-step contact form to the saved page. The text before it is kept in FORM_BACKUP. */
+	public static function describe_form() {
+		if ( get_option( self::FORM_OPTION ) || ! did_action( 'elementor/loaded' ) || ! add_option( self::FORM_OPTION, 'started', '', false ) ) {
+			return;
+		}
+		$page = get_page_by_path( self::SLUG );
+		$raw = $page ? (string) get_post_meta( $page->ID, '_elementor_data', true ) : '';
+		$data = json_decode( $raw );
+		if ( ! is_array( $data ) || ! self::update_editors( $data ) ) {
+			update_option( self::FORM_OPTION, 'skipped: text not found', false );
+			return;
+		}
+		add_option( self::FORM_BACKUP, $raw, '', false );
+		update_post_meta( $page->ID, '_elementor_data', wp_slash( wp_json_encode( $data ) ) );
+		delete_post_meta( $page->ID, '_elementor_element_cache' );
+		wp_update_post( array( 'ID' => $page->ID, 'post_content' => wp_slash( self::form_text( $page->post_content ) ) ) );
+		update_option( self::FORM_OPTION, 'done', false );
+	}
+
+	/** Updates every text editor widget; true when any text changed. */
+	public static function update_editors( array $elements ) {
+		$changed = false;
+		foreach ( $elements as $element ) {
+			if ( isset( $element->settings->editor ) && is_string( $element->settings->editor ) ) {
+				$text = self::form_text( $element->settings->editor );
+				$changed = $changed || $text !== $element->settings->editor;
+				$element->settings->editor = $text;
+			}
+			$changed = self::update_editors( (array) ( $element->elements ?? array() ) ) || $changed;
+		}
+		return $changed;
+	}
+
+	public static function form_text( $text ) {
+		return strtr( $text, array(
+			'<li>oblasť, s ktorou potrebujete pomôcť,</li>' => '<li>oblasť, s ktorou potrebujete pomôcť,</li>
+<li>orientačný rozpočet, ak ho uvediete,</li>',
+			'<p>Formulár údaje neukladá do databázy webu. Správa aj príloha nám prídu e-mailom do našej schránky. Na ochranu pred spamom si web na jednu minútu zapamätá' => '<p>Odoslaný dopyt sa do databázy webu neukladá. Správa aj príloha nám prídu e-mailom do našej schránky.</p>
+<p>Formulár má dva kroky. Ak v prvom kroku zaškrtnete súhlas a formulár nedokončíte, web si uloží vaše meno a e-mail. Asi po hodine nám ich pošle e-mailom a zo svojej databázy ich vymaže. Ak e-mail neodíde, skúša to znova najviac týždeň. Potom sa vám môžeme ozvať k rozpracovanému dopytu, na nič iné tieto údaje nepoužijeme. Právnym základom je váš súhlas (čl. 6 ods. 1 písm. a) GDPR). Je nepovinný, formulár odošlete aj bez neho. Odvolať ho môžete kedykoľvek e-mailom na info@jednotka.studio.</p>
+<p>Na ochranu pred spamom si web najviac na hodinu zapamätá',
+			'<li>Životopisy: do skončenia' => '<li>Nedokončené formuláre: najviac 3 mesiace, ak sa s vami medzitým nedohodneme na spolupráci.</li>
+<li>Životopisy: do skončenia',
+			'<p>Platné od 21. 12. 2026.</p>' => '<p>Platné od 28. 12. 2026.</p>',
+		) );
 	}
 
 	/** Header or footer as saved on the Kariéra page, so its menu and links match the site. */

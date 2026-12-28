@@ -37,9 +37,20 @@ final class Contact_Page {
 			'<h1 id="jdn-contact-title">Kontakt</h1><h2 class="jdn-contact__subtitle">$2</h2>',
 			$content
 		) ?? $content;
+		// The two-step form replaces the pasted one together with the script that served it.
+		$content = preg_replace_callback(
+			'~<form class="jdn-form" .*?</form>~s',
+			array( __CLASS__, 'form' ),
+			preg_replace( '~<script>(?:(?!</script>).)*?"\.jdn-form"(?:(?!</script>).)*</script>~s', '', $content ) ?? $content
+		) ?? $content;
 		return strtr( $content, array(
 			'<li>Ozveme sa vám do 24 hodín</li>' => '<li>Pravidelné reporty a jeden kontakt</li>',
-			'Priložiť súbor (pdf, word, excel, jpg, png – max 10 MB)' => 'Priložiť súbor (max 10 MB)',
 		) );
+	}
+
+	private static function form() {
+		ob_start();
+		include JEDNOTKA_ELEMENTOR_PATH . 'includes/contact-form.php';
+		return ob_get_clean();
 	}
 }

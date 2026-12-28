@@ -1,76 +1,119 @@
-/* global jednotkaContact */
-/* Sends the Kontakt page's HTML-block form to the plugin's contact handler. */
+/* The two-step form on the Kontakt page. Step 1 can be saved with consent, so an unfinished enquiry is not lost. */
 (() => {
   'use strict';
   const config = window.jednotkaContact;
-  if (!config) return;
-  const names = { meno: 'name', telefon: 'phone', oblast: 'interest', sprava: 'message', subor: 'attachment' };
+  const form = document.querySelector('.jn-steps');
+  if (!config || !form) return;
+  const MAX_FILE = 10 * 1024 * 1024;
+  const FAILED = 'Správu sa nepodarilo odoslať. Skúste to neskôr alebo nám zavolajte.';
+  const steps = [...form.querySelectorAll('.jn-steps__step')];
+  const progress = form.querySelector('.jn-steps__progress');
+  const status = form.querySelector('.jn-steps__status');
+  const file = form.querySelector('input[type="file"]');
+  const fileText = form.querySelector('.jdn-file__text');
+  const fileHint = fileText.textContent;
+  // Ties the finished enquiry to its saved first step, which the server then deletes.
+  const token = [...window.crypto.getRandomValues(new Uint8Array(16))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  let step = 0;
+  let busy = false;
+  let saved = false;
+  let draft = Promise.resolve();
 
-  const payload = form => {
-    const data = new FormData();
-    for (const [key, value] of new FormData(form)) {
-      if (key === 'suhlas' || (key === 'subor' && !value.size)) continue;
-      data.append(names[key] || key, value);
+  const show = (message, error = false) => {
+    status.textContent = message;
+    status.dataset.error = String(error);
+    status.hidden = !message;
+  };
+  const isValid = field => {
+    if (field.contains(file)) return !(file.files[0]?.size > MAX_FILE);
+    if (field.hasAttribute('data-required')) return Boolean(field.querySelector('input:checked'));
+    const input = field.querySelector('[required]');
+    return !input || (input.checkValidity() && input.value.trim() !== '');
+  };
+  const check = field => {
+    const valid = isValid(field);
+    field.classList.toggle('is-invalid', !valid);
+    field.querySelector('input:not([type="file"])')?.setAttribute('aria-invalid', String(!valid));
+    return valid;
+  };
+  const checkStep = () => {
+    const invalid = [...steps[step].querySelectorAll('.jdn-field')].filter(field => !check(field));
+    invalid[0]?.querySelector('input').focus();
+    return !invalid.length;
+  };
+  const go = index => {
+    step = index;
+    steps.forEach((element, i) => { element.hidden = i !== index; });
+    progress.dataset.step = String(index + 1);
+    progress.firstElementChild.textContent = `Krok ${index + 1} z ${steps.length}`;
+    show('');
+    progress.focus({ preventScroll: true });
+    if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
+  };
+  const send = (action, body) => {
+    body.append('action', action);
+    body.append('nonce', config.nonce);
+    body.append('token', token);
+    return window.fetch(config.url, { method: 'POST', body, credentials: 'same-origin' });
+  };
+  const saveDraft = () => {
+    const consent = form.elements.consent.checked;
+    if (!consent && !saved) return;
+    saved = consent;
+    const body = new FormData();
+    ['name', 'email', 'website'].forEach(name => body.append(name, form.elements[name].value));
+    body.append('consent', consent ? '1' : '');
+    // One after another, so the last answer wins. A failed save never stops the visitor.
+    draft = draft.then(() => send('jednotka_contact_draft', body)).catch(() => {});
+  };
+  const submit = async () => {
+    busy = true;
+    const button = steps[step].querySelector('.jdn-button');
+    button.disabled = true;
+    show('Odosielame správu…');
+    try {
+      const body = new FormData(form);
+      const interests = body.getAll('interest').join(', ');
+      body.set('interest', interests);
+      body.delete('consent');
+      if (!file.files.length) body.delete('attachment');
+      await draft;
+      const response = await send('jednotka_contact', body);
+      const result = await response.json();
+      if (!response.ok || result.success !== true) { show(result.data?.message || FAILED, true); return; }
+      show(`Ďakujeme, dopyt máme. Do 24 hodín sa vám ozveme na ${form.elements.email.value.trim()}.`);
+      form.replaceChildren(status);
+      status.tabIndex = -1;
+      status.focus();
+    } catch {
+      show(FAILED, true);
+    } finally {
+      busy = false;
+      button.disabled = false;
     }
-    data.append('action', 'jednotka_contact');
-    data.append('nonce', config.nonce);
-    return data;
   };
 
-  const slug = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const wanted = new URLSearchParams(window.location?.search || '').get('oblast');
-
-  /* Service buttons link here with ?oblast=…; the block's script has already drawn its own dropdown. */
-  const preselect = form => {
-    const select = form.querySelector('select[name="oblast"]');
-    const index = [...(select?.options || [])].findIndex(option => !option.disabled && slug(option.textContent) === wanted);
-    if (index < 0) return;
-    select.selectedIndex = index;
-    const dropdown = select.closest('.jdn-select');
-    if (!dropdown) return;
-    dropdown.querySelector('.jdn-select__value').textContent = select.options[index].textContent;
-    dropdown.querySelector('.jdn-select__btn').classList.remove('is-empty');
-    dropdown.querySelectorAll('[role="option"]').forEach(item => item.setAttribute('aria-selected', String(Number(item.dataset.index) === index)));
-  };
-
-  document.querySelectorAll('.jdn-form').forEach(form => {
-    if (wanted) preselect(form);
-    const button = form.querySelector('.jdn-button');
-    const status = document.createElement('p');
-    status.setAttribute('role', 'status');
-    status.hidden = true;
-    status.style.margin = '16px 0 0';
-    form.append(status);
-    const show = (message, error = false) => {
-      status.textContent = message;
-      status.style.color = error ? '#ff6b7d' : '#fff';
-      status.hidden = false;
-    };
-    let busy = false;
-
-    // The block's own script runs first and cancels the event when a field is invalid.
-    form.addEventListener('submit', async event => {
-      if (event.defaultPrevented) return;
-      event.preventDefault();
-      if (busy) return;
-      busy = true;
-      button.disabled = true;
-      show('Odosielame správu…');
-      try {
-        const response = await window.fetch(config.url, { method: 'POST', body: payload(form), credentials: 'same-origin' });
-        const result = await response.json();
-        if (!response.ok || result.success !== true) {
-          show(result.data?.message || 'Správu sa nepodarilo odoslať. Skúste to neskôr alebo nám zavolajte.', true);
-          return;
-        }
-        show(result.data?.message || 'Ďakujeme! Vaša správa bola odoslaná.');
-        form.replaceChildren(status);
-      } catch {
-        show('Správu sa nepodarilo odoslať. Skúste to neskôr alebo nám zavolajte.', true);
-      } finally {
-        busy = false;
-        button.disabled = false;
-      }
-    });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (busy || !checkStep()) return;
+    if (step === 0) { saveDraft(); go(1); } else submit();
   });
+  form.querySelector('.jn-steps__back').addEventListener('click', () => { if (!busy) go(0); });
+  const recheck = event => {
+    const field = event.target.closest('.jdn-field');
+    if (field?.classList.contains('is-invalid')) check(field);
+  };
+  form.addEventListener('input', recheck);
+  form.addEventListener('change', recheck);
+  file.addEventListener('change', () => {
+    fileText.textContent = file.files[0]?.name || fileHint;
+    file.closest('.jdn-file').classList.toggle('is-filled', Boolean(file.files.length));
+    check(file.closest('.jdn-field'));
+  });
+
+  /* Service buttons link here with ?oblast=… */
+  const slug = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const wanted = new URLSearchParams(window.location.search).get('oblast');
+  const match = wanted && [...form.querySelectorAll('[name="interest"]')].find(input => slug(input.value) === wanted);
+  if (match) match.checked = true;
 })();

@@ -15,7 +15,12 @@ function sanitize_text_field( $s ) { return trim( preg_replace( '/[\r\n\t]+/', '
 function sanitize_textarea_field( $s ) { return trim( strip_tags( $s ) ); }
 function is_email( $s ) { return is_string( $s ) && filter_var( $s, FILTER_VALIDATE_EMAIL ); }
 function wp_salt( $context ) { return 'test-secret'; }
-function get_option( $key ) { return $GLOBALS['recipient']; }
+function get_option( $key ) { return 'admin_email' === $key ? $GLOBALS['recipient'] : ( $GLOBALS['options'][ $key ] ?? false ); }
+function update_option( $key, $value, $autoload = null ) { $GLOBALS['options'][ $key ] = $value; }
+function delete_option( $key ) { unset( $GLOBALS['options'][ $key ] ); }
+function wp_schedule_single_event( $time, $hook, $args ) { $GLOBALS['events'][ $args[0] ] = $time; }
+function wp_clear_scheduled_hook( $hook, $args ) { unset( $GLOBALS['events'][ $args[0] ] ); }
+function wp_date( $format, $time ) { return date( $format, $time ); }
 function get_transient( $key ) { return $GLOBALS['rates'][ $key ] ?? false; }
 function set_transient( $key, $value, $seconds ) { $GLOBALS['rates'][ $key ] = $value; }
 function wp_mail( ...$args ) { $GLOBALS['mail'][] = $args; return $GLOBALS['mail_success']; }
@@ -24,11 +29,11 @@ function wp_check_filetype_and_ext( $file, $name, $types ) { return array( 'ext'
 eval( 'namespace Jednotka\\Elementor; function is_uploaded_file( $file ) { return "/tmp/upload" === $file; }' );
 require __DIR__ . '/../includes/class-contact-form.php';
 function check( $condition, $message ) { if ( ! $condition ) { throw new RuntimeException( $message ); } }
-function submit( $overrides = array(), $method = 'POST' ) {
+function submit( $overrides = array(), $method = 'POST', $action = 'submit' ) {
 	$_POST = array_replace( array( 'nonce' => 'valid', 'name' => '<b>Test Visitor</b>', 'email' => 'visitor@example.com', 'phone' => '+421 900 000 000', 'interest' => 'Web', 'message' => "Line one\nLine two", 'website' => '' ), $overrides );
 	$_SERVER = array( 'REQUEST_METHOD' => $method, 'REMOTE_ADDR' => '192.0.2.42' );
 	$_FILES = $GLOBALS['files'] ?? array();
-	try { \Jednotka\Elementor\Contact_Form::submit(); } catch ( Contact_Response $response ) { return $response; }
+	try { \Jednotka\Elementor\Contact_Form::$action(); } catch ( Contact_Response $response ) { return $response; }
 	throw new RuntimeException( 'Expected a JSON response' );
 }
 $GLOBALS['recipient'] = 'admin@example.com'; $GLOBALS['rates'] = array(); $GLOBALS['mail'] = array(); $GLOBALS['mail_success'] = true;
@@ -66,4 +71,31 @@ foreach ( array( array( 'size' => 10485761 ), array( 'name' => 'virus.exe' ), ar
 }
 $GLOBALS['rates'] = array(); $GLOBALS['mail'] = array(); $GLOBALS['files'] = array( 'attachment' => array( 'error' => UPLOAD_ERR_NO_FILE ) );
 check( submit()->success && array() === $GLOBALS['mail'][0][4], 'A file is optional' );
+// Unfinished enquiries.
+$GLOBALS['files'] = array(); $GLOBALS['rates'] = array(); $GLOBALS['mail'] = array(); $GLOBALS['options'] = array(); $GLOBALS['events'] = array();
+$token = str_repeat( 'a1', 16 ); $key = 'jn_draft_' . $token;
+$draft = function ( $overrides = array() ) use ( $token ) { return submit( $overrides + array( 'token' => $token, 'consent' => '1' ), 'POST', 'save_draft' ); };
+check( $draft( array( 'consent' => '' ) )->success && ! $GLOBALS['options'], 'Nothing is stored without consent' );
+foreach ( array( array( 'token' => 'x' ), array( 'token' => array( $token ) ), array( 'email' => 'bad' ), array( 'website' => 'bot' ) ) as $bad ) { check( 400 === $draft( $bad )->status && ! $GLOBALS['options'], 'Reject a malformed draft' ); }
+check( 403 === $draft( array( 'nonce' => 'x' ) )->status, 'A draft needs a nonce' );
+check( $draft()->data['saved'] && array( 'name', 'email', 'time' ) === array_keys( $GLOBALS['options'][ $key ] ) && isset( $GLOBALS['events'][ $key ] ), 'Store only name, email and time with consent' );
+check( ! $GLOBALS['mail'], 'Saving a draft sends nothing yet' );
+$draft( array( 'consent' => '' ) );
+check( ! $GLOBALS['options'] && ! $GLOBALS['events'], 'Unticking consent deletes the draft' );
+$draft();
+check( submit( array( 'token' => $token, 'budget' => 'Do 500 €' ) )->success && ! $GLOBALS['options'] && ! $GLOBALS['events'], 'A finished enquiry deletes its draft' );
+check( 1 === count( $GLOBALS['mail'] ) && str_contains( $GLOBALS['mail'][0][2], 'Rozpočet: Do 500 €' ), 'The enquiry carries the budget' );
+$draft(); $GLOBALS['mail'] = array(); $GLOBALS['mail_success'] = false; $GLOBALS['events'] = array();
+\Jednotka\Elementor\Contact_Form::send_draft( $key );
+check( isset( $GLOBALS['options'][ $key ], $GLOBALS['events'][ $key ] ), 'A failed e-mail keeps the draft and retries' );
+$GLOBALS['mail_success'] = true;
+\Jednotka\Elementor\Contact_Form::send_draft( $key );
+check( ! $GLOBALS['options'] && 'admin@example.com' === $GLOBALS['mail'][1][0] && str_contains( $GLOBALS['mail'][1][2], 'visitor@example.com' ), 'An unfinished enquiry is sent and deleted' );
+\Jednotka\Elementor\Contact_Form::send_draft( $key );
+check( 2 === count( $GLOBALS['mail'] ), 'A deleted draft sends nothing' );
+$GLOBALS['options'][ $key ] = array( 'name' => 'A', 'email' => 'a@example.com', 'time' => time() - 604801 ); $GLOBALS['mail_success'] = false;
+\Jednotka\Elementor\Contact_Form::send_draft( $key );
+check( ! $GLOBALS['options'], 'Drafts are never kept longer than a week' );
+for ( $i = 0; $i < 12; $i++ ) { $last = $draft(); }
+check( 429 === $last->status, 'Limit drafts per visitor' );
 echo "Contact form delivery checks passed (no email sent).\n";
