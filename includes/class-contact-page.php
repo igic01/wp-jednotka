@@ -1,0 +1,45 @@
+<?php
+/** Changes the pasted contact block on the Kontakt page while it is rendered. The saved page stays as it is. */
+namespace Jednotka\Elementor;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Contact_Page {
+	const CACHE_OPTION = 'jednotka_contact_page_cache';
+
+	public static function init() {
+		// After Seo::contact_heading(), which turns the block's title into the page's h1.
+		add_filter( 'elementor/widget/render_content', array( __CLASS__, 'render' ), 20, 2 );
+		add_action( 'init', array( __CLASS__, 'clear_cache' ), 40 );
+	}
+
+	/** Elementor may keep the rendered block, so each plugin version drops that copy once. */
+	public static function clear_cache() {
+		if ( JEDNOTKA_ELEMENTOR_VERSION === get_option( self::CACHE_OPTION ) ) {
+			return;
+		}
+		update_option( self::CACHE_OPTION, JEDNOTKA_ELEMENTOR_VERSION, false );
+		$page = get_page_by_path( 'kontakt' );
+		if ( $page ) {
+			delete_post_meta( $page->ID, '_elementor_element_cache' );
+			clean_post_cache( $page->ID );
+		}
+	}
+
+	public static function render( $content, $widget ) {
+		return 'html' === $widget->get_name() && false !== strpos( $content, 'class="jdn-contact"' ) ? self::update( $content ) : $content;
+	}
+
+	/** Each change applies only to the original text, so copy edited in Elementor is left alone. */
+	public static function update( $content ) {
+		$content = preg_replace(
+			'~<(h[12]) id="jdn-contact-title">\s*(Spravme aj z(?:&nbsp;|\x{00A0}|\s)vášho biznisu <span>Jednotku</span>)\s*</\1>~u',
+			'<h1 id="jdn-contact-title">Kontakt</h1><h2 class="jdn-contact__subtitle">$2</h2>',
+			$content
+		) ?? $content;
+		return strtr( $content, array(
+			'<li>Ozveme sa vám do 24 hodín</li>' => '<li>Pravidelné reporty a jeden kontakt</li>',
+			'Priložiť súbor (pdf, word, excel, jpg, png – max 10 MB)' => 'Priložiť súbor (max 10 MB)',
+		) );
+	}
+}
