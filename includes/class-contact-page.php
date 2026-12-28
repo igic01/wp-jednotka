@@ -5,6 +5,8 @@ namespace Jednotka\Elementor;
 defined( 'ABSPATH' ) || exit;
 
 final class Contact_Page {
+	/** What a client wants to know before writing. The same promises as in the FAQ on the Služby page. */
+	const POINTS = array( 'Nezáväzná konzultácia zdarma', 'Konkrétny plán a cena na mieru', 'Spolupráca bez viazanosti', 'Jeden kontakt a pravidelné reporty' );
 	const CACHE_OPTION = 'jednotka_contact_page_cache';
 
 	public static function init() {
@@ -43,14 +45,14 @@ final class Contact_Page {
 			array( __CLASS__, 'form' ),
 			preg_replace( '~<script>(?:(?!</script>).)*?"\.jdn-form"(?:(?!</script>).)*</script>~s', '', $content ) ?? $content
 		) ?? $content;
-		// One sentence is enough next to the form; the title and reply time moved into its first step.
+		// One sentence and the points are enough next to the form; the title and reply time moved into its first step.
 		return preg_replace(
 			array(
 				'~<p><strong>(Povedzte nám, kam chcete posunúť svoj biznis\.)</strong>.*?</p>~su',
 				'~<ul class="jdn-contact__points">\s*<li>Nezáväzná konzultácia zdarma</li>.*?</ul>~su',
 				'~<p class="jdn-contact__card-title">Napíšte nám\..*?</p>~su',
 			),
-			array( '<p>$1</p>', '', '' ),
+			array( '<p>$1</p>', '<ul class="jdn-contact__points"><li>' . implode( '</li><li>', self::POINTS ) . '</li></ul>', '' ),
 			$content
 		) ?? $content;
 	}
