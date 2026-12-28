@@ -20,7 +20,7 @@ $jn_button = function ( $label ) {
 };
 ?>
 <form class="jdn-form jn-steps" action="#" method="post" enctype="multipart/form-data" novalidate>
-	<p class="jn-steps__progress" tabindex="-1" data-step="1"><i></i><i></i><span>Krok 1/2</span></p>
+	<ol class="jn-steps__progress" tabindex="-1" aria-label="Krok 1 z 2"><li aria-current="step">O vás</li><li>O projekte</li></ol>
 	<div class="jn-steps__trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
 
 	<div class="jn-steps__step" data-step="1">
@@ -36,14 +36,16 @@ $jn_button = function ( $label ) {
 		<div class="jdn-field">
 			<input class="jdn-input" type="tel" name="phone" maxlength="80" autocomplete="tel" placeholder="Telefón" aria-label="Telefón" />
 		</div>
-		<div class="jdn-field jdn-consent">
-			<label>
-				<input type="checkbox" name="consent" value="1" aria-describedby="jn-consent-error" required />
-				<span>Súhlasím so <a href="<?php echo esc_url( home_url( '/ochrana-osobnych-udajov/' ) ); ?>" target="_blank" rel="noopener">spracovaním osobných údajov</a>.</span>
-			</label>
-			<p class="jdn-error" id="jn-consent-error">Bez súhlasu vás nemôžeme kontaktovať.</p>
+		<div class="jn-steps__actions">
+			<div class="jdn-field jdn-consent">
+				<label>
+					<input type="checkbox" name="consent" value="1" aria-describedby="jn-consent-error" required />
+					<span>Súhlasím so <a href="<?php echo esc_url( home_url( '/ochrana-osobnych-udajov/' ) ); ?>" target="_blank" rel="noopener">spracovaním osobných údajov</a>.</span>
+				</label>
+				<p class="jdn-error" id="jn-consent-error">Bez súhlasu vás nemôžeme kontaktovať.</p>
+			</div>
+			<?php echo $jn_button( 'Pokračovať' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		</div>
-		<div class="jn-steps__actions"><?php echo $jn_button( 'Pokračovať' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 	</div>
 
 	<div class="jn-steps__step" data-step="2" hidden>
