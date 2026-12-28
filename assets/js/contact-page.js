@@ -102,6 +102,8 @@
     if (busy || !checkStep()) return;
     if (step === 0) { saveDraft(); go(1); } else submit();
   });
+  // Taking the consent back deletes the saved first step.
+  form.elements.consent.addEventListener('change', event => { if (!event.target.checked) saveDraft(); });
   form.querySelector('.jn-steps__back').addEventListener('click', () => { if (!busy) go(0); });
   budget.addEventListener('input', () => {
     budget.previousElementSibling.querySelector('span').textContent = budgets[budget.value];

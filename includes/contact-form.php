@@ -38,9 +38,10 @@ $jn_button = function ( $label ) {
 		</div>
 		<div class="jdn-field jdn-consent">
 			<label>
-				<input type="checkbox" name="consent" value="1" />
+				<input type="checkbox" name="consent" value="1" aria-describedby="jn-consent-error" required />
 				<span>Súhlasím so <a href="<?php echo esc_url( home_url( '/ochrana-osobnych-udajov/' ) ); ?>" target="_blank" rel="noopener">spracovaním osobných údajov</a>.</span>
 			</label>
+			<p class="jdn-error" id="jn-consent-error">Bez súhlasu vás nemôžeme kontaktovať.</p>
 		</div>
 		<div class="jn-steps__actions"><?php echo $jn_button( 'Pokračovať' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 	</div>
