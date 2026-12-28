@@ -13,9 +13,9 @@ function check( $ok, $message ) { if ( ! $ok ) { fwrite( STDERR, "FAIL: $message
 
 $block = '<h1 id="jdn-contact-title">Spravme aj z&nbsp;vášho biznisu <span>Jednotku</span></h1><p><strong>Povedzte nám, kam chcete posunúť svoj biznis.</strong> Pozrieme sa</p><ul class="jdn-contact__points"><li>Nezáväzná konzultácia zdarma</li></ul><p class="jdn-contact__card-title">Napíšte nám. <span>Odpovieme</span></p><form class="jdn-form" action="#"><select name="oblast"></select></form><script>var keep;</script><script>document.querySelectorAll(".jdn-form")</script>';
 $html = Contact_Page::update( $block );
-check( false !== strpos( $html, '<h1 id="jdn-contact-title">Kontakt</h1><p>Povedzte nám, kam chcete posunúť svoj biznis.</p><ul class="jdn-contact__points"><li>Nezáväzná konzultácia zdarma</li><li>Konkrétny plán a cena na mieru</li>' ) && false !== strpos( $html, '</ul><form' ), 'title, one sentence, the points and the form' );
+check( false !== strpos( $html, '<h1 id="jdn-contact-title">Kontakt</h1><p>Povedzte nám, kam chcete posunúť svoj biznis.</p><ul class="jdn-contact__points"><li>Odpovieme do 24 hodín</li><li>Nezáväzná konzultácia zdarma</li>' ) && false !== strpos( $html, '</ul><form' ), 'title, one sentence, the points and the form' );
 check( 1 === substr_count( $html, '<h1' ), 'one main heading' );
-check( 1 === substr_count( $html, 'Napíšte nám.' ), 'the form title is there once' );
+check( false === strpos( $html, 'card-title' ), 'the form has no title' );
 check( 1 === substr_count( $html, '<form' ) && false !== strpos( $html, 'jn-steps' ) && false === strpos( $html, 'oblast' ), 'the two-step form replaces the pasted one' );
 check( false === strpos( $html, 'querySelectorAll' ) && false !== strpos( $html, 'var keep;' ), 'only the old form script is removed' );
 check( false === strpos( $html, 'checked' ), 'nothing is ticked in advance' );

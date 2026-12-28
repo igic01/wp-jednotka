@@ -19,12 +19,11 @@ $jn_button = function ( $label ) {
 	return '<button class="jdn-button" type="submit"><span class="jdn-button__label"><span class="jdn-button__track"><span>' . $label . '</span><span aria-hidden="true">' . $label . '</span></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>';
 };
 ?>
-<form class="jdn-form jn-steps" action="#" method="post" enctype="multipart/form-data" novalidate>
+<form class="jdn-form jn-steps" action="#" method="post" enctype="multipart/form-data" aria-label="Napíšte nám" novalidate>
 	<ol class="jn-steps__progress" tabindex="-1" aria-label="Krok 1 z 2"><li aria-current="step">O vás</li><li>O projekte</li></ol>
 	<div class="jn-steps__trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
 
 	<div class="jn-steps__step" data-step="1">
-		<h2 class="jn-steps__title">Napíšte nám. <span>Odpovieme do 24&nbsp;h.</span></h2>
 		<div class="jdn-field">
 			<input class="jdn-input" type="text" name="name" maxlength="200" autocomplete="name" placeholder="Meno a priezvisko" aria-label="Meno a priezvisko" aria-describedby="jn-name-error" required />
 			<p class="jdn-error" id="jn-name-error">Napíšte nám, ako sa voláte.</p>
