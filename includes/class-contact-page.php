@@ -33,8 +33,8 @@ final class Contact_Page {
 	/** Each change applies only to the original text, so copy edited in Elementor is left alone. */
 	public static function update( $content ) {
 		$content = preg_replace(
-			'~<(h[12]) id="jdn-contact-title">\s*(Spravme aj z(?:&nbsp;|\x{00A0}|\s)vášho biznisu <span>Jednotku</span>)\s*</\1>~u',
-			'<h1 id="jdn-contact-title">Kontakt</h1><h2 class="jdn-contact__subtitle">$2</h2>',
+			'~<(h[12]) id="jdn-contact-title">\s*Spravme aj z(?:&nbsp;|\x{00A0}|\s)vášho biznisu <span>Jednotku</span>\s*</\1>~u',
+			'<h1 id="jdn-contact-title">Kontakt</h1>',
 			$content
 		) ?? $content;
 		// The two-step form replaces the pasted one together with the script that served it.
@@ -43,9 +43,16 @@ final class Contact_Page {
 			array( __CLASS__, 'form' ),
 			preg_replace( '~<script>(?:(?!</script>).)*?"\.jdn-form"(?:(?!</script>).)*</script>~s', '', $content ) ?? $content
 		) ?? $content;
-		return strtr( $content, array(
-			'<li>Ozveme sa vám do 24 hodín</li>' => '<li>Pravidelné reporty a jeden kontakt</li>',
-		) );
+		// One sentence is enough next to the form; the title and reply time moved into its first step.
+		return preg_replace(
+			array(
+				'~<p><strong>(Povedzte nám, kam chcete posunúť svoj biznis\.)</strong>.*?</p>~su',
+				'~<ul class="jdn-contact__points">\s*<li>Nezáväzná konzultácia zdarma</li>.*?</ul>~su',
+				'~<p class="jdn-contact__card-title">Napíšte nám\..*?</p>~su',
+			),
+			array( '<p>$1</p>', '', '' ),
+			$content
+		) ?? $content;
 	}
 
 	private static function form() {

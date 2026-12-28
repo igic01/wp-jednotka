@@ -93,7 +93,7 @@ final class Privacy_Page {
 			'<li>oblasť, s ktorou potrebujete pomôcť,</li>' => '<li>oblasť, s ktorou potrebujete pomôcť,</li>
 <li>orientačný rozpočet, ak ho uvediete,</li>',
 			'<p>Formulár údaje neukladá do databázy webu. Správa aj príloha nám prídu e-mailom do našej schránky. Na ochranu pred spamom si web na jednu minútu zapamätá' => '<p>Odoslaný dopyt sa do databázy webu neukladá. Správa aj príloha nám prídu e-mailom do našej schránky.</p>
-<p>Formulár má dva kroky. Ak v prvom kroku zaškrtnete súhlas a formulár nedokončíte, web si uloží vaše meno a e-mail. Asi po hodine nám ich pošle e-mailom a zo svojej databázy ich vymaže. Ak e-mail neodíde, skúša to znova najviac týždeň. Potom sa vám môžeme ozvať k rozpracovanému dopytu, na nič iné tieto údaje nepoužijeme. Právnym základom je váš súhlas (čl. 6 ods. 1 písm. a) GDPR). Je nepovinný, formulár odošlete aj bez neho. Odvolať ho môžete kedykoľvek e-mailom na info@jednotka.studio.</p>
+<p>Formulár má dva kroky. Ak v prvom kroku zaškrtnete súhlas a formulár nedokončíte, web si uloží vaše meno, e-mail a telefón, ak ho vyplníte. Asi po hodine nám ich pošle e-mailom a zo svojej databázy ich vymaže. Ak e-mail neodíde, skúša to znova najviac týždeň. Potom sa vám môžeme ozvať k rozpracovanému dopytu, na nič iné tieto údaje nepoužijeme. Právnym základom je váš súhlas (čl. 6 ods. 1 písm. a) GDPR). Je nepovinný, formulár odošlete aj bez neho. Odvolať ho môžete kedykoľvek e-mailom na info@jednotka.studio.</p>
 <p>Na ochranu pred spamom si web najviac na hodinu zapamätá',
 			'<li>Životopisy: do skončenia' => '<li>Nedokončené formuláre: najviac 3 mesiace, ak sa s vami medzitým nedohodneme na spolupráci.</li>
 <li>Životopisy: do skončenia',

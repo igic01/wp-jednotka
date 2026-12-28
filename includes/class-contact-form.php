@@ -68,11 +68,11 @@ final class Contact_Form {
 		}
 	}
 
-	/** Step 1 of the form: keeps the name and e-mail, only with consent. Without it any earlier copy is deleted. */
+	/** Step 1 of the form: keeps the contact details, only with consent. Without it any earlier copy is deleted. */
 	public static function save_draft() {
 		self::check_request();
 		$key = self::draft_key();
-		$fields = self::fields( array( 'name' => 200, 'email' => 254, 'website' => 200, 'consent' => 1 ) );
+		$fields = self::fields( array( 'name' => 200, 'email' => 254, 'phone' => 80, 'website' => 200, 'consent' => 1 ) );
 		if ( '' === $key || '' !== $fields['website'] || '' === $fields['name'] || ! is_email( $fields['email'] ) ) {
 			wp_send_json_error( array( 'message' => 'Vyplňte meno a platnú emailovú adresu.' ), 400 );
 		}
@@ -86,7 +86,7 @@ final class Contact_Form {
 			wp_send_json_error( array( 'message' => 'Skúste to neskôr.' ), 429 );
 		}
 		set_transient( $rate_key, $count + 1, 3600 );
-		update_option( $key, array( 'name' => $fields['name'], 'email' => $fields['email'], 'time' => time() ), false );
+		update_option( $key, array( 'name' => $fields['name'], 'email' => $fields['email'], 'phone' => $fields['phone'], 'time' => time() ), false );
 		wp_clear_scheduled_hook( self::DRAFT_EVENT, array( $key ) );
 		wp_schedule_single_event( time() + self::DRAFT_WAIT, self::DRAFT_EVENT, array( $key ) );
 		wp_send_json_success( array( 'saved' => true ) );
@@ -100,7 +100,7 @@ final class Contact_Form {
 		}
 		$recipient = get_option( 'admin_email' );
 		$body = "Návštevník vyplnil prvý krok formulára, ale dopyt nedokončil.\nSúhlasil, že sa mu k tomuto dopytu môžete ozvať. Súhlas neplatí pre newsletter ani iný marketing.\n\n"
-			. 'Meno: ' . $draft['name'] . "\nEmail: " . $draft['email'] . "\nSúhlas udelený: " . wp_date( 'j. n. Y H:i', $draft['time'] ) . "\n";
+			. 'Meno: ' . $draft['name'] . "\nEmail: " . $draft['email'] . "\nTelefón: " . $draft['phone'] . "\nSúhlas udelený: " . wp_date( 'j. n. Y H:i', $draft['time'] ) . "\n";
 		$sent = is_email( $recipient ) && wp_mail( $recipient, 'Nedokončený dopyt – Jednotka', $body, array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $draft['email'] ) );
 		if ( $sent || time() - $draft['time'] > self::DRAFT_MAX_AGE ) {
 			delete_option( $key );

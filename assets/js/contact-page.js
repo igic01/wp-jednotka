@@ -14,6 +14,8 @@
   const fileHint = fileText.textContent;
   // Ties the finished enquiry to its saved first step, which the server then deletes.
   const token = [...window.crypto.getRandomValues(new Uint8Array(16))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const budget = form.querySelector('#jn-budget');
+  const budgets = budget.dataset.labels.split('|');
   let step = 0;
   let busy = false;
   let saved = false;
@@ -61,7 +63,7 @@
     if (!consent && !saved) return;
     saved = consent;
     const body = new FormData();
-    ['name', 'email', 'website'].forEach(name => body.append(name, form.elements[name].value));
+    ['name', 'email', 'phone', 'website'].forEach(name => body.append(name, form.elements[name].value));
     body.append('consent', consent ? '1' : '');
     // One after another, so the last answer wins. A failed save never stops the visitor.
     draft = draft.then(() => send('jednotka_contact_draft', body)).catch(() => {});
@@ -75,6 +77,7 @@
       const body = new FormData(form);
       const interests = body.getAll('interest').join(', ');
       body.set('interest', interests);
+      body.set('budget', budget.value === '0' ? '' : budgets[budget.value]);
       body.delete('consent');
       if (!file.files.length) body.delete('attachment');
       await draft;
@@ -83,6 +86,7 @@
       if (!response.ok || result.success !== true) { show(result.data?.message || FAILED, true); return; }
       show(`Ďakujeme, dopyt máme. Do 24 hodín sa vám ozveme na ${form.elements.email.value.trim()}.`);
       form.replaceChildren(status);
+      form.classList.add('is-sent');
       status.tabIndex = -1;
       status.focus();
     } catch {
@@ -99,6 +103,11 @@
     if (step === 0) { saveDraft(); go(1); } else submit();
   });
   form.querySelector('.jn-steps__back').addEventListener('click', () => { if (!busy) go(0); });
+  budget.addEventListener('input', () => {
+    budget.previousElementSibling.querySelector('span').textContent = budgets[budget.value];
+    budget.setAttribute('aria-valuetext', budgets[budget.value]);
+    budget.style.setProperty('--fill', `${budget.value / budget.max * 100}%`);
+  });
   const recheck = event => {
     const field = event.target.closest('.jdn-field');
     if (field?.classList.contains('is-invalid')) check(field);
@@ -112,8 +121,6 @@
   });
 
   /* Service buttons link here with ?oblast=… */
-  const slug = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const wanted = new URLSearchParams(window.location.search).get('oblast');
-  const match = wanted && [...form.querySelectorAll('[name="interest"]')].find(input => slug(input.value) === wanted);
-  if (match) match.checked = true;
+  if (wanted) form.querySelectorAll('[data-service]').forEach(input => { input.checked = input.dataset.service === wanted; });
 })();

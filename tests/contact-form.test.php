@@ -78,7 +78,7 @@ $draft = function ( $overrides = array() ) use ( $token ) { return submit( $over
 check( $draft( array( 'consent' => '' ) )->success && ! $GLOBALS['options'], 'Nothing is stored without consent' );
 foreach ( array( array( 'token' => 'x' ), array( 'token' => array( $token ) ), array( 'email' => 'bad' ), array( 'website' => 'bot' ) ) as $bad ) { check( 400 === $draft( $bad )->status && ! $GLOBALS['options'], 'Reject a malformed draft' ); }
 check( 403 === $draft( array( 'nonce' => 'x' ) )->status, 'A draft needs a nonce' );
-check( $draft()->data['saved'] && array( 'name', 'email', 'time' ) === array_keys( $GLOBALS['options'][ $key ] ) && isset( $GLOBALS['events'][ $key ] ), 'Store only name, email and time with consent' );
+check( $draft()->data['saved'] && array( 'name', 'email', 'phone', 'time' ) === array_keys( $GLOBALS['options'][ $key ] ) && isset( $GLOBALS['events'][ $key ] ), 'Store only contact details and time with consent' );
 check( ! $GLOBALS['mail'], 'Saving a draft sends nothing yet' );
 $draft( array( 'consent' => '' ) );
 check( ! $GLOBALS['options'] && ! $GLOBALS['events'], 'Unticking consent deletes the draft' );

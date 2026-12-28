@@ -1,7 +1,6 @@
 /* Brings the pasted contact block on the Kontakt page in line with the shared text styles in common.css. */
 @font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-800.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
 section.jdn-contact .jdn-contact__intro h1 { font-size: var(--jn-heading-page); font-weight: 800; letter-spacing: var(--jn-heading-tracking); line-height: .9; }
-section.jdn-contact .jdn-contact__subtitle { max-width: 440px; margin: 28px 0 0; padding: 0; color: #fff; font-family: "Urbanist", Arial, sans-serif; font-size: var(--jn-title-card); font-weight: 800; letter-spacing: var(--jn-heading-tracking); line-height: 1.05; text-wrap: balance; }
 section.jdn-contact .jdn-contact__intro p { font-size: var(--jn-text-lead); font-weight: 400; line-height: var(--jn-text-lead-lh); }
 section.jdn-contact .jdn-contact__points li { font-size: var(--jn-text-body); font-weight: 400; }
 section.jdn-contact .jdn-contact__card-title { font-family: "Urbanist", Arial, sans-serif; font-size: var(--jn-title-small); font-weight: 800; letter-spacing: 0; }
@@ -19,33 +18,52 @@ section.jdn-contact .jdn-file:not(.is-filled) .jdn-file__text { line-height: 1.3
 
 @media (max-width: 900px) { section.jdn-contact .jdn-contact__inner { grid-template-columns: minmax(0, 1fr); } }
 
-/* Two-step form */
+/* Two-step form. Two text styles only: the title and the body text. */
 section.jdn-contact .jn-steps { display: block; }
 .jn-steps [hidden] { display: none !important; }
 .jn-steps .jn-steps__trap { position: absolute; left: -9999px; }
-.jn-steps .jn-steps__progress { margin: 0 0 24px; outline: none; color: rgb(255 255 255 / 72%); font-size: var(--jn-text-small); line-height: 1.4; }
-.jn-steps .jn-steps__progress::after { display: block; height: 4px; margin-top: 10px; border-radius: 4px; background: linear-gradient(90deg, #5f2df5 50%, rgb(255 255 255 / 12%) 50%); content: ""; }
-.jn-steps .jn-steps__progress[data-step="2"]::after { background: #5f2df5; }
-.jn-steps .jn-steps__step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
-.jn-steps .jdn-field { grid-column: auto; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
-.jn-steps .jn-steps__label { display: block; margin: 0; padding: 0; color: #fff; font-size: var(--jn-text-body); font-weight: 600; line-height: 1.4; }
-.jn-steps legend.jn-steps__label { margin-bottom: 10px; }
-.jn-steps .jn-steps__label span { color: rgb(255 255 255 / 60%); font-size: var(--jn-text-small); font-weight: 400; }
+.jn-steps .jn-steps__progress { height: 4px; margin: 0 0 28px; overflow: hidden; border-radius: 4px; outline: none; background: linear-gradient(90deg, #5f2df5 50%, rgb(255 255 255 / 12%) 50%); }
+.jn-steps .jn-steps__progress[data-step="2"] { background: #5f2df5; }
+.jn-steps .jn-steps__progress span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.jn-steps .jn-steps__step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.jn-steps .jdn-field { grid-column: auto; min-width: 0; margin: 0; padding: 0; border: 0; }
+.jn-steps .jn-steps__title { display: block; margin: 0 0 10px; padding: 0; color: #fff; font-family: "Urbanist", Arial, sans-serif; font-size: var(--jn-title-small); font-weight: 800; letter-spacing: 0; line-height: 1.2; }
+.jn-steps .jn-steps__title span { color: rgb(255 255 255 / 60%); }
+.jn-steps legend.jn-steps__title { margin-bottom: 20px; }
+.jn-steps .jdn-input::placeholder, .jn-steps .jdn-file:not(.is-filled) .jdn-file__text { color: rgb(255 255 255 / 62%); }
 section.jdn-contact .jn-steps textarea.jdn-input { min-height: 110px; }
+section.jdn-contact .jn-steps .jdn-consent label { align-items: center; margin: 6px 0; font-size: var(--jn-text-body); }
+section.jdn-contact .jn-steps .jdn-error, section.jdn-contact .jn-steps .jdn-file__btn { font-size: var(--jn-text-body); }
+
+/* Service badges: the glass badges of the home page, one size smaller. */
 .jn-steps .jn-steps__choices > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .jn-steps .jn-steps__choices label { position: relative; margin: 0; cursor: pointer; }
-.jn-steps .jn-steps__choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.jn-steps .jn-steps__choices label span { display: flex; align-items: center; min-height: 44px; padding: 8px 18px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 999px; color: rgb(255 255 255 / 88%); background: rgb(255 255 255 / 5%); font-size: var(--jn-text-body); line-height: 1.3; transition: border-color 200ms ease, background-color 200ms ease; }
-.jn-steps .jn-steps__choices label:hover span { border-color: rgb(255 255 255 / 40%); }
-.jn-steps .jn-steps__choices input:checked + span { border-color: #5f2df5; color: #fff; background: #5f2df5; }
+.jn-steps .jn-steps__choices input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.jn-steps .jn-steps__choices label span { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border: 1px solid #ffffff2e; border-radius: 999px; color: #fff; background: linear-gradient(135deg, #ffffff24, #ffffff0d); backdrop-filter: blur(14px); font-size: var(--jn-text-body); font-weight: 400; line-height: 1; white-space: nowrap; transition: border-color 200ms ease, background-color 200ms ease; }
+.jn-steps .jn-steps__choices img { display: block; width: 18px; height: 18px; object-fit: contain; }
+.jn-steps .jn-steps__choices label:hover span { border-color: rgb(255 255 255 / 45%); }
+.jn-steps .jn-steps__choices input:checked + span { border-color: #8b63ff; background-color: #5f2df5; }
+.jn-steps .jn-steps__choices input:checked + span img { filter: brightness(0) invert(1); }
 .jn-steps .jn-steps__choices input:focus-visible + span { outline: 2px solid rgb(255 255 255 / 76%); outline-offset: 3px; }
 .jn-steps .jn-steps__choices.is-invalid label span { border-color: #ff6b7d; }
-.jn-steps .jn-steps__note { margin: 0; color: rgb(255 255 255 / 62%); font-size: var(--jn-text-small); line-height: 1.45; }
-.jn-steps .jn-steps__note a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
-.jn-steps .jn-steps__actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+
+/* Budget slider */
+.jn-steps .jn-steps__budget { padding: 18px 0 14px; }
+.jn-steps .jn-steps__budget input { --fill: 0%; display: block; width: 100%; height: 28px; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.jn-steps .jn-steps__budget input::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #5f2df5 var(--fill), rgb(255 255 255 / 14%) var(--fill)); }
+.jn-steps .jn-steps__budget input::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, #5f2df5 var(--fill), rgb(255 255 255 / 14%) var(--fill)); }
+.jn-steps .jn-steps__budget input::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; border: 6px solid #5f2df5; border-radius: 50%; background: #fff; -webkit-appearance: none; }
+.jn-steps .jn-steps__budget input::-moz-range-thumb { box-sizing: border-box; width: 28px; height: 28px; border: 6px solid #5f2df5; border-radius: 50%; background: #fff; }
+.jn-steps .jn-steps__budget input:focus-visible { outline: 2px solid rgb(255 255 255 / 76%); outline-offset: 4px; border-radius: 14px; }
+
+.jn-steps .jn-steps__actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; }
 .jn-steps .jn-steps__actions .jdn-button:disabled { opacity: .6; cursor: wait; }
-.jn-steps .jn-steps__back, .jn-steps .jn-steps__back:is(:hover, :focus) { min-height: 51px; margin: 0; padding: 0 8px; border: 0; color: #fff; background: none; box-shadow: none; font: 400 var(--jn-text-body)/1 "Aspekta Variable", Arial, sans-serif; letter-spacing: 0; text-decoration: underline; text-transform: none; text-underline-offset: 3px; cursor: pointer; }
+/* The arrow points right, as on every other button of the site. */
+.jn-steps .jdn-button svg { transform: none; }
+.jn-steps .jdn-button:is(:hover, :focus-visible) svg { transform: rotate(-45deg); }
+.jn-steps .jn-steps__back, .jn-steps .jn-steps__back:is(:hover, :focus) { min-height: 51px; margin: 0; padding: 0 8px 0 0; border: 0; color: #fff; background: none; box-shadow: none; font: 400 var(--jn-text-body)/1 "Aspekta Variable", Arial, sans-serif; letter-spacing: 0; text-transform: none; cursor: pointer; }
 .jn-steps .jn-steps__back:focus-visible { outline: 2px solid rgb(255 255 255 / 76%); outline-offset: 2px; }
-.jn-steps .jn-steps__status { margin: 16px 0 0; outline: none; color: #fff; font-size: var(--jn-text-body); line-height: 1.5; }
+.jn-steps .jn-steps__status { margin: 16px 0 0; outline: none; color: #fff; font-size: var(--jn-text-body); line-height: var(--jn-text-body-lh); }
 .jn-steps .jn-steps__status[data-error="true"] { color: #ff6b7d; }
+.jn-steps.is-sent .jn-steps__status { margin: 0; }
 @media (max-width: 600px) { .jn-steps .jn-steps__actions .jdn-button { flex: 1 1 auto; width: auto; } }
