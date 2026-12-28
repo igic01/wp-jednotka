@@ -22,9 +22,8 @@ section.jdn-contact .jdn-file:not(.is-filled) .jdn-file__text { line-height: 1.3
 section.jdn-contact .jn-steps { display: block; }
 .jn-steps [hidden] { display: none !important; }
 .jn-steps .jn-steps__trap { position: absolute; left: -9999px; }
-.jn-steps .jn-steps__progress { height: 4px; margin: 0 0 28px; overflow: hidden; border-radius: 4px; outline: none; background: linear-gradient(90deg, #5f2df5 50%, rgb(255 255 255 / 12%) 50%); }
-.jn-steps .jn-steps__progress[data-step="2"] { background: #5f2df5; }
-.jn-steps .jn-steps__progress span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* The step is announced to screen readers only. */
+.jn-steps .jn-steps__progress { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
 .jn-steps .jn-steps__step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .jn-steps .jdn-field { grid-column: auto; min-width: 0; margin: 0; padding: 0; border: 0; }
 .jn-steps .jn-steps__title { display: block; margin: 0 0 10px; padding: 0; color: #fff; font-family: "Urbanist", Arial, sans-serif; font-size: var(--jn-title-small); font-weight: 800; letter-spacing: 0; line-height: 1.2; }
@@ -35,17 +34,18 @@ section.jdn-contact .jn-steps textarea.jdn-input { min-height: 110px; }
 section.jdn-contact .jn-steps .jdn-consent label { align-items: center; margin: 6px 0; font-size: var(--jn-text-body); }
 section.jdn-contact .jn-steps .jdn-error, section.jdn-contact .jn-steps .jdn-file__btn { font-size: var(--jn-text-body); }
 
-/* Service badges: the glass badges of the home page, one size smaller. */
+/* Service badges: the home hero badge (.hero-badge) in em, so every proportion stays the same at the body text size. */
 .jn-steps .jn-steps__choices > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .jn-steps .jn-steps__choices label { position: relative; margin: 0; cursor: pointer; }
 .jn-steps .jn-steps__choices input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.jn-steps .jn-steps__choices label span { display: inline-flex; align-items: center; gap: 9px; height: 44px; padding: 0 18px; border: 1px solid #ffffff2e; border-radius: 999px; color: #fff; background: linear-gradient(135deg, #ffffff24, #ffffff0d); backdrop-filter: blur(14px); font-size: var(--jn-text-body); font-weight: 400; line-height: 1; white-space: nowrap; transition: border-color 200ms ease, background-color 200ms ease; }
-.jn-steps .jn-steps__choices img { display: block; width: 18px; height: 18px; object-fit: contain; }
-.jn-steps .jn-steps__choices label:hover span { border-color: rgb(255 255 255 / 45%); }
-.jn-steps .jn-steps__choices input:checked + span { border-color: #8b63ff; background-color: #5f2df5; }
+.jn-steps .jn-steps__choices label span { position: relative; display: inline-flex; align-items: center; gap: calc(13em / 24); height: calc(54em / 24); padding: 0 calc(28em / 24); border-radius: 999px; color: #fff; background: rgb(255 255 255 / 10%); backdrop-filter: blur(6px); font-size: var(--jn-text-body); font-weight: 400; line-height: 1; white-space: nowrap; transition: background-color 200ms ease; }
+.jn-steps .jn-steps__choices label span::before { position: absolute; inset: 0; padding: .7px; border-radius: inherit; background: linear-gradient(135deg, rgb(255 255 255 / 72%) 0%, rgb(255 255 255 / 18%) 34%, rgb(255 255 255 / 8%) 54%, rgb(255 255 255 / 42%) 100%); content: ""; pointer-events: none; -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+.jn-steps .jn-steps__choices img { display: block; width: calc(23em / 24); height: calc(23em / 24); object-fit: contain; }
+.jn-steps .jn-steps__choices label:hover span { background: rgb(255 255 255 / 18%); }
+.jn-steps .jn-steps__choices input:checked + span { background: #5f2df5; }
 .jn-steps .jn-steps__choices input:checked + span img { filter: brightness(0) invert(1); }
 .jn-steps .jn-steps__choices input:focus-visible + span { outline: 2px solid rgb(255 255 255 / 76%); outline-offset: 3px; }
-.jn-steps .jn-steps__choices.is-invalid label span { border-color: #ff6b7d; }
+.jn-steps .jn-steps__choices.is-invalid label span::before { background: #ff6b7d; }
 
 /* Budget slider */
 .jn-steps .jn-steps__budget { padding: 18px 0 14px; }
