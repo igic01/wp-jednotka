@@ -52,22 +52,23 @@ $jn_button = function ( $label ) {
 
 	<div class="jn-steps__step" data-step="2" hidden>
 		<fieldset class="jdn-field jn-steps__choices" data-required>
-			<legend class="jn-steps__title">S čím vám môžeme pomôcť?</legend>
+			<legend class="jn-steps__label">Služby</legend>
 			<div><?php foreach ( $jn_interests as $jn_item ) : ?><label><input type="checkbox" name="interest" value="<?php echo esc_attr( $jn_item[0] ); ?>" data-service="<?php echo esc_attr( $jn_item[2] ); ?>" /><span><img src="<?php echo esc_url( $jn_images . $jn_item[1] ); ?>" alt="" /><?php echo esc_html( $jn_item[0] ); ?></span></label><?php endforeach; ?></div>
 			<p class="jdn-error">Vyberte aspoň jednu možnosť.</p>
 		</fieldset>
 		<div class="jdn-field jn-steps__budget">
-			<label class="jn-steps__title" for="jn-budget">Rozpočet <span><?php echo esc_html( $jn_budgets[0] ); ?></span></label>
+			<label class="jn-steps__label" for="jn-budget">Rozpočet <span><?php echo esc_html( $jn_budgets[0] ); ?></span></label>
 			<input id="jn-budget" type="range" min="0" max="<?php echo esc_attr( count( $jn_budgets ) - 1 ); ?>" value="0" step="1" autocomplete="off" aria-valuetext="<?php echo esc_attr( $jn_budgets[0] ); ?>" data-labels="<?php echo esc_attr( implode( '|', $jn_budgets ) ); ?>" />
 		</div>
 		<div class="jdn-field">
-			<label class="jn-steps__label" for="jn-message">Pár slov o projekte</label>
-			<textarea class="jdn-input" id="jn-message" name="message" maxlength="5000" placeholder="Čo potrebujete a dokedy"></textarea>
+			<label class="jn-steps__label" for="jn-message">Správa</label>
+			<textarea class="jdn-input" id="jn-message" name="message" maxlength="5000" placeholder="S čím potrebujete pomôcť?"></textarea>
 		</div>
 		<div class="jdn-field">
+			<span class="jn-steps__label" id="jn-file-label">Príloha</span>
 			<label class="jdn-file">
-				<input type="file" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" />
-				<span class="jdn-file__text">Priložiť súbor</span>
+				<input type="file" aria-labelledby="jn-file-label" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" />
+				<span class="jdn-file__text">PDF, Word, Excel alebo obrázok</span>
 				<span class="jdn-file__btn">Vybrať</span>
 			</label>
 			<p class="jdn-error">Súbor môže mať najviac 10 MB.</p>
