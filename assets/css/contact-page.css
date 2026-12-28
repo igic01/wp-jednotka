@@ -28,12 +28,13 @@ section.jdn-contact .jn-steps { display: block; }
 .jn-steps .jn-steps__progress { display: flex; gap: 6px; margin: 0 0 28px; outline: none; }
 .jn-steps .jn-steps__progress i { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / 16%); transition: background-color 300ms ease; }
 .jn-steps .jn-steps__progress i:first-child, .jn-steps .jn-steps__progress[data-step="2"] i { background: #5f2df5; }
-.jn-steps .jn-steps__step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.jn-steps .jn-steps__step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .jn-steps .jdn-field { grid-column: auto; min-width: 0; margin: 0; padding: 0; border: 0; }
 .jn-steps .jn-steps__title { display: block; margin: 0 0 10px; padding: 0; color: #fff; font-family: "Urbanist", Arial, sans-serif; font-size: var(--jn-title-small); font-weight: 800; letter-spacing: 0; line-height: 1.2; }
 .jn-steps .jn-steps__title span { color: rgb(255 255 255 / 60%); }
 .jn-steps legend.jn-steps__title { margin-bottom: 20px; }
-.jn-steps .jdn-input::placeholder, .jn-steps .jdn-file:not(.is-filled) .jdn-file__text { color: rgb(255 255 255 / 62%); }
+.jn-steps .jn-steps__label { display: block; margin: 0 0 2px; padding: 0; color: #fff; font-size: var(--jn-text-body); font-weight: 400; line-height: 1.4; }
+.jn-steps .jdn-input::placeholder, .jn-steps .jdn-file:not(.is-filled) .jdn-file__text { color: rgb(255 255 255 / 55%); }
 section.jdn-contact .jn-steps textarea.jdn-input { min-height: 110px; }
 section.jdn-contact .jn-steps .jdn-consent label { align-items: center; margin: 0; font-size: var(--jn-text-body); }
 section.jdn-contact .jn-steps .jdn-error, section.jdn-contact .jn-steps .jdn-file__btn { font-size: var(--jn-text-body); }

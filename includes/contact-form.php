@@ -25,15 +25,18 @@ $jn_button = function ( $label ) {
 
 	<div class="jn-steps__step" data-step="1">
 		<div class="jdn-field">
-			<input class="jdn-input" type="text" name="name" maxlength="200" autocomplete="name" placeholder="Meno a priezvisko" aria-label="Meno a priezvisko" aria-describedby="jn-name-error" required />
+			<label class="jn-steps__label" for="jn-name">Meno a priezvisko</label>
+			<input class="jdn-input" id="jn-name" type="text" name="name" maxlength="200" autocomplete="name" placeholder="Jana Nováková" aria-describedby="jn-name-error" required />
 			<p class="jdn-error" id="jn-name-error">Napíšte nám, ako sa voláte.</p>
 		</div>
 		<div class="jdn-field">
-			<input class="jdn-input" type="email" name="email" maxlength="254" autocomplete="email" placeholder="E-mail" aria-label="E-mail" aria-describedby="jn-email-error" required />
+			<label class="jn-steps__label" for="jn-email">E-mail</label>
+			<input class="jdn-input" id="jn-email" type="email" name="email" maxlength="254" autocomplete="email" placeholder="jana@firma.sk" aria-describedby="jn-email-error" required />
 			<p class="jdn-error" id="jn-email-error">Skontrolujte e-mail.</p>
 		</div>
 		<div class="jdn-field">
-			<input class="jdn-input" type="tel" name="phone" maxlength="80" autocomplete="tel" placeholder="Telefón" aria-label="Telefón" />
+			<label class="jn-steps__label" for="jn-phone">Telefón</label>
+			<input class="jdn-input" id="jn-phone" type="tel" name="phone" maxlength="80" autocomplete="tel" placeholder="+421 900 000 000" />
 		</div>
 		<div class="jn-steps__actions">
 			<div class="jdn-field jdn-consent">
@@ -58,7 +61,8 @@ $jn_button = function ( $label ) {
 			<input id="jn-budget" type="range" min="0" max="<?php echo esc_attr( count( $jn_budgets ) - 1 ); ?>" value="0" step="1" autocomplete="off" aria-valuetext="<?php echo esc_attr( $jn_budgets[0] ); ?>" data-labels="<?php echo esc_attr( implode( '|', $jn_budgets ) ); ?>" />
 		</div>
 		<div class="jdn-field">
-			<textarea class="jdn-input" name="message" maxlength="5000" placeholder="Pár slov o projekte" aria-label="Pár slov o projekte"></textarea>
+			<label class="jn-steps__label" for="jn-message">Pár slov o projekte</label>
+			<textarea class="jdn-input" id="jn-message" name="message" maxlength="5000" placeholder="Čo potrebujete a dokedy"></textarea>
 		</div>
 		<div class="jdn-field">
 			<label class="jdn-file">
