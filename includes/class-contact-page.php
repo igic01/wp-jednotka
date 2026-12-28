@@ -21,10 +21,12 @@ final class Contact_Page {
 			return;
 		}
 		update_option( self::CACHE_OPTION, JEDNOTKA_ELEMENTOR_VERSION, false );
-		$page = get_page_by_path( 'kontakt' );
-		if ( $page ) {
-			delete_post_meta( $page->ID, '_elementor_element_cache' );
-			clean_post_cache( $page->ID );
+		foreach ( array( 'kontakt', 'o-nas' ) as $slug ) {
+			$page = get_page_by_path( $slug );
+			if ( $page ) {
+				delete_post_meta( $page->ID, '_elementor_element_cache' );
+				clean_post_cache( $page->ID );
+			}
 		}
 	}
 

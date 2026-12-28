@@ -2,7 +2,7 @@
 @font-face { font-family: 'Urbanist'; src: url('../fonts/Urbanist-800.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Aspekta Variable'; src: url('../fonts/AspektaVariable.woff2') format('woff2-variations'); font-weight: 50 1000; font-style: normal; font-display: swap; }
 .jn-values, .jn-values * { box-sizing: border-box; }
-.jn-values { font-weight: 400; --card-color: #5f2df5; --card-radius: clamp(20px, 2.2vw, 32px); font-family: 'Aspekta Variable', Arial, sans-serif; }
+.jn-values { font-weight: 400; --card-radius: clamp(20px, 2.2vw, 32px); font-family: 'Aspekta Variable', Arial, sans-serif; }
 .jn-values {
   height: calc(var(--count, 5) * var(--card-scroll, 40vh) + 100vh);
   color: #ffffff;
@@ -16,8 +16,6 @@
   align-items: center;
   height: 100vh;
   overflow: hidden;
-  /* Light behind the glass cards; without it there is nothing for them to blur */
-  background: radial-gradient(ellipse 46% 58% at 70% 50%, var(--card-color) 0%, rgb(95 45 245 / 55%) 38%, transparent 100%);
 }
 
 .jn-values .values__layout {
@@ -78,10 +76,10 @@
   overflow: hidden;
   padding: clamp(24px, 3vw, 48px);
   border-radius: var(--card-radius);
-  /* Covered cards lose most of their white, or five layers of glass add up to grey */
-  background: rgb(255 255 255 / calc(10% - var(--settle, 0) * 8%));
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  /* Covered cards lose some of their white, or five layers of glass add up to grey */
+  background: rgb(255 255 255 / calc(10% - var(--settle, 0) * 7%));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   transform:
     perspective(1100px)
     rotateX(calc(var(--rx, 0) * 1deg))
@@ -104,30 +102,11 @@
   mask-composite: exclude;
 }
 
-/* The colour glow: drifts with scroll, and chases the cursor while hovered */
-.jn-values .values__orb {
-  position: absolute;
-  left: var(--ox, 50%);
-  top: var(--oy, 50%);
-  width: 70%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--glow-color, rgb(200 180 255 / 60%)) 0%, transparent 68%);
-  filter: blur(30px);
-  opacity: calc(var(--lift, 0) * 0.5);
-  transform: translate3d(calc(-50% + var(--drift, 0) * -12%), calc(-50% + var(--drift, 0) * 8%), 0)
-    scale(calc(1 + var(--lift, 0) * 0.15));
-}
-
-.jn-values .values__number {
+.jn-values .values__icon {
   position: relative;
-  font-family: "Urbanist", Arial, sans-serif;
-  font-size: var(--jn-heading-lg);
-  letter-spacing: var(--jn-heading-tracking);
-  font-weight: 800;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(255 255 255 / 60%);
+  display: block;
+  width: clamp(34px, 3.1vw, 44px);
+  height: auto;
   transform: translate3d(calc(var(--px, 0) * 14px), calc(var(--py, 0) * 14px), 0);
 }
 
@@ -152,12 +131,10 @@
   line-height: var(--jn-text-lead-lh);
 }
 
-/* A covered card empties out, so its words never show through the glass above it */
-.jn-values :is(.values__number, .values__card-body) { opacity: calc(2 - var(--settle, 0) * 2.4); }
+/* A covered card dims, so its blurred words stay behind the ones being read */
+.jn-values .values__card-body { opacity: calc(1 - var(--settle, 0) * 0.75); }
 
 @media (max-width: 900px) {
-  .jn-values .values__sticky { background-image: radial-gradient(ellipse 95% 46% at 50% 58%, var(--card-color) 0%, rgb(95 45 245 / 55%) 38%, transparent 100%); }
-
   .jn-values .values__layout {
     grid-template-columns: 1fr;
     gap: 28px;

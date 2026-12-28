@@ -10,6 +10,9 @@ use Elementor\Widget_Base;
 defined( 'ABSPATH' ) || exit;
 
 class Values_Widget extends Widget_Base {
+	/** Card icons in card order, in the hero badge colours. */
+	const ICONS = array( 'values/team.svg', 'contact/advice.svg', 'values/results.svg', 'values/honesty.svg', 'values/learning.svg' );
+
 	public function get_name() { return 'jednotka-values'; }
 	public function get_title() { return esc_html__( 'Jednotka Values', 'jednotka-elementor' ); }
 	public function get_icon() { return 'eicon-posts-group'; }
@@ -34,7 +37,6 @@ class Values_Widget extends Widget_Base {
 		$value = new Repeater();
 		$this->text_controls( $value, 'title', 'Title', '{{WRAPPER}} {{CURRENT_ITEM}} .values__card-title' );
 		$this->text_controls( $value, 'text', 'Description', '{{WRAPPER}} {{CURRENT_ITEM}} .values__card-text', '', true );
-		$value->add_control( 'background', array( 'label' => 'Card background', 'type' => Controls_Manager::COLOR, 'selectors' => array( '{{WRAPPER}} {{CURRENT_ITEM}}' => '--card-color: {{VALUE}};' ) ) );
 		$this->add_control( 'values', array( 'label' => 'Value cards', 'type' => Controls_Manager::REPEATER, 'fields' => $value->get_controls(), 'title_field' => '{{{ title }}}', 'prevent_empty' => false, 'default' => array(
 			array( 'title' => 'Jeden tím', 'text' => 'Web, reklama, emaily aj grafika sa riešia spolu. Žiadne prehadzovanie zodpovednosti medzi agentúrami.' ),
 			array( 'title' => 'Jasná reč', 'text' => 'Hovoríme po ľudsky, bez marketingového žargónu. Vždy viete, čo robíme a prečo to robíme.' ),
@@ -47,11 +49,11 @@ class Values_Widget extends Widget_Base {
 		$this->start_controls_section( 'motion_section', array( 'label' => 'Animation' ) );
 		$this->add_control( 'animate', array( 'label' => 'Scroll animation', 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'description' => 'Keep the parent container overflow visible. Editor and reduced-motion views show all cards as a static list.' ) );
 		$this->add_control( 'mode', array( 'label' => 'Stack transition', 'type' => Controls_Manager::SELECT, 'default' => 'stack', 'options' => array( 'stack' => 'Build the stack', 'fall' => 'Cards fall away' ) ) );
-		$this->add_control( 'pointer', array( 'label' => 'Mouse tilt and glow', 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
+		$this->add_control( 'pointer', array( 'label' => 'Mouse tilt', 'type' => Controls_Manager::SWITCHER, 'default' => 'yes' ) );
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'style_section', array( 'label' => 'Section and card layout', 'tab' => Controls_Manager::TAB_STYLE ) );
-		foreach ( array( 'background' => array( 'Section background', '{{WRAPPER}} .jn-values', 'background: {{VALUE}};', '#0F0F0F' ), 'card_color' => array( 'Card color', '{{WRAPPER}} .jn-values', '--card-color: {{VALUE}};', '#5F2DF5' ), 'glow_color' => array( 'Glow color', '{{WRAPPER}} .jn-values', '--glow-color: {{VALUE}};', '' ) ) as $key => $definition ) {
+		foreach ( array( 'background' => array( 'Section background', '{{WRAPPER}} .jn-values', 'background: {{VALUE}};', '#0F0F0F' ) ) as $key => $definition ) {
 			$this->add_control( $key, array( 'label' => $definition[0], 'type' => Controls_Manager::COLOR, 'default' => $definition[3], 'selectors' => array( $definition[1] => $definition[2] ) ) );
 		}
 		$this->add_responsive_control( 'scroll_distance', array(
@@ -88,7 +90,7 @@ class Values_Widget extends Widget_Base {
 				<div class="values__stage">
 					<?php foreach ( $s['values'] as $index => $value ) : ?>
 						<article class="values__card elementor-repeater-item-<?php echo esc_attr( $value['_id'] ); ?>"><div class="values__face">
-							<span class="values__orb" aria-hidden="true"></span><span class="values__number" aria-hidden="true"><?php echo esc_html( str_pad( (string) ( $index + 1 ), 2, '0', STR_PAD_LEFT ) ); ?></span>
+							<img class="values__icon" src="<?php echo esc_url( JEDNOTKA_ELEMENTOR_URL . 'assets/images/' . self::ICONS[ $index % count( self::ICONS ) ] ); ?>" alt="" width="44" height="44">
 							<div class="values__card-body"><h3 <?php $this->inline_text( $this->get_repeater_setting_key( 'title', 'values', $index ), 'values__card-title' ); ?>><?php echo esc_html( $value['title'] ); ?></h3><p <?php $this->inline_text( $this->get_repeater_setting_key( 'text', 'values', $index ), 'values__card-text' ); ?>><?php echo esc_html( $value['text'] ); ?></p></div>
 						</div></article>
 					<?php endforeach; ?>
