@@ -47,9 +47,7 @@
     step = index;
     steps.forEach((element, i) => { element.hidden = i !== index; });
     progress.setAttribute('aria-label', `Krok ${index + 1} z ${steps.length}`);
-    [...progress.children].forEach((item, i) => {
-      if (i === index) item.setAttribute('aria-current', 'step'); else item.removeAttribute('aria-current');
-    });
+    progress.dataset.step = String(index + 1);
     show('');
     progress.focus({ preventScroll: true });
     if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });

@@ -24,13 +24,10 @@ section.jdn-contact .jdn-contact__card::before { position: absolute; inset: 0; p
 section.jdn-contact .jn-steps { display: block; }
 .jn-steps [hidden] { display: none !important; }
 .jn-steps .jn-steps__trap { position: absolute; left: -9999px; }
-/* A dot for each step, joined by a thin line, with the name below. */
-.jn-steps .jn-steps__progress { display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 32px; padding: 0; outline: none; list-style: none; }
-.jn-steps .jn-steps__progress li { position: relative; margin: 0; padding: 26px 0 0; color: rgb(255 255 255 / 62%); font-size: var(--jn-text-body); line-height: 1.2; text-align: center; transition: color 200ms ease; }
-.jn-steps .jn-steps__progress li::before { position: absolute; top: 0; left: calc(50% - 7px); box-sizing: border-box; width: 14px; height: 14px; border: 2px solid transparent; border-radius: 50%; background: rgb(255 255 255 / 28%); content: ""; }
-.jn-steps .jn-steps__progress li + li::after { position: absolute; top: 6.5px; right: calc(50% + 15px); left: calc(-50% + 15px); height: 1px; background: rgb(255 255 255 / 22%); content: ""; }
-.jn-steps .jn-steps__progress li[aria-current] { color: #fff; }
-.jn-steps .jn-steps__progress li[aria-current]::before { border-color: #8b63ff; background: none; }
+/* Two halves: the first is lit in step 1, both in step 2. */
+.jn-steps .jn-steps__progress { display: flex; gap: 6px; margin: 0 0 28px; outline: none; }
+.jn-steps .jn-steps__progress i { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / 16%); transition: background-color 300ms ease; }
+.jn-steps .jn-steps__progress i:first-child, .jn-steps .jn-steps__progress[data-step="2"] i { background: #5f2df5; }
 .jn-steps .jn-steps__step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .jn-steps .jdn-field { grid-column: auto; min-width: 0; margin: 0; padding: 0; border: 0; }
 .jn-steps .jn-steps__title { display: block; margin: 0 0 10px; padding: 0; color: #fff; font-family: "Urbanist", Arial, sans-serif; font-size: var(--jn-title-small); font-weight: 800; letter-spacing: 0; line-height: 1.2; }

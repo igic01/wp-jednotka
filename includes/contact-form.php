@@ -20,7 +20,7 @@ $jn_button = function ( $label ) {
 };
 ?>
 <form class="jdn-form jn-steps" action="#" method="post" enctype="multipart/form-data" aria-label="Napíšte nám" novalidate>
-	<ol class="jn-steps__progress" tabindex="-1" aria-label="Krok 1 z 2"><li aria-current="step">O vás</li><li>O projekte</li></ol>
+	<div class="jn-steps__progress" role="img" tabindex="-1" aria-label="Krok 1 z 2" data-step="1"><i></i><i></i></div>
 	<div class="jn-steps__trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
 
 	<div class="jn-steps__step" data-step="1">
