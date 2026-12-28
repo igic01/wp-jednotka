@@ -47,7 +47,7 @@
     step = index;
     steps.forEach((element, i) => { element.hidden = i !== index; });
     progress.dataset.step = String(index + 1);
-    progress.firstElementChild.textContent = `Krok ${index + 1} z ${steps.length}`;
+    progress.querySelector('span').textContent = `Krok ${index + 1}/${steps.length}`;
     show('');
     progress.focus({ preventScroll: true });
     if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });

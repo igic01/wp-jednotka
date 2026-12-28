@@ -20,7 +20,7 @@ $jn_button = function ( $label ) {
 };
 ?>
 <form class="jdn-form jn-steps" action="#" method="post" enctype="multipart/form-data" novalidate>
-	<p class="jn-steps__progress" tabindex="-1" data-step="1"><span>Krok 1 z 2</span></p>
+	<p class="jn-steps__progress" tabindex="-1" data-step="1"><i></i><i></i><span>Krok 1/2</span></p>
 	<div class="jn-steps__trap" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
 
 	<div class="jn-steps__step" data-step="1">
@@ -39,7 +39,7 @@ $jn_button = function ( $label ) {
 		<div class="jdn-field jdn-consent">
 			<label>
 				<input type="checkbox" name="consent" value="1" />
-				<span>Uložte si moje <a href="<?php echo esc_url( home_url( '/ochrana-osobnych-udajov/' ) ); ?>" target="_blank" rel="noopener">údaje</a> a ozvite sa mi, aj keď formulár nedokončím.</span>
+				<span>Súhlasím so <a href="<?php echo esc_url( home_url( '/ochrana-osobnych-udajov/' ) ); ?>" target="_blank" rel="noopener">spracovaním osobných údajov</a>.</span>
 			</label>
 		</div>
 		<div class="jn-steps__actions"><?php echo $jn_button( 'Pokračovať' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>

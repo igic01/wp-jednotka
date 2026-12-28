@@ -99,7 +99,7 @@ final class Contact_Form {
 			return;
 		}
 		$recipient = get_option( 'admin_email' );
-		$body = "Návštevník vyplnil prvý krok formulára, ale dopyt nedokončil.\nSúhlasil, že sa mu k tomuto dopytu môžete ozvať. Súhlas neplatí pre newsletter ani iný marketing.\n\n"
+		$body = "Návštevník vyplnil prvý krok formulára, ale dopyt nedokončil.\nSúhlasil so spracovaním osobných údajov. Ozvite sa mu len k tomuto dopytu, súhlas neplatí pre newsletter ani iný marketing.\n\n"
 			. 'Meno: ' . $draft['name'] . "\nEmail: " . $draft['email'] . "\nTelefón: " . $draft['phone'] . "\nSúhlas udelený: " . wp_date( 'j. n. Y H:i', $draft['time'] ) . "\n";
 		$sent = is_email( $recipient ) && wp_mail( $recipient, 'Nedokončený dopyt – Jednotka', $body, array( 'Content-Type: text/plain; charset=UTF-8', 'Reply-To: ' . $draft['email'] ) );
 		if ( $sent || time() - $draft['time'] > self::DRAFT_MAX_AGE ) {
