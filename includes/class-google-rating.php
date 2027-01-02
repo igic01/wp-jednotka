@@ -65,7 +65,7 @@ final class Google_Rating {
 	}
 
 	/** Reviews known to come from the Google profile, which has only five-star ratings (4 reviews, 5,0). */
-	const REVIEWERS = array( 'Patrik B.', 'Roman Buckulčík' );
+	const REVIEWERS = array( 'Patrik B.', 'Roman Buckulčík', 'Zuzana Tisoňová' );
 
 	public static function is_google_review( $name ) {
 		return in_array( trim( (string) $name ), self::REVIEWERS, true );

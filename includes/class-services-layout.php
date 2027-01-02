@@ -44,12 +44,62 @@ final class Services_Layout {
 		array( 'question' => 'Viete upraviť web alebo e-shop, ktorý už mám?', 'answer' => 'Áno, či už beží na Shoptete, Webareali alebo inej platforme. Šablónu vám upravíme na mieru priamo v kóde.' ),
 	);
 
+	const REVIEW_OPTION = 'jednotka_home_review';
+	const REVIEW_BACKUP = 'jednotka_home_review_backup';
+	const OLD_REVIEWER = 'Lucia Benková';
+	/** A review from the Google profile, word for word. It replaces the unconfirmed one on the home page. */
+	const REVIEW = array(
+		'quote' => 'Výborná spolupráca, profesionálny prístup a kvalitne odvedená práca. S webovou stránkou aj videami sme veľmi spokojní. Oceňujeme ochotu, komunikáciu a určite odporúčame ďalej.',
+		'name'  => 'Zuzana Tisoňová',
+		'role'  => 'Web a videá',
+	);
+
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'apply' ), 40 );
 		add_action( 'init', array( __CLASS__, 'apply_focus' ), 41 );
 		add_action( 'init', array( __CLASS__, 'apply_text' ), 42 );
 		add_action( 'init', array( __CLASS__, 'apply_work_heading' ), 43 );
 		add_action( 'init', array( __CLASS__, 'apply_faq' ), 44 );
+		add_action( 'init', array( __CLASS__, 'apply_review' ), 45 );
+	}
+
+	/** Runs once: the unconfirmed review saved on the home page becomes the one from Google. */
+	public static function apply_review() {
+		if ( get_option( self::REVIEW_OPTION ) || ! did_action( 'elementor/loaded' ) || ! add_option( self::REVIEW_OPTION, 'started', '', false ) ) {
+			return;
+		}
+		$home_id = (int) get_option( 'page_on_front' );
+		$raw = $home_id ? (string) get_post_meta( $home_id, '_elementor_data', true ) : '';
+		$data = json_decode( $raw );
+		$layout = is_array( $data ) ? self::set_review( $data ) : null;
+		if ( null === $layout ) {
+			update_option( self::REVIEW_OPTION, 'skipped: review not saved or already changed', false );
+			return;
+		}
+		self::save( $home_id, $raw, $layout, self::REVIEW_BACKUP );
+		update_option( self::REVIEW_OPTION, 'done', false );
+	}
+
+	/** The page with the old review replaced by self::REVIEW; null when it is not there. */
+	public static function set_review( array $page ) {
+		$layout = self::copy( $page );
+		foreach ( $layout as $element ) {
+			foreach ( self::widgets( $element, 'jednotka-stats' ) as $widget ) {
+				foreach ( (array) ( $widget->settings->testimonials ?? array() ) as $card ) {
+					if ( ! is_object( $card ) || self::OLD_REVIEWER !== trim( $card->name ?? '' ) ) {
+						continue;
+					}
+					foreach ( self::REVIEW as $key => $value ) {
+						$card->$key = $value;
+					}
+					// The picture and link belonged to the old review; the card shows the initial instead.
+					$card->avatar_type = 'reference';
+					unset( $card->avatar_image, $card->avatar_video, $card->avatar_poster, $card->review_link );
+					return $layout;
+				}
+			}
+		}
+		return null;
 	}
 
 	/** Runs once: the first four saved questions, if still there, become the new FAQ. */

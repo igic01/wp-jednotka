@@ -88,4 +88,13 @@ check( count( $items ) === count( array_unique( array_column( $items, '_id' ) ) 
 check( 'Časté otázky' === $asked[0]->elements[0]->settings->heading && 4 === count( $faq[0]->elements[0]->settings->questions ), 'other settings and the input stay' );
 check( null === Services_Layout::set_faq( $asked ), 'new or edited questions are left alone' );
 check( null === Services_Layout::set_faq( decode( array( section( 'q', widget( 'r', 'faq' ) ) ) ) ), 'default questions are left alone' );
+
+// The review step replaces the unconfirmed review only.
+$cards = array( array( '_id' => 'a', 'name' => 'Patrik B.', 'quote' => 'p' ), array( '_id' => 'b', 'name' => 'Lucia Benková', 'quote' => 'l', 'avatar_type' => 'image', 'avatar_image' => array( 'url' => 'x.jpg' ) ) );
+$home = decode( array( section( 's', widget( 't', 'stats', array( 'heading' => 'H', 'testimonials' => $cards ) ) ) ) );
+$reviewed = Services_Layout::set_review( $home );
+$settings = $reviewed[0]->elements[0]->settings;
+check( array( '_id' => 'b', 'name' => 'Zuzana Tisoňová', 'quote' => Services_Layout::REVIEW['quote'], 'avatar_type' => 'reference', 'role' => 'Web a videá' ) === (array) $settings->testimonials[1], 'the review is replaced in place, without the old picture' );
+check( 'H' === $settings->heading && 'p' === $settings->testimonials[0]->quote && 'Lucia Benková' === $home[0]->elements[0]->settings->testimonials[1]->name, 'other reviews, settings and the input stay' );
+check( null === Services_Layout::set_review( $reviewed ), 'a replaced review is left alone' );
 echo "Services layout checks passed.\n";

@@ -60,7 +60,7 @@ class Stats_Widget extends Widget_Base {
 		return array(
 			array( 'quote' => '" Fantastická spolupráca - promptná komunikácia, rýchle a kvalitné riešenie a hlavne s prínosom objektívnych výsledkov. Odporúčam "', 'name' => 'Patrik B.', 'role' => 'Fitness centrum' ),
 			array( 'quote' => '" Cením osobný prístup, záujem, a veľmi ústretovú komunikáciu, logo mi dodali vo viacerých verziách a už teraz sa nachádza na firemnom oblečení. Som veľmi spokojný s výsledkom, ďakujem."', 'name' => 'Roman Buckulčík', 'role' => 'Fitness centrum' ),
-			array( 'quote' => '“ Super, že neriešili len pekný dizajn, ale celý predaj. ”', 'name' => 'Lucia Benková', 'role' => 'Lokálna značka' ),
+			\Jednotka\Elementor\Services_Layout::REVIEW,
 		);
 	}
 	/** Saved quotes use mixed marks; review cards show the text without them, like Google does. */
