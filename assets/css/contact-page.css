@@ -72,7 +72,20 @@ section.jdn-contact .jn-steps .jdn-error, section.jdn-contact .jn-steps .jdn-fil
 .jn-steps .jn-steps__back:focus-visible { outline: 2px solid rgb(255 255 255 / 76%); outline-offset: 2px; }
 .jn-steps .jn-steps__status { margin: 16px 0 0; outline: none; color: #fff; font-size: var(--jn-text-body); line-height: var(--jn-text-body-lh); }
 .jn-steps .jn-steps__status[data-error="true"] { color: #ff6b7d; }
-.jn-steps.is-sent .jn-steps__status { margin: 0; }
+
+/* The thank-you after sending: the circle pops in, the tick draws itself, then the text comes up. */
+.jn-steps .jn-steps__done { display: grid; justify-items: center; align-content: center; min-height: clamp(300px, 30vw, 400px); outline: none; text-align: center; }
+.jn-steps .jn-steps__done svg { display: block; width: 72px; height: 72px; margin: 0 0 28px; border-radius: 50%; animation: jn-done-pop 520ms cubic-bezier(.34, 1.5, .64, 1) 120ms both, jn-done-ring 900ms ease-out 480ms; }
+.jn-steps .jn-steps__done circle { fill: #5f2df5; }
+.jn-steps .jn-steps__done path { fill: none; stroke: #fff; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: jn-done-draw 380ms ease-out 460ms both; }
+.jn-steps .jn-steps__done h2 { margin: 0; padding: 0; color: #fff; font-family: "Urbanist", Arial, sans-serif; font-size: var(--jn-title-card); font-weight: 800; letter-spacing: var(--jn-heading-tracking); line-height: 1.05; text-wrap: balance; animation: jn-done-rise 480ms cubic-bezier(.22, 1, .36, 1) 560ms both; }
+.jn-steps .jn-steps__done p { max-width: 400px; margin: 16px 0 0; color: var(--jn-text-lead-color); font-size: var(--jn-text-lead); line-height: var(--jn-text-lead-lh); text-wrap: balance; animation: jn-done-rise 480ms cubic-bezier(.22, 1, .36, 1) 660ms both; }
+.jn-steps .jn-steps__done strong { color: #fff; font-weight: 500; overflow-wrap: anywhere; }
+@keyframes jn-done-pop { from { opacity: 0; transform: scale(.5); } }
+@keyframes jn-done-ring { from { box-shadow: 0 0 0 0 rgb(95 45 245 / 55%); } to { box-shadow: 0 0 0 26px rgb(95 45 245 / 0%); } }
+@keyframes jn-done-draw { from { stroke-dashoffset: 1; opacity: 0; } 15% { opacity: 1; } to { stroke-dashoffset: 0; } }
+@keyframes jn-done-rise { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .jn-steps .jn-steps__done :is(svg, path, h2, p) { animation: none; } }
 @media (max-width: 600px) {
   .jn-steps .jn-steps__actions .jdn-button { flex: 1 1 auto; width: auto; }
   .jn-steps [data-step="1"] .jn-steps__actions { flex-wrap: wrap; gap: 20px; }

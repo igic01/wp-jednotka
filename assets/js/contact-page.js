@@ -9,6 +9,7 @@
   const steps = [...form.querySelectorAll('.jn-steps__step')];
   const progress = form.querySelector('.jn-steps__progress');
   const status = form.querySelector('.jn-steps__status');
+  const done = form.querySelector('.jn-steps__done');
   const file = form.querySelector('input[type="file"]');
   const fileText = form.querySelector('.jdn-file__text');
   const fileHint = fileText.textContent;
@@ -105,14 +106,13 @@
       const response = await send('jednotka_contact', body);
       const result = await response.json();
       if (!response.ok || result.success !== true) { show(result.data?.message || FAILED, true); return; }
-      const thanks = `Ďakujeme, dopyt máme. Do 24 hodín sa vám ozveme na ${form.elements.email.value.trim()}.`;
+      done.querySelector('strong').textContent = form.elements.email.value.trim();
       await slide(() => {
-        show(thanks);
-        form.replaceChildren(status);
-        form.classList.add('is-sent');
-        status.tabIndex = -1;
-        status.focus();
-        return status;
+        form.replaceChildren(done);
+        done.hidden = false;
+        done.focus({ preventScroll: true });
+        if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'center' });
+        return done;
       }, 1);
     } catch {
       show(FAILED, true);

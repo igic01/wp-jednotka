@@ -77,4 +77,9 @@ $jn_button = function ( $label ) {
 		<div class="jn-steps__actions"><button class="jn-steps__back" type="button">Späť</button><?php echo $jn_button( 'Odoslať' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 	</div>
 	<p class="jn-steps__status" role="status" hidden></p>
+	<div class="jn-steps__done" tabindex="-1" hidden>
+		<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" /><path pathLength="1" d="M23 37.5l9 9L50 28" /></svg>
+		<h2>Ďakujeme, dopyt máme.</h2>
+		<p>Do 24 hodín sa vám ozveme na <strong></strong>.</p>
+	</div>
 </form>

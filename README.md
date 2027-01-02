@@ -519,7 +519,8 @@ The `/kontakt/` page uses an Elementor HTML block (`.jdn-form`) instead of this
 widget. `assets/js/contact-page.js` loads on that page and sends the block's form
 to the same handler, including an optional attachment (pdf, doc, docx, xls, xlsx,
 jpg, jpeg, or png, up to 5 MB). Keep the block's field names unchanged. Moving between the two
-steps fades and slides the content and resizes the card; reduced motion skips it.
+steps fades and slides the content and resizes the card; reduced motion skips it. After sending, `.jn-steps__done`
+(the thank-you with an animated tick) replaces the form.
 
 ## Services Hero widget
 
