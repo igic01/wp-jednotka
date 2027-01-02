@@ -33,12 +33,7 @@ class FAQ_Widget extends Widget_Base {
 		$item->add_control( 'answer', array( 'label' => 'Answer', 'type' => Controls_Manager::TEXTAREA ) );
 		$item->add_control( 'initial_open', array( 'label' => 'Initially expanded', 'type' => Controls_Manager::SWITCHER ) );
 		$this->add_control( 'stable_height', array( 'label' => 'Keep section height stable', 'type' => Controls_Manager::SWITCHER, 'default' => 'yes', 'description' => 'Reserve room for the tallest answer. Only one question opens at a time.' ) );
-		$this->add_control( 'questions', array( 'label' => 'Questions', 'type' => Controls_Manager::REPEATER, 'fields' => $item->get_controls(), 'title_field' => '{{{ question }}}', 'prevent_empty' => false, 'default' => array(
-			array( 'question' => 'Koľko to stojí?', 'answer' => 'Cena závisí od rozsahu. Po konzultácii dostanete konkrétnu ponuku, nie balíček od stola.' ),
-			array( 'question' => 'Ako dlho trvá spolupráca?', 'answer' => 'Od jednorazových projektov po dlhodobú správu marketingu. Dohodneme si to, čo dáva zmysel.' ),
-			array( 'question' => 'Som viazaný zmluvou?', 'answer' => 'Nie. Spolupracujeme na základe výsledkov, nie viazanosti.' ),
-			array( 'question' => 'Budem mať prehľad o tom, čo sa deje?', 'answer' => 'Áno. Dostanete pravidelné reporty a jeden kontaktný bod namiesto piatich.' ),
-		) ) );
+		$this->add_control( 'questions', array( 'label' => 'Questions', 'type' => Controls_Manager::REPEATER, 'fields' => $item->get_controls(), 'title_field' => '{{{ question }}}', 'prevent_empty' => false, 'default' => \Jednotka\Elementor\Services_Layout::FAQ ) );
 		$this->end_controls_section();
 
 		$this->start_controls_section( 'style', array( 'label' => 'Section and text', 'tab' => Controls_Manager::TAB_STYLE ) );

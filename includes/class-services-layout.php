@@ -32,11 +32,61 @@ final class Services_Layout {
 	const OLD_WORK_HEADING = 'Od prvého rozhovoru po výsledky, ktoré vidíte';
 	const WORK_HEADING = 'Ako pracujeme';
 
+	const FAQ_OPTION = 'jednotka_services_faq';
+	const FAQ_BACKUP = 'jednotka_services_faq_backup';
+	/** The FAQ on the Služby page; also the FAQ widget's default questions. */
+	const FAQ = array(
+		array( 'question' => 'Koľko to stojí?', 'answer' => 'Závisí to od toho, čo potrebujete. Vždy vám nájdeme riešenie na mieru, aby ste zbytočne neplatili za niečo, čo vášmu biznisu nepomôže. Web sa zvyčajne pohybuje od 300 do 1 000 €. Ak vám stačí jednoduchý prezentačný web, nebudeme vás tlačiť do väčšieho.' ),
+		array( 'question' => 'Ako dlho to bude trvať?', 'answer' => 'Závisí to od toho, čo pre vás robíme. Bežný web alebo logo zvyčajne do 2 týždňov po dodaní podkladov. Rozbehnúť e-shop alebo marketing trvá dlhšie a výsledky tam uvidíte až neskôr.' ),
+		array( 'question' => 'Som viazaný zmluvou?', 'answer' => 'Nie, nie ste viazaní. Snažíme sa urobiť čo najviac, aby sa váš biznis rozbehol, ale nemusíte s nami ďalej spolupracovať, ak nechcete.' ),
+		array( 'question' => 'Budem mať prehľad o tom, čo sa deje?', 'answer' => 'Áno. Komunikujeme cez e-mail aj WhatsApp a v tíme máme ľudí priamo na komunikáciu. Ak treba, ozve sa vám priamo grafik alebo technik. Keď vám riešenie odovzdáme, ukážeme vám, ako funguje, cez hovor alebo v dokumentácii. K dispozícii sme aj potom, ak by ste s ním mali problém.' ),
+		array( 'question' => 'Čo budete odo mňa potrebovať?', 'answer' => 'Všetky materiály, ktoré k projektu máte. Pri webe sú to napríklad fotografie z vášho biznisu alebo produktov, prípadne texty. Poradíme si s tým, čo nám poskytnete, a chýbajúce texty vieme doplniť. Nemusíte mať teda stres, že nemáte zozbierané všetky podklady.' ),
+		array( 'question' => 'Viete upraviť web alebo e-shop, ktorý už mám?', 'answer' => 'Áno, či už beží na Shoptete, Webareali alebo inej platforme. Šablónu vám upravíme na mieru priamo v kóde.' ),
+	);
+
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'apply' ), 40 );
 		add_action( 'init', array( __CLASS__, 'apply_focus' ), 41 );
 		add_action( 'init', array( __CLASS__, 'apply_text' ), 42 );
 		add_action( 'init', array( __CLASS__, 'apply_work_heading' ), 43 );
+		add_action( 'init', array( __CLASS__, 'apply_faq' ), 44 );
+	}
+
+	/** Runs once: the first four saved questions, if still there, become the new FAQ. */
+	public static function apply_faq() {
+		if ( get_option( self::FAQ_OPTION ) || ! did_action( 'elementor/loaded' ) || ! add_option( self::FAQ_OPTION, 'started', '', false ) ) {
+			return;
+		}
+		$page = get_page_by_path( self::SLUG );
+		$raw = $page ? (string) get_post_meta( $page->ID, '_elementor_data', true ) : '';
+		$data = json_decode( $raw );
+		$layout = is_array( $data ) ? self::set_faq( $data ) : null;
+		if ( null === $layout ) {
+			// Nothing saved means the widget shows its defaults, which are already the new questions.
+			update_option( self::FAQ_OPTION, 'skipped: questions not saved or already changed', false );
+			return;
+		}
+		self::save( $page->ID, $raw, $layout, self::FAQ_BACKUP );
+		update_option( self::FAQ_OPTION, 'done', false );
+	}
+
+	/** The page with the original four FAQ questions replaced by self::FAQ; null when they are not there. */
+	public static function set_faq( array $page ) {
+		$layout = self::copy( $page );
+		foreach ( $layout as $element ) {
+			foreach ( self::widgets( $element, 'jednotka-faq' ) as $widget ) {
+				$saved = $widget->settings->questions ?? null;
+				// Only the start of the last question is compared: its saved text has a typo the site fixes on output.
+				if ( ! is_array( $saved ) || 4 !== count( $saved ) || 'Koľko to stojí?' !== trim( $saved[0]->question ?? '' ) || 0 !== strpos( trim( $saved[3]->question ?? '' ), 'Budem mať' ) ) {
+					continue;
+				}
+				$widget->settings->questions = array_map( function ( $item ) {
+					return (object) ( array( '_id' => substr( md5( $item['question'] ), 0, 7 ) ) + $item );
+				}, self::FAQ );
+				return $layout;
+			}
+		}
+		return null;
 	}
 
 	/** Runs once: the saved process heading, if it is still the long one, becomes the short one. */

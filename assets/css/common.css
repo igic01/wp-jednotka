@@ -22,7 +22,7 @@ body.elementor-editor-active {
     --jn-heading-tracking: -.02em;
 
     /* Shared text styles. Change the look of all secondary texts here. */
-    /* Intro text under a section heading. */
+    /* Intro text under a section heading, FAQ answers. */
     --jn-text-lead: clamp(17px, 1.4vw, 20px);
     --jn-text-lead-lh: 1.55;
     --jn-text-lead-color: rgb(255 255 255 / 72%);
@@ -30,7 +30,7 @@ body.elementor-editor-active {
     --jn-text-large: clamp(20px, 1.85vw, 24px);
     --jn-text-large-lh: 1.15;
     --jn-text-large-color: rgb(255 255 255 / 72%);
-    /* Text inside cards: benefits, FAQ answers, process steps, job and blog cards. */
+    /* Text inside cards: benefits, process steps, job and blog cards. */
     --jn-text-body: 16px;
     --jn-text-body-lh: 1.55;
     --jn-text-body-color: rgb(255 255 255 / 66%);

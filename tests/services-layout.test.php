@@ -77,4 +77,15 @@ $short = Services_Layout::set_setting( $long, 'jednotka-work', 'heading', Servic
 check( 'Ako pracujeme' === $short[0]->elements[0]->settings->heading, 'the process heading is shortened' );
 check( null === Services_Layout::set_setting( $short, 'jednotka-work', 'heading', Services_Layout::OLD_WORK_HEADING, 'x' ), 'an edited heading is left alone' );
 check( null === Services_Layout::set_setting( decode( array( section( 'w', widget( 'x', 'work' ) ) ) ), 'jednotka-work', 'heading', Services_Layout::OLD_WORK_HEADING, 'x' ), 'a default heading is left alone' );
+
+// The FAQ step replaces the original four questions only.
+$old = array( array( 'question' => 'Koľko to stojí?' ), array( 'question' => 'b' ), array( 'question' => 'c' ), array( 'question' => "Budem mať prehl'ad o tom, čo sa deje?" ) );
+$faq = decode( array( section( 'q', widget( 'r', 'faq', array( 'heading' => 'Časté otázky', 'questions' => $old ) ) ) ) );
+$asked = Services_Layout::set_faq( $faq );
+$items = $asked[0]->elements[0]->settings->questions;
+check( array_column( Services_Layout::FAQ, 'answer' ) === array_column( $items, 'answer' ), 'the new answers are set' );
+check( count( $items ) === count( array_unique( array_column( $items, '_id' ) ) ), 'every question has its own id' );
+check( 'Časté otázky' === $asked[0]->elements[0]->settings->heading && 4 === count( $faq[0]->elements[0]->settings->questions ), 'other settings and the input stay' );
+check( null === Services_Layout::set_faq( $asked ), 'new or edited questions are left alone' );
+check( null === Services_Layout::set_faq( decode( array( section( 'q', widget( 'r', 'faq' ) ) ) ) ), 'default questions are left alone' );
 echo "Services layout checks passed.\n";

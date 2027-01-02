@@ -81,8 +81,8 @@
   flex: 0 0 auto;
   color: #ff6b00;
   font-family: "Urbanist", Arial, sans-serif;
-  font-size: 24px;
-  font-weight: 700;
+  font-size: inherit;
+  font-weight: inherit;
   content: "+";
 }
 
@@ -94,11 +94,11 @@
   max-width: 620px;
   margin: 0;
   padding: 0 2px 26px;
-  color: var(--jn-text-body-color);
+  color: var(--jn-text-lead-color);
   font-family: "Aspekta Variable", Arial, sans-serif;
-  font-size: var(--jn-text-body);
+  font-size: var(--jn-text-lead);
   font-weight: 400;
-  line-height: var(--jn-text-body-lh);
+  line-height: var(--jn-text-lead-lh);
 }
 
 @media (max-width: 900px) {
@@ -106,13 +106,6 @@
     grid-template-columns: 1fr;
     gap: 42px;
 
-  }
-}
-
-@media (max-width: 520px) {
-
-  .jn-faq .services-faq-list summary {
-    font-size: 19px;
   }
 }
 
