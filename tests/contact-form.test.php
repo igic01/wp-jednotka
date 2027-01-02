@@ -65,7 +65,7 @@ $GLOBALS['recipient'] = 'admin@example.com'; $GLOBALS['mail_success'] = true;
 $upload = array( 'name' => 'brief.pdf', 'tmp_name' => '/tmp/upload', 'size' => 100, 'error' => UPLOAD_ERR_OK );
 $GLOBALS['rates'] = array(); $GLOBALS['mail'] = array(); $GLOBALS['files'] = array( 'attachment' => $upload );
 check( submit()->success && array( 'brief.pdf' => '/tmp/upload' ) === $GLOBALS['mail'][0][4], 'Attach a valid upload under its own name' );
-foreach ( array( array( 'size' => 10485761 ), array( 'name' => 'virus.exe' ), array( 'tmp_name' => '/etc/passwd' ), array( 'error' => UPLOAD_ERR_PARTIAL ) ) as $bad ) {
+foreach ( array( array( 'size' => 5242881 ), array( 'name' => 'virus.exe' ), array( 'tmp_name' => '/etc/passwd' ), array( 'error' => UPLOAD_ERR_PARTIAL ) ) as $bad ) {
 	$GLOBALS['rates'] = array(); $GLOBALS['mail'] = array(); $GLOBALS['files'] = array( 'attachment' => array_replace( $upload, $bad ) );
 	check( 400 === submit()->status && ! $GLOBALS['mail'], 'Reject an unsafe upload' );
 }

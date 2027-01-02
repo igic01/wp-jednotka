@@ -25,6 +25,7 @@
   let busy = false;
   let fallback = 0;
   let last = null;
+  let covered = 0; // When the cover is complete, on either page.
 
   const getLayer = () => {
     if (!layer) {
@@ -40,6 +41,9 @@
     el.style.setProperty('--jn-pt-x', x + 'px');
     el.style.setProperty('--jn-pt-y', y + 'px');
   };
+
+  // The light on the logo starts halfway through the cover and keeps its rhythm on the next page.
+  const setLight = el => el.style.setProperty('--jn-pt-delay', (covered - COVER_MS / 2 - Date.now()) + 'ms');
 
   // Animates a registered length property (--jn-pt-r or --jn-pt-h) between two values.
   const tween = (el, prop, from, to, ms, ease) => {
@@ -71,6 +75,7 @@
     setPoint(el, x, y);
     el.style.transition = 'none';
     el.style.setProperty('--jn-pt-r', far(x, y) + 'px');
+    setLight(el);
     el.className = 'jn-pt is-on';
     root.classList.remove('jn-pt-in');
     root.removeAttribute('data-jn-pt');
@@ -88,11 +93,13 @@
   const leave = async (href, x, y) => {
     busy = true;
     last = { x, y };
+    covered = Date.now() + COVER_MS;
     try {
-      window.sessionStorage.setItem(KEY, JSON.stringify({ x: x / window.innerWidth, y: y / window.innerHeight, t: Date.now() + COVER_MS }));
+      window.sessionStorage.setItem(KEY, JSON.stringify({ x: x / window.innerWidth, y: y / window.innerHeight, t: covered }));
     } catch (error) { /* The next page then simply appears without the opening. */ }
     const el = getLayer();
     setPoint(el, x, y);
+    setLight(el);
     el.className = 'jn-pt is-on';
     await tween(el, '--jn-pt-r', 0, far(x, y), COVER_MS, COVER_EASE);
     window.location.href = href;
@@ -155,7 +162,8 @@
     const x = (Number.isFinite(fx) ? fx : 0.5) * window.innerWidth;
     const y = (Number.isFinite(fy) ? fy : 0.5) * window.innerHeight;
     // Keep the logo on screen for a moment, even when the page loads at once.
-    open(x, y, (Number.isFinite(t) && t > 0 ? t : Date.now()) + MIN_HOLD_MS);
+    covered = Number.isFinite(t) && t > 0 ? t : Date.now();
+    open(x, y, covered + MIN_HOLD_MS);
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arrive, { once: true });

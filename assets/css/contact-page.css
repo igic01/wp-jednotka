@@ -24,10 +24,12 @@ section.jdn-contact .jdn-contact__card::before { position: absolute; inset: 0; p
 section.jdn-contact .jn-steps { display: block; }
 .jn-steps [hidden] { display: none !important; }
 .jn-steps .jn-steps__trap { position: absolute; left: -9999px; }
-/* Two halves: the first is lit in step 1, both in step 2. */
+/* Two halves: the first is lit in step 1, both in step 2. The second fills from the left. */
 .jn-steps .jn-steps__progress { display: flex; gap: 6px; margin: 0 0 28px; outline: none; }
-.jn-steps .jn-steps__progress i { flex: 1; height: 3px; border-radius: 3px; background: rgb(255 255 255 / 16%); transition: background-color 300ms ease; }
-.jn-steps .jn-steps__progress i:first-child, .jn-steps .jn-steps__progress[data-step="2"] i { background: #5f2df5; }
+.jn-steps .jn-steps__progress i { flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / 16%); }
+.jn-steps .jn-steps__progress i::after { display: block; height: 100%; border-radius: inherit; background: #5f2df5; content: ""; transform: scaleX(0); transform-origin: left; transition: transform 480ms cubic-bezier(.22, 1, .36, 1); }
+.jn-steps .jn-steps__progress i:first-child::after, .jn-steps .jn-steps__progress[data-step="2"] i::after { transform: none; }
+@media (prefers-reduced-motion: reduce) { .jn-steps .jn-steps__progress i::after { transition: none; } }
 .jn-steps .jn-steps__step { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 .jn-steps .jdn-field { grid-column: auto; min-width: 0; margin: 0; padding: 0; border: 0; }
 .jn-steps .jn-steps__label { display: block; margin: 0 0 2px; padding: 0; color: #fff; font-size: var(--jn-text-body); font-weight: 400; line-height: 1.4; }

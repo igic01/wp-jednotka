@@ -4,7 +4,7 @@
   const config = window.jednotkaContact;
   const form = document.querySelector('.jn-steps');
   if (!config || !form) return;
-  const MAX_FILE = 10 * 1024 * 1024;
+  const MAX_FILE = 5 * 1024 * 1024;
   const FAILED = 'Správu sa nepodarilo odoslať. Skúste to neskôr alebo nám zavolajte.';
   const steps = [...form.querySelectorAll('.jn-steps__step')];
   const progress = form.querySelector('.jn-steps__progress');
@@ -15,9 +15,14 @@
   // Ties the finished enquiry to its saved first step, which the server then deletes.
   const token = [...window.crypto.getRandomValues(new Uint8Array(16))].map(byte => byte.toString(16).padStart(2, '0')).join('');
   const budget = form.querySelector('#jn-budget');
-  const budgets = budget.dataset.labels.split('|');
+  const budgetLabel = () => {
+    if (budget.value === '0') return 'ešte neviem';
+    const amount = `${budget.value.replace(/\B(?=(\d{3})+$)/g, '\u00a0')}\u00a0€`;
+    return budget.value === budget.max ? `${amount} a viac` : `do ${amount}`;
+  };
   let step = 0;
   let busy = false;
+  let moving = false;
   let saved = false;
   let draft = Promise.resolve();
 
@@ -43,7 +48,22 @@
     invalid[0]?.querySelector('input').focus();
     return !invalid.length;
   };
-  const go = index => {
+  // The old content fades out, the new one slides in from the side the visitor is heading to, and the
+  // card grows or shrinks with it. `change` swaps the content and returns the element that comes in.
+  const slide = async (change, direction) => {
+    if (!form.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { change(); return; }
+    moving = true;
+    const from = form.offsetHeight;
+    const old = steps[step].animate({ opacity: [1, 0], transform: ['none', `translateX(${-12 * direction}px)`] }, { duration: 130, easing: 'ease-in', fill: 'forwards' });
+    await new Promise(resolve => { setTimeout(resolve, 130); });
+    const next = change();
+    old.cancel();
+    const timing = { duration: 360, easing: 'cubic-bezier(.22, 1, .36, 1)' };
+    next.animate({ opacity: [0, 1], transform: [`translateX(${28 * direction}px)`, 'none'] }, timing);
+    form.animate({ height: [`${from}px`, `${form.offsetHeight}px`], overflow: ['clip', 'clip'] }, timing);
+    moving = false;
+  };
+  const go = index => slide(() => {
     step = index;
     steps.forEach((element, i) => { element.hidden = i !== index; });
     progress.setAttribute('aria-label', `Krok ${index + 1} z ${steps.length}`);
@@ -51,7 +71,8 @@
     show('');
     progress.focus({ preventScroll: true });
     if (form.getBoundingClientRect().top < 0) form.scrollIntoView({ block: 'start' });
-  };
+    return steps[index];
+  }, index > step ? 1 : -1);
   const send = (action, body) => {
     body.append('action', action);
     body.append('nonce', config.nonce);
@@ -77,18 +98,22 @@
       const body = new FormData(form);
       const interests = body.getAll('interest').join(', ');
       body.set('interest', interests);
-      body.set('budget', budget.value === '0' ? '' : budgets[budget.value]);
+      body.set('budget', budget.value === '0' ? '' : budgetLabel());
       body.delete('consent');
       if (!file.files.length) body.delete('attachment');
       await draft;
       const response = await send('jednotka_contact', body);
       const result = await response.json();
       if (!response.ok || result.success !== true) { show(result.data?.message || FAILED, true); return; }
-      show(`Ďakujeme, dopyt máme. Do 24 hodín sa vám ozveme na ${form.elements.email.value.trim()}.`);
-      form.replaceChildren(status);
-      form.classList.add('is-sent');
-      status.tabIndex = -1;
-      status.focus();
+      const thanks = `Ďakujeme, dopyt máme. Do 24 hodín sa vám ozveme na ${form.elements.email.value.trim()}.`;
+      await slide(() => {
+        show(thanks);
+        form.replaceChildren(status);
+        form.classList.add('is-sent');
+        status.tabIndex = -1;
+        status.focus();
+        return status;
+      }, 1);
     } catch {
       show(FAILED, true);
     } finally {
@@ -99,15 +124,15 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (busy || !checkStep()) return;
+    if (busy || moving || !checkStep()) return;
     if (step === 0) { saveDraft(); go(1); } else submit();
   });
   // Taking the consent back deletes the saved first step.
   form.elements.consent.addEventListener('change', event => { if (!event.target.checked) saveDraft(); });
-  form.querySelector('.jn-steps__back').addEventListener('click', () => { if (!busy) go(0); });
+  form.querySelector('.jn-steps__back').addEventListener('click', () => { if (!busy && !moving) go(0); });
   budget.addEventListener('input', () => {
-    budget.previousElementSibling.querySelector('span').textContent = budgets[budget.value];
-    budget.setAttribute('aria-valuetext', budgets[budget.value]);
+    budget.previousElementSibling.querySelector('span').textContent = budgetLabel();
+    budget.setAttribute('aria-valuetext', budgetLabel());
     budget.style.setProperty('--fill', `${budget.value / budget.max * 100}%`);
   });
   const recheck = event => {

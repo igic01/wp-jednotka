@@ -4,7 +4,7 @@ namespace Jednotka\Elementor;
 defined( 'ABSPATH' ) || exit;
 
 final class Contact_Form {
-	const MAX_ATTACHMENT_BYTES = 10485760;
+	const MAX_ATTACHMENT_BYTES = 5242880;
 	/** An unfinished enquiry waits this long, then goes to the site's inbox and is deleted. */
 	const DRAFT_WAIT = 3600;
 	const DRAFT_MAX_AGE = 604800;
@@ -45,7 +45,7 @@ final class Contact_Form {
 			return array();
 		}
 		if ( UPLOAD_ERR_OK !== $file['error'] || ! is_string( $file['name'] ?? null ) || ! is_string( $file['tmp_name'] ?? null ) || (int) $file['size'] > self::MAX_ATTACHMENT_BYTES || ! is_uploaded_file( $file['tmp_name'] ) ) {
-			wp_send_json_error( array( 'message' => 'Súbor sa nepodarilo nahrať. Môže mať najviac 10 MB.' ), 400 );
+			wp_send_json_error( array( 'message' => 'Súbor sa nepodarilo nahrať. Môže mať najviac 5 MB.' ), 400 );
 		}
 		$name = sanitize_file_name( wp_unslash( $file['name'] ) );
 		$type = wp_check_filetype_and_ext( $file['tmp_name'], $name, self::ATTACHMENT_TYPES );

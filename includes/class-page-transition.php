@@ -12,11 +12,12 @@ final class Page_Transition {
 
 	/**
 	 * Runs in <head> before the first paint. When the previous page started the transition,
-	 * the new page starts covered and remembers where the click was. If the main script
+	 * the new page starts covered and remembers where the click was. The light on the logo
+	 * carries on from the same moment (280 is half of COVER_MS in page-transition.js). If the main script
 	 * never runs, the cover is removed after three seconds.
 	 */
 	const HEAD_SCRIPT = <<<'JS'
-(function(){try{var d=document.documentElement,s=window.sessionStorage,v=JSON.parse(s.getItem('jn-pt')||'null');s.removeItem('jn-pt');if(!v||!(Date.now()-v.t<15000)||!window.CSS||!CSS.registerProperty||window.self!==window.top||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.className+=' jn-pt-in';d.setAttribute('data-jn-pt',(+v.x||0.5)+','+(+v.y||0.5)+','+(+v.t||0));setTimeout(function(){d.classList.remove('jn-pt-in')},3000)}catch(e){}})();
+(function(){try{var d=document.documentElement,s=window.sessionStorage,v=JSON.parse(s.getItem('jn-pt')||'null');s.removeItem('jn-pt');if(!v||!(Date.now()-v.t<15000)||!window.CSS||!CSS.registerProperty||window.self!==window.top||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.className+=' jn-pt-in';d.setAttribute('data-jn-pt',(+v.x||0.5)+','+(+v.y||0.5)+','+(+v.t||0));requestAnimationFrame(function(){d.style.setProperty('--jn-pt-delay',(v.t-280-Date.now())+'ms')});setTimeout(function(){d.classList.remove('jn-pt-in')},3000)}catch(e){}})();
 JS;
 
 	public static function init() {

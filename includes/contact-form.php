@@ -14,7 +14,8 @@ $jn_interests = array(
 	array( 'Všetko', 'contact/all.svg', 'komplexny-online-marketing' ),
 	array( 'Poraďte mi', 'contact/advice.svg', '' ),
 );
-$jn_budgets = array( 'ešte neviem', 'do 500 €', 'do 1 000 €', 'do 2 000 €', 'do 5 000 €', 'do 10 000 €', 'nad 10 000 €' );
+// The slider's highest amount in euros; its left end means the visitor does not know yet.
+$jn_budget_max = 5000;
 $jn_button = function ( $label ) {
 	return '<button class="jdn-button" type="submit"><span class="jdn-button__label"><span class="jdn-button__track"><span>' . $label . '</span><span aria-hidden="true">' . $label . '</span></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>';
 };
@@ -57,8 +58,8 @@ $jn_button = function ( $label ) {
 			<p class="jdn-error">Vyberte aspoň jednu možnosť.</p>
 		</fieldset>
 		<div class="jdn-field jn-steps__budget">
-			<label class="jn-steps__label" for="jn-budget">Rozpočet <span><?php echo esc_html( $jn_budgets[0] ); ?></span></label>
-			<input id="jn-budget" type="range" min="0" max="<?php echo esc_attr( count( $jn_budgets ) - 1 ); ?>" value="0" step="1" autocomplete="off" aria-valuetext="<?php echo esc_attr( $jn_budgets[0] ); ?>" data-labels="<?php echo esc_attr( implode( '|', $jn_budgets ) ); ?>" />
+			<label class="jn-steps__label" for="jn-budget">Rozpočet <span>ešte neviem</span></label>
+			<input id="jn-budget" type="range" min="0" max="<?php echo esc_attr( $jn_budget_max ); ?>" value="0" step="100" autocomplete="off" aria-valuetext="ešte neviem" />
 		</div>
 		<div class="jdn-field">
 			<label class="jn-steps__label" for="jn-message">Správa</label>
@@ -68,10 +69,10 @@ $jn_button = function ( $label ) {
 			<span class="jn-steps__label" id="jn-file-label">Príloha</span>
 			<label class="jdn-file">
 				<input type="file" aria-labelledby="jn-file-label" name="attachment" accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" />
-				<span class="jdn-file__text">PDF, Word, Excel alebo obrázok</span>
+				<span class="jdn-file__text">PDF, Word, Excel alebo obrázok do 5 MB</span>
 				<span class="jdn-file__btn">Vybrať</span>
 			</label>
-			<p class="jdn-error">Súbor môže mať najviac 10 MB.</p>
+			<p class="jdn-error">Súbor môže mať najviac 5 MB.</p>
 		</div>
 		<div class="jn-steps__actions"><button class="jn-steps__back" type="button">Späť</button><?php echo $jn_button( 'Odoslať' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
 	</div>

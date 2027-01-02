@@ -518,7 +518,8 @@ Runtime assets do not depend on `temp`.
 The `/kontakt/` page uses an Elementor HTML block (`.jdn-form`) instead of this
 widget. `assets/js/contact-page.js` loads on that page and sends the block's form
 to the same handler, including an optional attachment (pdf, doc, docx, xls, xlsx,
-jpg, jpeg, or png, up to 10 MB). Keep the block's field names unchanged.
+jpg, jpeg, or png, up to 5 MB). Keep the block's field names unchanged. Moving between the two
+steps fades and slides the content and resizes the card; reduced motion skips it.
 
 ## Services Hero widget
 
@@ -552,7 +553,7 @@ Runtime assets do not depend on `temp`.
 ## FAQ widget
 
 **Jednotka FAQ** recreates `temp/faq` in the **Jednotka** category: a heading,
-description and glass-arrow contact link beside four editable questions.
+description and glass-arrow contact link beside editable questions.
 It uses the reference dark background, Urbanist/Aspekta/Momo typography, thin
 dividers, and orange expand/collapse symbols. The content has a 1290px maximum
 width and stacks into one column below 900px.
@@ -738,7 +739,8 @@ Run `node --test tests/career-jobs-search.test.cjs` and
 ## Page transition
 
 Clicking a link to another page of the site grows a circle in the home hero's
-gradient, with the logo in the middle, from the clicked point. When it covers
+gradient, with the logo in the middle, from the clicked point. The logo is dimmed
+and a light keeps passing over it until the next page opens. When the circle covers
 the screen, the browser navigates. The next page starts covered and opens from
 the same point once it has loaded, after at least 0.35 s.
 
